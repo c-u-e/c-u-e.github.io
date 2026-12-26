@@ -2,11 +2,14 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="방학 달력">
-<title>친구 방학 달력</title>
+<meta name="apple-mobile-web-app-title" content="진주교대">
+<title>진주교대</title>
+<meta name="description" content="방학 달력과 여행 가계부">
+<meta property="og:title" content="진주교대">
+<meta property="og:description" content="방학 달력과 여행 가계부">
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
 </head><body>
-<iframe id="app" title="친구 방학 달력" allow="clipboard-write"></iframe>
+<iframe id="app" title="진주교대" allow="clipboard-write"></iframe>
 <script>
 (function(){
   // 앱 주소 (배포 주소가 바뀌면 여기만 고쳐요)
@@ -25,6 +28,7 @@
   document.getElementById('app').src=APP+(name?'/'+encodeURIComponent(name):'')+'?home='+encodeURIComponent(home);
   window.addEventListener('message',function(e){
     var d=e.data;
+    if(d&&typeof d==='object'&&d.gg==='title'&&typeof d.t==='string'&&d.t){var tt=d.t.slice(0,40);document.title=tt;var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');m&&m.setAttribute('content',tt);return}
     if(!d||typeof d!=='object'||d.gg!=='me'||typeof d.name!=='string')return;
     var n=d.name.slice(0,40);if(!n)return;
     try{localStorage.setItem('me',n)}catch(x){}
