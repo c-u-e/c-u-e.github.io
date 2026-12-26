@@ -25,9 +25,11 @@
   var home=location.origin+REPO+'/';
   function go(n){try{history.replaceState(null,'',REPO+'/'+encodeURIComponent(n))}catch(e){}}
   if(name)go(name);
-  document.getElementById('app').src=APP+'?'+(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home);
+  var seen='';try{seen=localStorage.getItem('seen')?'&seen=1':''}catch(e){}
+  document.getElementById('app').src=APP+'?'+(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen;
   window.addEventListener('message',function(e){
     var d=e.data;
+    if(d&&typeof d==='object'&&d.gg==='seen'){try{localStorage.setItem('seen','1')}catch(x){}return}
     if(d&&typeof d==='object'&&d.gg==='title'&&typeof d.t==='string'&&d.t){var tt=d.t.slice(0,40);document.title=tt;var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');m&&m.setAttribute('content',tt);return}
     if(!d||typeof d!=='object'||d.gg!=='me'||typeof d.name!=='string')return;
     var n=d.name.slice(0,40);if(!n)return;
