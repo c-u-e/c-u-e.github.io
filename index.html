@@ -57,6 +57,11 @@
   document.getElementById('app').addEventListener('load',function(){setTimeout(skOff,2500)});
   setTimeout(skOff,25000);
   window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='ready')skOff()});
+  // 입력칸을 눌러 아이폰이 저절로 확대한 채로 남으면 원래 크기로 되돌려요
+  var vm=document.querySelector('meta[name="viewport"]'),VB=vm?vm.getAttribute('content'):'';
+  function unz(){if(!vm)return;vm.setAttribute('content',VB.replace('maximum-scale=1','maximum-scale=1.0'));setTimeout(function(){vm.setAttribute('content',VB)},250)}
+  window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='unzoom')setTimeout(unz,60)});
+  if(window.visualViewport){var zt=0;visualViewport.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(visualViewport.scale>1.01)unz()},700)})}
   window.addEventListener('message',function(e){
     var d=e.data;
     if(d&&typeof d==='object'&&d.gg==='seen'){try{localStorage.setItem('seen','1')}catch(x){}return}
