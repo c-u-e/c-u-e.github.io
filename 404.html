@@ -109,7 +109,7 @@
   });
   // 앱이 준비되면 뼈대 화면을 걷어요
   function skOff(){var k=document.getElementById('wsk');if(!k||k.classList.contains('out'))return;k.classList.add('out');setTimeout(function(){k.style.display='none'},300)}
-  document.getElementById('app').addEventListener('load',function(){setTimeout(function(){if(PEND==='cal')skOff()},2500);setTimeout(skOff,9000)});
+  document.getElementById('app').addEventListener('load',function(){setTimeout(skOff,12000)});
   setTimeout(skOff,25000);
   window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='ready'&&PEND==='cal'&&(d.w||'cal')==='cal')skOff()});
   // 입력칸을 눌러 아이폰이 저절로 확대한 채로 남으면 원래 크기로 되돌려요
