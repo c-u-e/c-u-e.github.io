@@ -1603,6 +1603,25 @@ html.wood.gray .sd.sd2.sdr.sde{box-shadow:3px 0 5px -1px rgba(30,25,20,.14)}
 html:not(.wood) .sd.sd2.sde{display:none}
 </style><style>html.wood .sd.sd2,html .sd.sd2{display:block!important}
 html:not(.wood) .sd.sd2.sde{display:none!important}
+</style><style>/* 표지 열기: 말리는 조각 효과 없이 한 장으로 묵직하게. 면지에는 늘 접는 쪽 그늘 + 열리는 동안 표지가 드리우는 그늘 */
+#bki .bkcu{display:none!important}
+#bki.cu .bkif,#bki.cu .bkib2{visibility:visible!important}
+#bki .bkib2::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(270deg,rgba(30,22,12,.34) 0,rgba(30,22,12,.16) 6%,rgba(30,22,12,.06) 20%,rgba(30,22,12,.02) 60%,rgba(30,22,12,.05) 100%)}
+#bki.op .bkib2::before{animation:bkesh .7s cubic-bezier(.35,0,.2,1) both}
+@keyframes bkesh{0%{opacity:1;background-color:rgba(30,22,12,.30)}50%{background-color:rgba(30,22,12,.18)}100%{opacity:1;background-color:rgba(30,22,12,0)}}
+#bki.cl .bkib2::before{animation:bkesh2 .6s cubic-bezier(.35,0,.2,1) both}
+@keyframes bkesh2{0%{background-color:rgba(30,22,12,0)}100%{background-color:rgba(30,22,12,.30)}}
+/* 첫 장(오른쪽)에도 접는 쪽 그늘, 열리는 동안 표지 그늘이 걷힘 */
+#bki .bkip::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(30,22,12,.22) 0,rgba(30,22,12,.08) 5%,rgba(30,22,12,.02) 14%,rgba(30,22,12,0) 30%)}
+#bki.op .bkip::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(90deg,rgba(30,22,12,.30),rgba(30,22,12,.10) 60%,rgba(30,22,12,.02));animation:bkpsh .7s cubic-bezier(.35,0,.2,1) both}
+@keyframes bkpsh{0%{opacity:1}100%{opacity:0}}
+/* 열린 책 띄울 때 오른쪽 위 1·2·3 아이콘과 닫기가 겹치지 않게 아이콘 숨김 */
+html:has(#bki) button[aria-label="교환 순서"]{visibility:hidden!important}
+/* 책장: 옆면 조각은 빼고 깔끔하게, 틈은 고른 가는 선, 줄 끝 책만 뒤판에 부드러운 그림자 */
+.sd.sd2{display:none!important}
+.gp.gp2{width:.6px!important;background:linear-gradient(180deg,rgba(12,9,6,0),rgba(12,9,6,.42) 6px)!important}
+html.wood #vs .srow:not(.pal):not(.stk) .ss:last-child{box-shadow:3px 0 5px -1px rgba(30,20,10,.26)!important}
+html.wood.gray #vs .srow:not(.pal):not(.stk) .ss:last-child{box-shadow:3px 0 5px -1px rgba(30,25,20,.12)!important}
 </style></head>
 <body>
 <div class="wrap">
