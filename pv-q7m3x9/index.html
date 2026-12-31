@@ -1477,6 +1477,10 @@ html #cvs .cv.bk.on .bc::after{bottom:0!important;background:linear-gradient(90d
 /* 원목: 바닥 판과 안쪽 그늘 */
 html.wood #vs .srow:not(.pal):not(.stk){position:relative;margin-bottom:16px!important;background:linear-gradient(180deg,rgba(58,40,22,.22) 0,rgba(58,40,22,.10) 30%,rgba(58,40,22,.05) 100%)!important}
 html.wood #vs .srow:not(.pal):not(.stk)::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:13px;background:linear-gradient(180deg,#e2c79f 0,#d6b78a 2px,#cba979 8px,#b48c5a 12px,#9c7646 13px);pointer-events:none}
+</style><style>/* 원목 책장: 안쪽 뒤판·옆판·바닥도 원목. 뒤판은 그늘로 한 단계 어둡게, 위 판 아래는 부드러운 그늘 */
+html.wood #vs .srow:not(.pal):not(.stk){border-left:9px solid #cfae7e!important;border-right:9px solid #cfae7e!important;box-shadow:inset 6px 0 6px -4px rgba(40,25,10,.25),inset -6px 0 6px -4px rgba(40,25,10,.25)!important;background:linear-gradient(180deg,rgba(40,25,10,.42) 0,rgba(40,25,10,.24) 22%,rgba(40,25,10,.16) 60%,rgba(40,25,10,.12) 100%),repeating-linear-gradient(180deg,rgba(255,240,215,.05) 0 2px,rgba(120,80,40,.05) 2px 5px,rgba(255,240,215,0) 5px 9px),#d4b283!important}
+html.wood #vs .srow:not(.pal):not(.stk)::before{left:-9px!important;right:-9px!important;background:linear-gradient(180deg,#d8b98b,#c9a676 70%,#a98251)!important}
+html.wood #vs .srow:not(.pal):not(.stk)::after{left:-9px!important;right:-9px!important}
 </style></head>
 <body>
 <div class="wrap">
