@@ -109,7 +109,138 @@
   });
   // 앱이 준비되면 뼈대 화면을 걷어요
   function skOff(){var k=document.getElementById('wsk');if(!k||k.classList.contains('out'))return;k.classList.add('out');setTimeout(function(){k.style.display='none'},300)}
-  document.getElementById('app').addEventListener('load',function(){setTimeout(function(){if(PEND==='cal')skOff()},2500);setTimeout(skOff,9000)});
+  document.getElementById('app').addEventListener('load',function(){setTimeout(skOff,12000)});
+  setTimeout(skOff,25000);
+  window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='ready'&&PEND==='cal'&&(d.w||'cal')==='cal')skOff()});
+  // 입력칸을 눌러 아이폰이 저절로 확대한 채로 남으면 원래 크기로 되돌려요
+  var vm=document.querySelector('meta[name="viewport"]'),VB=vm?vm.getAttribute('content'):'';
+  function unz(){if(!vm)return;vm.setAttribute('content',VB.replace('maximum-scale=1','maximum-scale=1.0'));setTimeout(function(){vm.setAttribute('content',VB)},250)}
+  window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='unzoom')setTimeout(unz,60)});
+  if(window.visualViewport){var zt=0;visualViewport.addEventListener('resize',function(){clearTimeout(zt);zt=setTimeout(function(){if(visualViewport.scale>1.01)unz()},700)})}
+  window.addEventListener('message',function(e){
+    var d=e.data;
+    if(d&&typeof d==='object'&&d.gg==='seen'){try{localStorage.setItem('seen','1')}catch(x){}return}
+    if(d&&typeof d==='object'&&d.gg==='title'&&typeof d.t==='string'&&d.t){var tt=d.t.slice(0,40);document.title=tt;var m=document.querySelector('meta[name="apple-mobile-web-app-title"]');m&&m.setAttribute('content',tt);return}
+    if(!d||typeof d!=='object'||d.gg!=='me'||typeof d.name!=='string')return;
+    var n=d.name.slice(0,40);if(!n)return;
+    try{localStorage.setItem('me',n)}catch(x){}
+    go(n);
+  });
+})();
+</script>
+</body></html>
+<!DOCTYPE html>
+<html lang="ko" style="background:#fff"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="진주교대">
+<title>진주교대</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light only">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash-1206x2622.png">
+
+<meta property="og:image" content="https://c-u-e.github.io/icon-512.png">
+<meta name="description" content="방학 달력과 여행 가계부">
+<meta property="og:title" content="진주교대">
+<meta property="og:description" content="방학 달력과 여행 가계부">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+<style>html,body{touch-action:pan-x pan-y}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.rel='stylesheet'">
+<style>
+#wsk{position:fixed;inset:0;z-index:5;background:#fff;color:#37352f;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;transition:opacity .25s ease;pointer-events:none}
+#wsk.out{opacity:0}
+#wsk .sw{position:absolute;left:0;right:0;top:0;height:44px;padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:stretch;gap:10px;border-bottom:1px solid #ededeb}
+#wsk .sw b{font-size:15px;font-weight:500;color:#c2c1bd;display:flex;align-items:center;padding:0 2px;border-bottom:2px solid transparent;margin-bottom:-1px}
+#wsk .sw b.on{color:#37352f;font-weight:700;border-bottom-color:#37352f}
+#wsk .bd{position:absolute;left:0;right:0;bottom:0;top:calc(45px + env(safe-area-inset-top));padding:26px 18px 0;overflow:hidden}
+#wsk .skt{font-size:22px;font-weight:700;line-height:1.2;height:30px;max-width:1000px;margin:0 auto}
+#wsk .skb{height:44px}
+#wsk .skh,#wsk .skg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:1000px;margin:0 auto}
+#wsk .skh i{font-style:normal;text-align:center;font-size:12px;color:#9b9a97;padding:0 0 7px}
+#wsk .skg{border-top:1px solid #dfdedb}
+#wsk .skg b{display:block;min-height:60px;text-align:center;font-size:13.5px;font-weight:600}
+#wsk .skg b span{display:block;padding:5px 0 3px;border-bottom:1px solid #efefed}
+#wsk .skg b.ps{color:#c2c1bd}
+#wsk .sw{pointer-events:auto;background:#fff;z-index:2}
+#wsk .sw b{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#wsk .sw .sp{flex:1}
+#wsk .ti{display:flex;align-items:stretch;margin:0 -4px 0 0;color:#9b9a97}
+#wsk .ti i,#wsk .ti button{border:0;background:none;padding:0 6px;margin:0;color:#9b9a97;display:inline-flex;align-items:center}
+#wsk .ti svg{width:20px;height:20px;display:block}
+#wsn{position:absolute;left:0;right:0;bottom:0;top:calc(45px + env(safe-area-inset-top));width:100%;height:calc(100% - 45px - env(safe-area-inset-top));border:0;background:#fff;display:none}
+#wsk.sn #wsn{display:block}#wsk.sn .bd{display:none}
+#wsk .skx{position:absolute;left:0;right:0;bottom:0;top:calc(45px + env(safe-area-inset-top));background:#fff;padding:26px 18px 0;overflow:hidden;display:none}
+#wsk .skx i{display:block;background:transparent}.skx>*{visibility:hidden}
+#wsk .skx .w{max-width:640px;margin:0 auto}
+#wsk .skx .r{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+#wsk .skx .r+.r{border-top:1px solid #f4f4f3}
+#wsk .skx .m{display:flex;gap:14px;height:38px;align-items:center;margin-bottom:18px}
+#wsk .skx .bkr{display:flex;align-items:flex-end;justify-content:center;gap:4px}
+#wsk[data-w="gg"] #wskgg,#wsk[data-w="bk"] #wskbk{display:block}
+#wsk[data-w="gg"] .bd,#wsk[data-w="bk"] .bd,#wsk[data-w="gg"] #wsn,#wsk[data-w="bk"] #wsn{display:none}
+
+</style>
+</head><body>
+<div id="wsk" aria-hidden="true"><div class="sw"><b class="on" data-w="cal">달력</b><b data-w="gg">가계부</b><b data-w="bk">독서</b><span class="sp"></span><span class="ti" id="wti"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.6 15.6l4.4 4.4"/><circle cx="10.8" cy="10.8" r="6.3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 4.4a2.1 2.1 0 0 1 3 3L8.4 18.6a2 2 0 0 1-.9.5l-3.1.9.9-3.1a2 2 0 0 1 .5-.9z"/><path d="M14.5 6.5l3 3"/></svg></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/></svg></i></span></div><iframe id="wsn" sandbox="allow-same-origin" tabindex="-1" aria-hidden="true"></iframe><div class="bd"><div class="skt" id="wskt"></div><div class="skb"></div><div class="skh"><i>일</i><i>월</i><i>화</i><i>수</i><i>목</i><i>금</i><i>토</i></div><div class="skg" id="wskg"></div></div><div id="wskgg" class="skx"><div class="w"><i style="width:46%;height:20px"></i><i style="width:28%;height:12px;margin:10px 0 22px"></i><div class="r"><i style="width:42%;height:14px"></i><i style="width:70px;height:14px"></i></div><div class="r"><i style="width:55%;height:14px"></i><i style="width:60px;height:14px"></i></div><div class="r"><i style="width:36%;height:14px"></i><i style="width:76px;height:14px"></i></div><div class="r"><i style="width:48%;height:14px"></i><i style="width:64px;height:14px"></i></div><div class="r"><i style="width:40%;height:14px"></i><i style="width:70px;height:14px"></i></div></div></div><div id="wskbk" class="skx"><div class="w"><div class="m"><i style="width:30px;height:13px"></i><i style="width:30px;height:13px"></i><i style="width:30px;height:13px"></i></div><div class="bkr" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)"><i style="width:13px;height:min(90vw,52vh);border-radius:3px"></i><i style="width:10px;height:min(88vw,51vh);border-radius:3px"></i><i style="width:min(66vw,38vh);height:min(97vw,56vh);border-radius:4px"></i><i style="width:12px;height:min(91vw,53vh);border-radius:3px"></i><i style="width:10px;height:min(87vw,50vh);border-radius:3px"></i></div></div></div></div>
+<script>(function(){try{var d=new Date(),y=d.getFullYear(),m=d.getMonth(),t=d.getDate(),f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),h='';document.getElementById('wskt').textContent=(m+1)+'월';for(var i=0;i<f;i++)h+='<b></b>';for(var k=1;k<=n;k++)h+='<b'+(k<t?' class="ps"':'')+'><span>'+k+'</span></b>';document.getElementById('wskg').innerHTML=h}catch(e){}})();</script>
+<iframe id="app" title="진주교대" allow="clipboard-read; clipboard-write"></iframe>
+<script>
+(function(){
+  // 앱 주소 (배포 주소가 바뀌면 여기만 고쳐요)
+  var APP='https://script.google.com/macros/s/AKfycbyMT3kejgsU8kkvBmO4M0IwsTJxBYtvgUm0MbKpNyC47O17HLEpKuRuM8wCo6ok81hp/exec';
+  // 저장소 이름이 아이디.github.io 면 비워 두고, 다른 이름(예: jinju)이면 '/jinju' 처럼 넣어요
+  var REPO='';
+  var path=location.pathname;
+  if(REPO&&path.indexOf(REPO)===0)path=path.slice(REPO.length);
+  var seg=path.split('/').filter(Boolean),name='';
+  try{name=seg.length?decodeURIComponent(seg[seg.length-1]):''}catch(e){}
+  if(name==='index.html'||name==='404.html')name='';
+  try{if(!name)name=localStorage.getItem('me')||''}catch(e){}
+  var home=location.origin+REPO+'/';
+  function go(n){try{history.replaceState(null,'',REPO+'/'+encodeURIComponent(n))}catch(e){}}
+  if(name)go(name);
+  var seen='';try{seen=localStorage.getItem('seen')?'&seen=1':''}catch(e){}
+  document.getElementById('app').src=APP+'?'+(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen;
+
+  // 첫 화면: 지난번에 본 화면(앱이 찍어 보낸 모습)을 먼저 보여 줘요. 탭을 누르면 그 탭의 지난 모습으로 바꾸고, 앱이 뜨자마자 그 탭으로 가요
+  var WSK=document.getElementById('wsk'),WSN=document.getElementById('wsn'),IC={"cal": "<i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15.6 15.6l4.4 4.4\"/><circle cx=\"10.8\" cy=\"10.8\" r=\"6.3\"/></svg></i><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16.6 4.4a2.1 2.1 0 0 1 3 3L8.4 18.6a2 2 0 0 1-.9.5l-3.1.9.9-3.1a2 2 0 0 1 .5-.9z\"/><path d=\"M14.5 6.5l3 3\"/></svg></i><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h9M18 8h2M4 16h2M11 16h9\"/><circle cx=\"15.5\" cy=\"8\" r=\"2.3\"/><circle cx=\"8.5\" cy=\"16\" r=\"2.3\"/></svg></i>", "gg": "<i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg></i><i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8.5\" r=\"3.6\"/><path d=\"M4.8 19.5c1.2-3.3 4-5 7.2-5s6 1.7 7.2 5\"/></svg></i>", "bk": "<i><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h9M18 8h2M4 16h2M11 16h9\"/><circle cx=\"15.5\" cy=\"8\" r=\"2.3\"/><circle cx=\"8.5\" cy=\"16\" r=\"2.3\"/></svg></i>"},PEND='cal',SNW='';
+  function mon(t){var d=new Date(t);return d.getFullYear()*100+d.getMonth()}
+  function getSnap(w){try{var o=JSON.parse(localStorage.getItem('snap_'+w)||'null');if(!o||!o.h)return null;if(w==='cal'&&mon(o.t)!==mon(Date.now()))return null;if(Date.now()-o.t>30*864e5)return null;return o}catch(e){return null}}
+    /* 이번 달 사진이 없으면: 앱에서 받아 둔 빈 달력 틀로 이번 달을 그려요 */
+  function frameFor(){try{var o=JSON.parse(localStorage.getItem('snap_calf')||'null');if(!o||!o.h||Date.now()-o.t>400*864e5)return null;
+    var D=new DOMParser().parseFromString(o.h,'text/html'),tp=D.getElementById('frwk'),cal=D.getElementById('cal'),mt=D.getElementById('mt');if(!tp||!cal)return null;
+    var n=new Date(),y=n.getFullYear(),m=n.getMonth(),td=n.getDate(),f=new Date(y,m,1).getDay(),L=new Date(y,m+1,0).getDate(),W=Math.ceil((f+L)/7),h='';
+    var t0=tp.content?tp.content.firstElementChild:tp.firstElementChild;if(!t0)return null;
+    if(t0.classList.contains('pm')){var g=t0.cloneNode(false);
+      for(var w=0;w<W;w++){h+='<i class="kwl" style="grid-row:'+(2*w+1)+'"></i>';var kb='';
+        for(var c=0;c<7;c++){var k=w*7+c-f+1,dt=new Date(y,m,k),out=k<1||k>L,pst=k<td,tdy=!out&&k===td,wk=(!out&&c===0?' wsun':!out&&c===6?' wsat':'');
+          var cl=(out?' oth ox':'')+wk+(pst?' pst':'')+(tdy?' sel':'');
+          h+='<div class="kd2'+cl+(tdy?' tdc':'')+'" style="grid-column:'+(c+1)+';grid-row:'+(2*w+1)+'"><span class="dl"><span class="n '+(c===0?'sun':c===6?'sat':'')+(tdy?' tdy':'')+'">'+dt.getDate()+'</span></span></div>';
+          kb+='<div class="kb2'+cl+'" style="grid-column:'+(c+1)+';grid-row:'+(2*w+2)+'"></div>'}
+        h+=kb}
+      g.innerHTML=h;cal.innerHTML='';cal.appendChild(g)}
+    else{for(var w2=0;w2<W;w2++){var e=t0.cloneNode(true),cs=e.querySelectorAll('.hd2'),ns=e.querySelectorAll('.nm');for(var c2=0;c2<7&&c2<cs.length;c2++){var k2=w2*7+c2-f+1,dt2=new Date(y,m,k2),out2=k2<1||k2>L,x=cs[c2];x.className='hd2 g'+(out2?' ox':'');var dn=x.querySelector('.dn');if(dn){dn.className='dn'+(c2===0?' sun':c2===6?' sat':' ')+(!out2&&k2===td?' tdy':'');var dnn=dn.querySelector('.dnn');if(dnn)dnn.textContent=dt2.getDate()}if(ns[c2])ns[c2].className='nm'+(out2?' ox':'')}h+=e.outerHTML}cal.innerHTML=h}
+    if(mt)mt.textContent=y+'년 '+(m+1)+'월';tp.remove();
+    return {h:'<!DOCTYPE html>'+D.documentElement.outerHTML,y:0,sc:[],ico:o.ico||'',t:o.t}}catch(e){return null}}
+  function showTab(w){var o=getSnap(w);if(!o&&w==='cal')o=frameFor();WSK.setAttribute('data-w',w);[].forEach.call(WSK.querySelectorAll('.sw b'),function(x){x.className=x.getAttribute('data-w')===w?'on':''});
+    document.getElementById('wti').innerHTML=(w==='cal'&&o&&o.ico)?o.ico:IC[w];
+    if(o){if(SNW!==w){SNW=w;WSN.onload=function(){try{var d=WSN.contentDocument;(d.scrollingElement||d.documentElement).scrollTop=o.y||0;(o.sc||[]).forEach(function(a){var el=d.getElementById(a[0]);if(el){el.scrollLeft=a[1];el.scrollTop=a[2]}})}catch(e){}};WSN.srcdoc=o.h}WSK.classList.add('sn')}else WSK.classList.remove('sn')}
+  showTab('cal');
+  if(!localStorage.getItem('snap_calf')){try{fetch('frame.html',{cache:'force-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){if(!t||t.indexOf('frwk')<0)return;try{localStorage.setItem('snap_calf',JSON.stringify({h:t,t:Date.now(),ico:''}))}catch(x){}if(PEND==='cal'&&!getSnap('cal')&&WSK.parentNode)showTab('cal')}).catch(function(){})}catch(x){}}
+  WSK.querySelector('.sw').addEventListener('click',function(e){var b=e.target.closest('[data-w]');if(!b)return;PEND=b.getAttribute('data-w');showTab(PEND)});
+  function fromApp(e){return /^https:\/\/[a-z0-9-]+\.(googleusercontent\.com|google\.com)$/.test(e.origin||'')}
+  var SENT=0;
+  window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!fromApp(e))return;
+    if(d.gg==='snap'&&/^(cal|calf|gg|bk)$/.test(d.w)&&typeof d.h==='string'&&d.h.length<1800000){var o={h:d.h,y:+d.y||0,sc:Array.isArray(d.sc)?d.sc.slice(0,20):[],ico:typeof d.ico==='string'&&d.ico.length<4000?d.ico:'',t:Date.now()};try{localStorage.setItem('snap_'+d.w,JSON.stringify(o))}catch(x){try{localStorage.removeItem('snap_'+d.w)}catch(y){}}return}
+    if(d.gg==='ready'){if(PEND!=='cal'&&!SENT){SENT=1;try{e.source.postMessage({gg:'go',w:PEND},'*')}catch(x){}}if((d.w||'cal')===PEND)skOff()}
+  });
+  // 앱이 준비되면 뼈대 화면을 걷어요
+  function skOff(){var k=document.getElementById('wsk');if(!k||k.classList.contains('out'))return;k.classList.add('out');setTimeout(function(){k.style.display='none'},300)}
+  document.getElementById('app').addEventListener('load',function(){setTimeout(skOff,12000)});
   setTimeout(skOff,25000);
   window.addEventListener('message',function(e){var d=e.data;if(d&&typeof d==='object'&&d.gg==='ready'&&PEND==='cal'&&(d.w||'cal')==='cal')skOff()});
   // 입력칸을 눌러 아이폰이 저절로 확대한 채로 남으면 원래 크기로 되돌려요
