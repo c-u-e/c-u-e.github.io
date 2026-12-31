@@ -1543,6 +1543,16 @@ html.wood .gp{background:#1c150e!important;clip-path:none!important;-webkit-mask
 #vs .srow.stk{gap:0!important}
 #vs .srow.stk .ss{position:relative;box-shadow:0 1px 0 rgba(0,0,0,.22),0 1.5px 2px -.5px rgba(0,0,0,.3),0 3px 5px -2px rgba(0,0,0,.16)!important}
 #vs .srow.stk .ss::after{box-shadow:none!important}
+</style><style>/* 책등과 표지 사이 틈 없게: 책등이 표지 안쪽으로 살짝 겹침 */
+html #cvs:not(.go) .cv.bk.on .bs{left:calc(var(--dm) * var(--k,1) * -1px + 1.5px)!important}
+#bki .bksp{left:calc(2px - var(--th,16px))!important}
+/* 회색 책장: 단정한 무광 회색(원목과 같은 모양, 색만 다름) */
+.woodb+.woodb{margin-left:8px}
+html.wood.gray #vs .srow:not(.pal):not(.stk){border-left-color:#d3d2cf!important;border-right-color:#d3d2cf!important;box-shadow:inset 7px 0 7px -5px rgba(0,0,0,.16),inset -7px 0 7px -5px rgba(0,0,0,.16)!important;
+ background:repeating-linear-gradient(180deg,#b9b8b4 0,#c6c5c1 10px,#cdccc8 30px,#d1d0cc calc(var(--HD) + var(--L)),#ebeae7 calc(var(--HD) + var(--L)),#deddda calc(var(--HD) + var(--L) + 3px),#d4d3cf calc(var(--HD) + var(--L) + 10px),#bdbcb8 calc(var(--HD) + var(--L) + var(--BD)))!important}
+html.wood.gray #vs .srow:not(.pal):not(.stk)::before{background:linear-gradient(180deg,#e4e3e0,#d6d5d2 70%,#bebdb9)!important}
+html.wood.gray #vs .srow:not(.pal):not(.stk) .ss{box-shadow:-.6px 0 0 #2a2927,.6px 0 0 #2a2927!important}
+html.wood.gray .gp{background:#2a2927!important}
 </style></head>
 <body>
 <div class="wrap">
@@ -2348,8 +2358,8 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
 })();
 </script><script>
 (function(){const N=a=>{a=((a%360)+540)%360-180;return a};
- function apply(V,a,now){const sh=d=>{const c=Math.cos(d*Math.PI/180);return c<=0?.2:+(0.2*(1-c)).toFixed(3)};const F=[['.bkif',a],['.bksp',a-90],['.bkbf',a-180]];
-  F.forEach(([q,d])=>{const e=V.querySelector(q);if(!e)return;let s=e.querySelector(':scope>.bksh');if(!s){s=document.createElement('i');s.className='bksh';e.appendChild(s)}const v=String(sh(N(d)));if(s.style.getPropertyValue('--sh')!==v)s.style.setProperty('--sh',v)});
+ function apply(V,a,now){const sh=(d,x)=>{const c=Math.cos(d*Math.PI/180);return c<=0?.24:+(0.04+0.2*(1-c)+(x||0)).toFixed(3)};const F=[['.bkif',a],['.bksp',a-90,.06],['.bkbf',a-180]];
+  F.forEach(([q,d,x])=>{const e=V.querySelector(q);if(!e)return;let s=e.querySelector(':scope>.bksh');if(!s){s=document.createElement('i');s.className='bksh';e.appendChild(s)}const v=String(sh(N(d),x));if(s.style.getPropertyValue('--sh')!==v)s.style.setProperty('--sh',v)});
   const hide=()=>{V.classList.toggle('hf',Math.abs(N(a))>88);V.classList.toggle('hs',Math.abs(N(a-90))>88);V.classList.toggle('hb',Math.abs(N(a-180))>88)};clearTimeout(V._hv);if(now)hide();else{V.classList.remove('hf','hs','hb');V._hv=setTimeout(hide,400)}}
  function vis(V){const k=V.querySelector('.bk3');if(!k)return;if(V.classList.contains('op')||V.classList.contains('cl')){V.classList.remove('hf','hs','hb');return}const m=/rotateY\((-?[\d.]+)deg\)/.exec(k.style.transform||''),a=m?parseFloat(m[1]):28,snap=/transform/.test(k.style.transition||'');apply(V,a,!snap)}
  new MutationObserver(ms=>{const V=document.getElementById('bki');if(!V)return;for(const m of ms){if(m.type==='childList'){for(const n of m.addedNodes)if(n.id==='bki'){setTimeout(()=>vis(n),50);return}}else if(m.target.classList&&m.target.classList.contains('bk3')){vis(V);return}}}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style']});
@@ -2379,8 +2389,8 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
  let t=0;const skip=n=>n.classList&&(n.classList.contains('gp')||n.classList.contains('sd'));const go=ms=>{if(ms&&ms.every&&ms.every(m=>[...m.addedNodes,...m.removedNodes].every(skip)))return;clearTimeout(t);t=setTimeout(run,300)};new MutationObserver(go).observe(document.body,{childList:true,subtree:true});addEventListener('resize',()=>go());document.addEventListener('load',()=>go(),true);go();
 })();
 </script><script>
-(function(){if(!window.BK_PREVIEW)return;const D=document.documentElement;if(localStorage.getItem('fvc.wood')==='1')D.classList.add('wood');
- function add(){const s=document.querySelector('[data-sv="s"]');if(!s)return;const md=s.parentNode;if(md.querySelector('.woodb'))return;const b=document.createElement('button');b.className='woodb'+(D.classList.contains('wood')?' on':'');b.textContent='원목';b.onclick=e=>{e.stopPropagation();const on=!D.classList.contains('wood');D.classList.toggle('wood',on);b.classList.toggle('on',on);try{localStorage.setItem('fvc.wood',on?'1':'0')}catch(_){}};md.appendChild(b)}
+(function(){if(!window.BK_PREVIEW)return;const D=document.documentElement;const set=v=>{D.classList.toggle('wood',v==='1'||v==='g');D.classList.toggle('gray',v==='g')};set(localStorage.getItem('fvc.wood'));
+ function add(){const s=document.querySelector('[data-sv="s"]');if(!s)return;const md=s.parentNode;if(md.querySelector('.woodb'))return;const cur=()=>localStorage.getItem('fvc.wood')||'0';const mk=(v,t)=>{const b=document.createElement('button');b.className='woodb';b.dataset.wv=v;b.textContent=t;b.onclick=e=>{e.stopPropagation();const n=cur()===v?'0':v;try{localStorage.setItem('fvc.wood',n)}catch(_){}set(n);md.querySelectorAll('.woodb').forEach(x=>x.classList.toggle('on',x.dataset.wv===n))};b.classList.toggle('on',cur()===v);return b};md.appendChild(mk('1','원목'));md.appendChild(mk('g','회색'))}
  let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(add,150)}).observe(document.body,{childList:true,subtree:true});add();
 })();
 </script><script>
