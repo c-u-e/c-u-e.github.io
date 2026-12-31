@@ -1553,6 +1553,16 @@ html.wood.gray #vs .srow:not(.pal):not(.stk){border-left-color:#d3d2cf!important
 html.wood.gray #vs .srow:not(.pal):not(.stk)::before{background:linear-gradient(180deg,#e4e3e0,#d6d5d2 70%,#bebdb9)!important}
 html.wood.gray #vs .srow:not(.pal):not(.stk) .ss{box-shadow:-.6px 0 0 #2a2927,.6px 0 0 #2a2927!important}
 html.wood.gray .gp{background:#2a2927!important}
+</style><style>/* 그림자: 오전 시안(선생이 더 진짜 같다고 한 것) 값으로 되돌림. 각진 위끝·붙은 간격·까만 틈·띠지 단차는 그대로 */
+html #vs .srow:not(.pal):not(.stk) .ss:not(.pc)::after,html #cvs .cv.bk:not(.on)::after{background:linear-gradient(180deg,rgba(255,255,255,.26) 0,rgba(255,255,255,0) 1.4%),linear-gradient(90deg,rgba(20,16,12,.34) 0,rgba(20,16,12,.12) 4%,rgba(255,255,255,.11) 12%,rgba(255,255,255,0) 24%,rgba(0,0,0,0) 76%,rgba(20,16,12,.10) 90%,rgba(20,16,12,.32) 100%)!important}
+html #vs .srow.stk{position:relative;padding-bottom:14px!important}
+html #vs .srow.stk::after{content:"";position:absolute;left:5%;right:5%;bottom:3px;height:14px;background:radial-gradient(ellipse 50% 50% at 50% 35%,rgba(0,0,0,.24),rgba(0,0,0,0));pointer-events:none;display:block!important}
+html #vs .srow.stk .ss{position:relative;box-shadow:0 1px 0 rgba(20,16,12,.42),0 2px 3px rgba(0,0,0,.10)!important}
+html #vs .srow.stk .ss:not(.pc)::after{background:linear-gradient(180deg,rgba(255,255,255,.24) 0,rgba(255,255,255,.08) 9%,rgba(255,255,255,0) 22%,rgba(0,0,0,0) 70%,rgba(20,16,12,.12) 87%,rgba(20,16,12,.36) 100%),linear-gradient(90deg,rgba(255,255,255,.12) 0,rgba(255,255,255,0) 1.4%,rgba(0,0,0,0) 98.6%,rgba(0,0,0,.14))!important;box-shadow:none!important}
+/* 회색 책장 = 오전 시안의 회색 바탕(위가 조금 더 그늘지고 아래로 옅어짐) + 단정한 선반 판 */
+html.wood.gray #vs .srow:not(.pal):not(.stk){border-left-color:#e6e5e2!important;border-right-color:#e6e5e2!important;box-shadow:inset 6px 0 6px -4px rgba(38,32,26,.10),inset -6px 0 6px -4px rgba(38,32,26,.10)!important;
+ background:repeating-linear-gradient(180deg,#d9d7d3 0,#e5e4e1 calc(var(--HD) + var(--L)),#f1f0ee calc(var(--HD) + var(--L)),#e9e8e5 calc(var(--HD) + var(--L) + 3px),#dfdeda calc(var(--HD) + var(--L) + var(--BD)))!important}
+html.wood.gray #vs .srow:not(.pal):not(.stk)::before{background:linear-gradient(180deg,#f1f0ee,#e6e5e2 70%,#d5d4d0)!important}
 </style></head>
 <body>
 <div class="wrap">
