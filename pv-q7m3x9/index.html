@@ -2358,7 +2358,7 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
 })();
 </script><script>
 (function(){const N=a=>{a=((a%360)+540)%360-180;return a};
- function apply(V,a,now){const sh=(d,x)=>{const c=Math.cos(d*Math.PI/180);return c<=0?.24:+(0.04+0.2*(1-c)+(x||0)).toFixed(3)};const F=[['.bkif',a],['.bksp',a-90,.06],['.bkbf',a-180]];
+ function apply(V,a,now){const sh=(d,x)=>{const c=Math.cos(d*Math.PI/180);return c<=0?.22:+(0.2*(1-c)+(x||0)).toFixed(3)};const F=[['.bkif',a],['.bksp',a-90,.08],['.bkbf',a-180]];
   F.forEach(([q,d,x])=>{const e=V.querySelector(q);if(!e)return;let s=e.querySelector(':scope>.bksh');if(!s){s=document.createElement('i');s.className='bksh';e.appendChild(s)}const v=String(sh(N(d),x));if(s.style.getPropertyValue('--sh')!==v)s.style.setProperty('--sh',v)});
   const hide=()=>{V.classList.toggle('hf',Math.abs(N(a))>88);V.classList.toggle('hs',Math.abs(N(a-90))>88);V.classList.toggle('hb',Math.abs(N(a-180))>88)};clearTimeout(V._hv);if(now)hide();else{V.classList.remove('hf','hs','hb');V._hv=setTimeout(hide,400)}}
  function vis(V){const k=V.querySelector('.bk3');if(!k)return;if(V.classList.contains('op')||V.classList.contains('cl')){V.classList.remove('hf','hs','hb');return}const m=/rotateY\((-?[\d.]+)deg\)/.exec(k.style.transform||''),a=m?parseFloat(m[1]):28,snap=/transform/.test(k.style.transition||'');apply(V,a,!snap)}
