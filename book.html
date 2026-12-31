@@ -1133,6 +1133,16 @@ html #cvs:not(.go) .cv.bk.on .bs{opacity:1!important;left:calc(var(--dm) * var(-
 #bki .bksp{border-radius:2px 1px 1px 2px}
 /* 메인 입체 책도 이음 부드럽게 */
 html #cvs .cv.bk.on .bc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.04) 30%,rgba(255,255,255,.08) 55%,rgba(255,255,255,0));pointer-events:none;z-index:2}
+</style><style>/* 메인 그 자리에서 펼치기 */
+#cvs .cv.bk .bpg{display:none}
+#cvs .cv.bk.on.mop .bpg{display:block;position:absolute;inset:0;background:#fbfaf6;border-radius:0 3px 3px 0;overflow:hidden;z-index:1}
+#cvs .cv.bk.on.mop .bpg .bkip{position:absolute;inset:0;overflow:auto;padding:9% 9% 9% 11%;font-size:12px;-webkit-overflow-scrolling:touch}
+#cvs .cv.bk.on.mop .bpg .bpst{position:absolute;top:.8%;bottom:0;right:0;width:5px;background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 50%),repeating-linear-gradient(90deg,#f6f3ec 0 .7px,#e2ddd2 .7px 1.4px)}
+html #cvs .cv.bk.on .bc{transition:transform .8s cubic-bezier(.35,0,.2,1),background .1s!important;z-index:2}
+html #cvs:not(.go) .cv.bk.on.mop .bc{transform:rotateY(-158deg)!important}
+html #cvs .cv.bk.on.mop2 .bc img,html #cvs .cv.bk.on.mop2 .bc::after,html #cvs .cv.bk.on.mop2 .bc::before{opacity:0!important}
+html #cvs .cv.bk.on.mop2 .bc{background:color-mix(in srgb,var(--c,#ddd) 28%,#f3efe7)!important}
+html #cvs .cv.bk.on.mop{z-index:5}
 </style></head>
 <body>
 <div class="wrap">
@@ -1566,6 +1576,9 @@ function infH(b,ld){const f=b.inf||{},R=infRows(b);const row=([k,v])=>v?`<div cl
  ${f.ds?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bids">${esc(f.ds).replace(/\n/g,'<br>')}</p></div>`:ld?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bidl" aria-label="불러오는 중"><i></i><i></i><i></i></p></div>`:''}`}
 /* 표지가 열릴 때만: 표지를 세로 10조각으로 나눠 이어 붙이고, 조각마다 조금씩 늦게 따라오게 해서 책등에서 끝으로 갈수록 부드럽게 휘었다 평평하게 내려앉음 */
 function bkCurl(V){const cv=V.querySelector('.bkicv'),im=cv&&cv.querySelector('.bkif img');if(!(im&&im.naturalWidth)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{const N=10,W=cv.clientWidth,H=cv.clientHeight,ar=im.naturalWidth/im.naturalHeight;let dw=W+4,dh=H+4;if(dw/dh<ar)dw=dh*ar;else dh=dw/ar;const ox=(dw-W)/2,oy=(dh-H)/2,u=String(im.currentSrc||im.src).replace(/"/g,'%22');let h='';for(let i=N-1;i>=0;i--){const k=(1.2+7.5*Math.pow(i/(N-1),2)).toFixed(2);h=`<div class="bks${i?' bkn':''}" style="--k:${k}"><b class="f" style="background-image:url(&quot;${u}&quot;);background-size:${dw.toFixed(1)}px ${dh.toFixed(1)}px;background-position:${(-(i*W/N)-ox).toFixed(1)}px ${(-oy).toFixed(1)}px"></b><b class="k"></b>${h}</div>`}let c=cv.querySelector('.bkcu');if(c)c.remove();c=document.createElement('div');c.className='bkcu';c.innerHTML=h;cv.appendChild(c);V.classList.remove('cu');void V.offsetWidth;V.classList.add('cu');clearTimeout(V._cu);V._cu=setTimeout(()=>{V.classList.remove('cu');c.remove()},760)}catch(_){}}
+/* 메인: 이번 회차 책을 누르면 그 자리에서 표지가 열리고 안쪽에 책 정보, 한 번 더 누르면 닫혀요 */
+function mainOpen(c,b){if(c.classList.contains('mop')){c.classList.remove('mop2');clearTimeout(c._mt);c._mt=setTimeout(()=>c.classList.remove('mop'),30);return}let pg=c.querySelector('.bpg');if(!pg){pg=document.createElement('div');pg.className='bpg';c.insertBefore(pg,c.firstChild)}const need=(!b.inf||b.inf.v!==4)&&b.isbn&&GAS;pg.innerHTML='<div class="bkip">'+infH(b,need)+'</div><i class="bpst"></i>';c.classList.add('mop');clearTimeout(c._mt);c._mt=setTimeout(()=>c.classList.add('mop2'),380);
+ if(need)google.script.run.withSuccessHandler(r=>{try{const x=JSON.parse(r||'{}');if(x&&(x.pd||x.ds||x.pw)){b.inf=x;save()}}catch(_){}if(c.isConnected)pg.innerHTML='<div class="bkip">'+infH(b,false)+'</div><i class="bpst"></i>'}).withFailureHandler(()=>{if(c.isConnected)pg.innerHTML='<div class="bkip">'+infH(b,false)+'</div><i class="bpst"></i>'}).bookInfo(b.isbn)}
 function bkOpen(V){if(V.classList.contains('op'))return;bkCurl(V);V.classList.add('op')}
 function bkInfo(b,op){if(!b||!b.t)return;if(b.cv)b.cv=cvHi(b.cv);try{backOk(backOf(b))}catch(_){}let V=$('bki');if(V)V.remove();V=document.createElement('div');V.id='bki';
  const cv=(okU(b.cv)||/^data:image\//.test(b.cv||''))?cvBest(b):'';
@@ -1665,7 +1678,7 @@ function goR(nr){const last=nR();nr=Math.max(1,Math.min(last,nr));if(nr===R){con
 {const el=$('cvs'),stop=()=>{if(el._sa){cancelAnimationFrame(el._sa);el._sa=0}SNAPLOCK=0;window.UT=Date.now()};['touchstart','pointerdown','wheel'].forEach(t=>el.addEventListener(t,()=>{window.UTOUCH=t!=='wheel';stop()},{passive:true}));['touchend','touchcancel','pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{window.UTOUCH=false;window.UT=Date.now()},{passive:true}));el.addEventListener('scroll',()=>{if(window.UTOUCH||Date.now()-(window.UT||0)<250)window.UT=Date.now()},{passive:true})}
 function userBusy(){return !!window.UTOUCH||Date.now()-(window.UT||0)<350}
 function preCovers(){document.querySelectorAll('#cvs .bc img[loading="lazy"]').forEach(i=>{i.loading='eager'})}
-$('cvs').onclick=e=>{const cv=$('cvs');if(cv._lp&&Date.now()-cv._lp<700)return;if(cv._dr&&Date.now()-cv._dr<400)return;const c=e.target.closest('[data-r]');if(!c)return;if(c.classList.contains('on')&&+c.dataset.r===R){const b=TM().books[c.dataset.o];if(b&&b.t){bkInfo(b,1);return}}goR(+c.dataset.r)};
+$('cvs').onclick=e=>{const cv=$('cvs');if(cv._lp&&Date.now()-cv._lp<700)return;if(cv._dr&&Date.now()-cv._dr<400)return;if(e.target.closest('.bpg'))return;const c=e.target.closest('[data-r]');if(!c)return;if(c.classList.contains('on')&&+c.dataset.r===R){const b=TM().books[c.dataset.o];if(b&&b.t){mainOpen(c,b);return}}goR(+c.dataset.r)};
 function openFind(o,T){if(!P[o])return;FT=T||B;closeEd();$('setp').hidden=true;$('setb').classList.remove('op');$('fnd').hidden=false;bkSearchUI(o)}
 function closeFind(){$('fnd').hidden=true;$('bed').innerHTML=''}
 function closeEd(){document.querySelectorAll('#tb tr.edr').forEach(x=>x.remove());document.querySelectorAll('#tb .edon').forEach(x=>x.classList.remove('edon'))}
