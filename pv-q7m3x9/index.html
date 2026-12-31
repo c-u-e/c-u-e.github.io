@@ -1471,6 +1471,12 @@ html #cvs .cv.bk.on .bc::after{bottom:0!important;background:linear-gradient(90d
 /* 쌓기: 띠지 부분이 위아래로 아주 살짝 두툼하게, 경계에 또렷한 단차 */
 #vs .srow.stk .ss.hb{clip-path:polygon(0 .6px,var(--bt) .6px,var(--bt) 0,100% 0,100% 100%,var(--bt) 100%,var(--bt) calc(100% - .6px),0 calc(100% - .6px))}
 #vs .srow.stk .ss.hb:not(.pc)::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--bt) - 3px);width:4.5px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.12) 60%,rgba(255,255,255,.32) 70%,rgba(255,255,255,0));pointer-events:none;z-index:3}
+</style><style>/* 띠지 단차 조금 더 또렷하게(책장·메인 줄) */
+#vs .srow:not(.pal):not(.stk) .ss.hb,#cvs .cv.bk.hb:not(.on){clip-path:polygon(.7px 0,calc(100% - .7px) 0,calc(100% - .7px) var(--bt),100% var(--bt),100% 100%,0 100%,0 var(--bt),.7px var(--bt))!important}
+#vs .srow:not(.pal):not(.stk) .ss.hb:not(.pc)::before,#cvs .cv.bk.hb:not(.on)::before{content:"";display:block!important;position:absolute;left:0;right:0;top:calc(var(--bt) - 3px);height:4.5px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.16) 62%,rgba(255,255,255,.45) 68%,rgba(255,255,255,.12) 85%,rgba(255,255,255,0));pointer-events:none;z-index:3}
+/* 원목: 바닥 판과 안쪽 그늘 */
+html.wood #vs .srow:not(.pal):not(.stk){position:relative;margin-bottom:16px!important;background:linear-gradient(180deg,rgba(58,40,22,.22) 0,rgba(58,40,22,.10) 30%,rgba(58,40,22,.05) 100%)!important}
+html.wood #vs .srow:not(.pal):not(.stk)::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:13px;background:linear-gradient(180deg,#e2c79f 0,#d6b78a 2px,#cba979 8px,#b48c5a 12px,#9c7646 13px);pointer-events:none}
 </style></head>
 <body>
 <div class="wrap">
@@ -2300,7 +2306,7 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
 })();
 </script><script>
 (function(){const G=[0,1,0,.5,1,0,.5,0,1,0,.5,1];
- function col(b){const im=b.querySelector('img');let c=null;try{if(im&&typeof edgeOf==='function'){const e=edgeOf(im);if(e&&e[0])c=e[0]}}catch(_){}if(c)return `rgb(${c[0]},${c[1]},${c[2]})`;return getComputedStyle(b).backgroundColor||'#999'}
+ function col(b){const im=b.querySelector('img');let c=null;try{if(im&&typeof edgeOf==='function'){const e=edgeOf(im);if(e&&e[0])c=e[0]}}catch(_){}if(c)return `rgb(${c[0]},${c[1]},${c[2]})`;return 'rgba(60,50,40,.35)'}
  function run(){const sets=[];document.querySelectorAll('#vs .srow:not(.stk):not(.pal)').forEach(r=>sets.push([r,[].filter.call(r.children,e=>e.classList.contains('ss'))]));const sh=document.querySelector('#cvs .shf');if(sh)sets.push([sh,[].filter.call(sh.children,e=>e.classList.contains('bk'))]);
   sets.forEach(([C,L])=>{const R=[];L.forEach((b,i)=>{if(!i)return;const a=L[i-1];if(a.classList.contains('on')||b.classList.contains('on'))return;const ab=a.offsetTop+a.offsetHeight,bb=b.offsetTop+b.offsetHeight;if(Math.abs(ab-bb)>=3)return;const dh=b.offsetHeight-a.offsetHeight;if(dh<2)return;const g=G[i%G.length],w=2;R.push([Math.round((b.offsetLeft-g-w)*10)/10,w+g,Math.round(b.offsetTop*10)/10,Math.round(dh*10)/10,col(b),b.dataset.bkc||'',b.offsetHeight])});
    const sig=JSON.stringify(R);if(C._ss===sig)return;C._ss=sig;C.querySelectorAll(':scope>.sd').forEach(e=>e.remove());R.forEach(([x,w,y,h,c,bk,H])=>{const e=document.createElement('i');e.className='sd'+(bk?' sdb':'');e.style.cssText=`left:${x}px;width:${w}px;top:${y}px;height:${h}px;background-color:${c}`+(bk?`;--sdi:url("${bk.replace(/"/g,'%22')}");--sdh:${H}px`:'');C.appendChild(e)})})}
