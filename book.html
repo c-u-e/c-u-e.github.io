@@ -1307,7 +1307,7 @@ function draw(){
  const sp2=k=>`<span${OE?` data-ok="${k}"`:''} class="${k===me?'om':(k===pv||k===nx2)?'nb':''}${OE&&k===OSEL?' sel':''}" style="--c:${col(me<0?k:me)}">${esc(P[k].n)}</span>`;
  const RO=mi2<0?O:O.map((_,j)=>O[(mi2-1+j+n)%n]);
  const h=Math.floor((n-1)/2),CEN=mi2<0?O:Array.from({length:n},(_,j)=>O[(mi2-h+j+n)%n]);
- const OV=LS.get('bkov','0')==='1'?'1':'0';document.documentElement.dataset.ov2=OV;
+ const OV=LS.get('bkov','1')==='1'?'1':'0';document.documentElement.dataset.ov2=OV;
  $('ord').innerHTML=
   `<div class="ov ov1">${RO.map(sp2).join('<i class="oa">→</i>')}</div><div class="ov ov2">${CEN.map(sp2).join('<i class="oa">→</i>')}</div><div class="ov ov3">${mi2<0?RO.map(sp2).join('<i class="oa">→</i>'):[pv,me,nx2].map(sp2).join('<i class="oa">→</i>')}</div>`}
  $('set').innerHTML='';ltOpt();
