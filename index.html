@@ -105,7 +105,7 @@
   var SENT=0;
   window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object'||!fromApp(e))return;
     if(d.gg==='snap'&&/^(cal|calf|gg|bk)$/.test(d.w)&&typeof d.h==='string'&&d.h.length<1800000){var o={h:d.h,y:+d.y||0,sc:Array.isArray(d.sc)?d.sc.slice(0,20):[],ico:typeof d.ico==='string'&&d.ico.length<4000?d.ico:'',t:Date.now()};try{localStorage.setItem('snap_'+d.w,JSON.stringify(o))}catch(x){try{localStorage.removeItem('snap_'+d.w)}catch(y){}}return}
-    if(d.gg==='ready'){if(PEND!=='cal'&&!SENT){SENT=1;try{e.source.postMessage({gg:'go',w:PEND},'*')}catch(x){}}if((d.w||'cal')===PEND)skOff()}
+    if(d.gg==='want'){['bk','gg'].forEach(function(w){var o=getSnap(w);if(o)try{e.source.postMessage({gg:'have',w:w,h:o.h},'*')}catch(x){}});try{if(localStorage.getItem('seen'))e.source.postMessage({gg:'seenok'},'*')}catch(x){}return}if(d.gg==='ready'){if(PEND!=='cal'&&!SENT){SENT=1;try{e.source.postMessage({gg:'go',w:PEND},'*')}catch(x){}}if((d.w||'cal')===PEND)skOff()}
   });
   // 앱이 준비되면 뼈대 화면을 걷어요
   function skOff(){var k=document.getElementById('wsk');if(!k||k.classList.contains('out'))return;k.classList.add('out');setTimeout(function(){k.style.display='none'},300)}
