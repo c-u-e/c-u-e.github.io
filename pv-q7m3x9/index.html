@@ -1535,7 +1535,6 @@ html.wood .gp{background:#1c150e!important;clip-path:none!important;-webkit-mask
 /* 띄운 책: 표지는 책등 옆 접는 선을 축으로 열림(접는 선 왼쪽 좁은 띠는 책등에 붙어 그대로) */
 #bki{--fx:2.9%}
 #bki .bkicv{transform-origin:var(--fx) 50%!important}
-#bki.op .bkicv,#bki.cu .bkicv,#bki.cl .bkicv{clip-path:inset(0 0 0 var(--fx))}
 #bki .bkfx{position:absolute;top:0;bottom:0;left:0;width:var(--fx);z-index:5;pointer-events:none;background-repeat:no-repeat;border-radius:2px 0 0 2px;opacity:0;overflow:hidden}
 #bki .bkfx::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.14))}
 #bki.op .bkfx,#bki.cu .bkfx,#bki.cl .bkfx{opacity:1}
@@ -2426,6 +2425,8 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
  let t=0;new MutationObserver(ms=>{if(ms.every(m=>m.type==='childList'&&[...m.addedNodes,...m.removedNodes].every(n=>n.classList&&(n.classList.contains('gp')||n.classList.contains('sd')||n.classList.contains('bkln')||n.classList.contains('bkly')))))return;clearTimeout(t);t=setTimeout(()=>{const V=document.getElementById('bki');if(V)pop(V);main()},320)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script><script>
+/* 닫기 버튼은 늘 화면 오른쪽 위(책 상자 안에 있으면 밖으로 꺼냄) */
+(function(){const mv=()=>{const V=document.getElementById('bki'),x=V&&V.querySelector('.bkix');if(x&&x.parentNode!==V)V.appendChild(x)};new MutationObserver(mv).observe(document.body,{childList:true,subtree:true})})();
 /* 띄운 책: 접는 선 왼쪽 띠(표지 그림 그대로) */
 (function(){function put(){const V=document.getElementById('bki');if(!V)return;const cv=V.querySelector('.bkicv'),im=cv&&cv.querySelector('.bkif img');if(!cv||!im||!im.naturalWidth)return;let s=V.querySelector('.bkfx');if(!s){s=document.createElement('i');s.className='bkfx';cv.parentNode.insertBefore(s,cv)}const b=window.imgBox?imgBox(im):[0,0,cv.clientWidth,cv.clientHeight],st=`background-color:var(--c,#ddd);background-image:url("${String(im.currentSrc||im.src).replace(/"/g,'%22')}");background-size:${b[2].toFixed(1)}px ${b[3].toFixed(1)}px;background-position:${b[0].toFixed(1)}px ${b[1].toFixed(1)}px`;if(s.dataset.st!==st){s.dataset.st=st;s.style.cssText=st}}
  let t=0;new MutationObserver(ms=>{if(ms.every(m=>[...m.addedNodes].every(n=>n.classList&&n.classList.contains('bkfx'))&&m.type==='childList'))return;clearTimeout(t);t=setTimeout(put,120)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('load',()=>{clearTimeout(t);t=setTimeout(put,120)},true)})();
