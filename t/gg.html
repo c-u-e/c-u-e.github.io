@@ -330,7 +330,7 @@ button:active{transform:scale(.97)}
  .sdt{font-size:14px;padding:20px 10px 8px}.gset{border-top:0;margin-top:0}}
 .sdn{display:grid;place-items:center;width:44px;height:44px;padding:0!important;margin-right:-10px!important}.sdn svg{width:22px;height:22px}.ftop .ftt{border:0;background:none;outline:0;padding:0;font:inherit;font-size:24px;font-weight:650;color:var(--on);margin:2px 0 6px;width:100%}
 .ftop .ftt::placeholder,.fmm input::placeholder{color:#d3d2cf}.fmm{min-height:36px}.fmm input{font-size:15px;padding:6px 0}
-.fdr{margin-top:6px}.ftop input.ftt{font-size:24px!important}.ftop .amtin input#fAmt{font-size:22px!important;font-weight:600}body.dcB .dch .dc,body.dcB .dch .dco{border:1px solid transparent;border-radius:8px;padding:3px 8px}body.dcB .dch .dc.on,body.dcB .dch .dco.on{border-color:#37352f;font-weight:600}.dyp2{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.dyp2.pin,.dyp2.pin b,.dyp2.pin small{color:#c9c8c5!important}.dyp2.pin b{font-weight:400}body.dcB .dch{gap:4px}body.dcB .dch .dc,body.dcB .dch .dco{padding:3px 7px}.dyp3 .pv3{font-size:13px;color:var(--onm);margin-left:6px}.pseg{display:flex;gap:2px;margin-right:-8px}.pseg button{border:0;background:none;font:inherit;font-size:14.5px;color:#b4b3b0;padding:8px 8px;min-height:40px}.pseg button.on{color:var(--on);font-weight:700}.dyv{cursor:pointer}.cr .ico{width:42px!important;height:42px!important}.cr .ico svg{width:24px!important;height:24px!important}.dyv .btg{flex-direction:row!important;align-items:baseline}.fdet{flex-wrap:wrap}.fdet .sw{flex-basis:100%;margin:0 0 12px;padding:0}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
+.fdr{margin-top:6px}.ftop input.ftt{font-size:24px!important}.ftop .amtin input#fAmt{font-size:22px!important;font-weight:600}body.dcB .dch .dc,body.dcB .dch .dco{border:1px solid transparent;border-radius:8px;padding:3px 8px}body.dcB .dch .dc.on,body.dcB .dch .dco.on{border-color:#37352f;font-weight:600}.dyp2{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.dyp2.pin,.dyp2.pin b,.dyp2.pin small{color:#c9c8c5!important}.dyp2.pin b{font-weight:400}body.dcB .dch{gap:4px}body.dcB .dch .dc,body.dcB .dch .dco{padding:3px 7px}.dyp3 .pv3{font-size:13px;color:var(--onm);margin-left:6px}.pseg{display:flex;gap:2px;margin-right:-8px}.pseg button{border:0;background:none;font:inherit;font-size:14.5px;color:#b4b3b0;padding:8px 8px;min-height:40px}.pseg button.on{color:var(--on);font-weight:700}.dyv{cursor:pointer}.cr .ico{width:42px!important;height:42px!important}.cr .ico svg{width:24px!important;height:24px!important}.dyv .btg{flex-direction:row!important;align-items:baseline}.fdet{flex-wrap:wrap}.fdet .sw{flex-basis:100%;margin:0 0 12px;padding:0}.cat svg{width:46px!important;height:46px!important;padding:11px!important;border-radius:13px!important}.cat{font-size:13px}.ftop+.blk,.ftop~.blk:has(.cats){padding-top:0}.ftop{padding-bottom:0!important}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
 <aside id="side"></aside><div class="scrim" id="scrim"></div>
 <div class="wrap"><div class="in" id="app"></div></div>
 <nav class="tabs">
@@ -461,7 +461,7 @@ function transfers(t){
  while(i<db.length&&j<cr.length){const a=Math.min(db[i].v,cr[j].v);{const ar=Math.round(a/10)*10;if(ar>=10)out.push({from:db[i].id,to:cr[j].id,amt:ar})}/* 보낼 돈은 10원 단위로 */db[i].v-=a;cr[j].v-=a;if(db[i].v<1)i++;if(cr[j].v<1)j++}
  return out;
 }
-const isDone=t=>t.ex.length>0&&!transfers(t).length;
+const isDone=t=>t.ex.length>0&&!!t.end&&t.end<today()&&!transfers(t).length;
 
 function isWide(){return matchMedia('(min-width:900px)').matches}
 function toggleSide(){if(isWide())document.body.classList.toggle('sc');else document.body.classList.toggle('so')}
@@ -956,7 +956,7 @@ function openForm(id,pre){window._amtF=0;
  if(pre){F.amount=pre.amount;F.title=pre.title;F.cat=guess(pre.title)||'etc';F.cur='KRW';if(usePot(t))F.payer='pot'}
  const draw=()=>{
   const all=F.w.length===t.members.length;
-  sheet(`<div class="shh"><b>${e?'지출 편집':'지출 추가'}</b><button class="x" id="x">닫기</button></div>
+  sheet(`<div class="shh"><b></b><button class="x" id="x">닫기</button></div>
 
   <div class="ftop"><input class="ftt" id="fTitle" enterkeyhint="next" value="${esc(F.title)}" placeholder="제목" aria-label="제목">
   <div class="amtin"><input id="fAmt" inputmode="numeric" enterkeyhint="next" placeholder="0" value="${F.amount?F.amount.toLocaleString('ko-KR'):''}" aria-label="금액">${t.abroad?`<button class="cu" id="fCur">${F.cur==='KRW'?'원':CUR[F.cur].n}</button>`:'<span>원</span>'}</div>
@@ -971,7 +971,7 @@ function openForm(id,pre){window._amtF=0;
    $('fCur')&&($('fCur').onclick=()=>{const o=[...curs(t),'KRW'];F.cur=o[(o.indexOf(F.cur)+1)%o.length];F.curSet=true;draw()});
    const a=$('fAmt');
    const ar=a.closest&&a.closest('.ftop');ar&&(ar.onclick=ev=>{if(!ev.target.closest('button,input'))a.focus()});
-   const nx=(el,to)=>el&&(el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();to?$(to)&&$(to).focus():el.blur()}});nx(a,'fTitle');nx($('fTitle'),'fMemo');if(!e&&!window._amtF){window._amtF=1;setTimeout(()=>{try{a.focus()}catch(_){}},60)}nx($('fMemo'),null);
+   const nx=(el,to)=>el&&(el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();to?$(to)&&$(to).focus():el.blur()}});nx(a,'fTitle');nx($('fTitle'),'fMemo');if(!window._amtF){window._amtF=1;try{a.focus({preventScroll:true});const n=a.value.length;a.setSelectionRange&&a.setSelectionRange(n,n)}catch(_){}}nx($('fMemo'),null);
    const fit=()=>a.style.width=Math.max(0.75,(a.value||'0').length*0.6+0.15)+'em';fit();
    a.oninput=()=>{const n=+a.value.replace(/\D/g,'')||0;F.amount=n;a.value=n?n.toLocaleString('ko-KR'):'';fit();const s=F.w.length&&n?inC(n/F.w.length,F.cur):inC(0,F.cur);$('per')&&($('per').textContent=s);document.querySelectorAll('[data-sh]').forEach(el=>el.textContent=F.w.includes(el.dataset.sh)&&n?s:'');$('fSave').disabled=!n};
    $('fMemo').oninput=ev=>F.memo=ev.target.value;
@@ -1140,7 +1140,7 @@ function openSettings(){
  ${dateRows(t.start,t.end)}
  ${picker(t.members,'친구')}<hr>
  <div class="lock"><span>해외 여행</span><button class="tg${t.abroad?' on':''}" id="abT" aria-label="해외 여행" aria-pressed="${!!t.abroad}"></button></div>
- <div class="lock"><span>공금 모드</span><button class="tg${t.potMode?' on':''}" id="potT" aria-label="공금 모드" aria-pressed="${!!t.potMode}"></button></div>
+ <div class="lock"><span>공금</span><button class="tg${t.potMode?' on':''}" id="potT" aria-label="공금" aria-pressed="${!!t.potMode}"></button></div>
  ${abroadHtml(t)}<button class="lk" id="delTrip" style="color:#d44c47;margin:30px 0 0 auto">여행 지우기</button></div>`,()=>{
   $('delTrip')&&($('delTrip').onclick=()=>openDelTrip(t));$('potT')&&($('potT').onclick=()=>{t.potMode=!t.potMode||undefined;draw()});
   $('abT').onclick=()=>{t.abroad=!t.abroad;if(t.abroad){if(!nats(t).length){const f=findNation(t.name)||NATION[0];t.nations=[{n:f[0],c:f[1]}]}t.cur=t.nations[0].c}else t.natSet=true;draw()};
