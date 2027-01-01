@@ -437,7 +437,7 @@ function balances(t){
  t.pays.forEach(p=>{g(p.from).sent+=p.amt;g(p.to).recv+=p.amt});
  /* 정산 끝난 미리: 낸 돈·쓴 돈엔 그대로 들어가고, 그 몫은 이미 주고받은 돈으로 쳐서 남은 정산에서만 빠져요 */
  t.ex.filter(e=>inc(e)&&e.prep&&e.prepDone&&e.payer!=='pot').forEach(e=>{const s=V(e)/e.w.length;e.w.forEach(id=>{if(id===e.payer)return;g(id).sent+=s;g(e.payer).recv+=s})});
- Object.values(b).forEach(v=>v.d=Math.round(v.paid-v.share-v.hold+v.sent-v.recv));
+ Object.values(b).forEach(v=>{v.d=Math.round(v.paid-v.share-v.hold+v.sent-v.recv);if(Math.abs(v.d)<10)v.d=0});/* 10원 안 되는 차이는 나누기 반올림 차이라 정산 끝으로 봐요 */
  return b;
 }
 function transfers(t){
@@ -1218,6 +1218,7 @@ async function start(){
  if(!sheetOpen())render();
  if(!S.me&&S.friends.length)openWho();else if(!S.friends.length&&S.admin)openGlobal();else setTimeout(()=>window.ggNudge&&ggNudge(),600);
  try{if(S.trips.length&&!isWide())document.body.classList.add('so')}catch(e){}/* 들어가면 여행 목록부터 */
+ try{addEventListener('message',e=>{const d=e.data;if(d&&typeof d==='object'&&d.gg==='shown'&&S.trips.length&&!isWide()&&!sheetOpen())document.body.classList.add('so')})}catch(e){}
  setInterval(loop,1500);
 }
 start();
