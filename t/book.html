@@ -1988,7 +1988,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||!t.ma
 function cvH(o,cls,rr){const b0=TM().books[o];if(b0&&b0.cv)b0.cv=cvHi(b0.cv);const b=b0||{},t=b.t||'—',zz=szOf(b),zw=Array.isArray(b.sz)&&+b.sz[0]>40?+b.sz[0]:Math.round(zz.h*2/3);
  const sm=okU(b.cv)?String(b.cv).replace(/\/(XL|L)$/,'/M').replace(/sz=w\d+/,'sz=w240'):'',bcol=pk3(b)[0]||'#efefed';const bc=okU(b.cv)?`<span class="bc" style="background:${bcol} url('${esc(sm)}') 50% 0/100% 103.3% no-repeat"><img src="${esc(cvBest(b))}" alt=""${cls===' on'?' fetchpriority="high"':' loading="lazy"'} decoding="async" onerror="this.parentNode.classList.add('tx');this.remove()">${/^#[0-9a-f]{6}$/i.test(b.ysm||'')?`<i class="ysm" style="background:${b.ysm}"></i>`:''}<b>${esc(t)}</b></span>`:`<span class="bc tx"><b>${esc(t)}</b></span>`;
  const SPU=spOf(b);const bs=SPU?`<span class="bs"><img src="${esc(SPU)}" alt="" onload="window.bkSr&&bkSr(this)" onerror="this.parentNode.classList.add('tx');this.remove()"><span>${esc(t)}</span></span>`:`<span class="bs tx"><span>${esc(t)}</span></span>`;
- return `<button class="cv bk${cls}" data-r="${rr}" data-o="${o}"${estSr(b)?` data-es="${estSr(b)}"`:''}${backOf(b)?` data-bkc="${esc(backOf(b))}"`:''}${spOwn(b)?' data-own="1"':''}${spNc(b)?' data-nc="1"':''} aria-label="${esc(t)}" style="--hm:${zz.h};--wm:${zw};--dm:${Math.max(9,zz.d)};--c:${col(o)}">${bc}${bs}</button>`}
+ return `<button class="cv bk${cls}" data-r="${rr}" data-o="${o}"${estSr(b)?` data-es="${estSr(b)}"`:''}${backOf(b)?` data-bkc="${esc(backOf(b))}"`:''}${spOwn(b)?' data-own="1"':''}${spNc(b)?' data-nc="1"':''} aria-label="${esc(t)}" style="--hm:${zz.h};--wm:${zw};--dm:${Math.max(9,zz.d)};--c:${col(o)};--p1:${(pk3(b)||[])[0]||col(o)}">${bc}${bs}</button>`}
 function drawCovers(O,mi,r,last){const el=$('cvs');el.hidden=false;let h='';
  const rc=Math.min(r,last),cu=Math.min(curR(),last);CVMAX=1;for(let rr=1;rr<=last;rr++){const o=mi<0?O[(rr-1)%O.length]:O[ownerOf(mi,rr)],z=szOf(TM().books[o]||{});if(z.h>CVMAX)CVMAX=z.h}if(CVMAX<80)CVMAX=210;for(let rr=1;rr<=last;rr++){const o=mi<0?O[(rr-1)%O.length]:O[ownerOf(mi,rr)];h+=cvH(o,rr===rc?' on':rr<rc?' pa':' fu',rr)}
  const old=el.scrollLeft,sig=h.replace(/ (on|pa|fu)"/g,'"');if(el.dataset.sig===sig&&el.firstChild){const tmp=document.createElement('div');tmp.innerHTML=h;const nw=[...tmp.querySelectorAll('.bk')];[...el.querySelectorAll('.bk')].forEach((x,i)=>{if(nw[i])x.className=nw[i].className})}else{el.innerHTML=`<div class="shf">${h}</div>`;el.dataset.sig=sig}const on=el.querySelector('.cv.on');if(on){let rt=0;window.bkRe=()=>{clearTimeout(rt);rt=setTimeout(()=>{SMOOTH=false;go()},60)};const go=()=>{const k=fitMain()||1;let x=0;for(const y of el.querySelectorAll('.bk')){if(y.classList.contains('on'))break;x+=(+y.style.getPropertyValue('--dm')||14)*k+3}{const sh=el.querySelector('.shf'),pl=sh?parseFloat(getComputedStyle(sh).paddingLeft)||0:0,wo=(+on.style.getPropertyValue('--wm')||130)*k;x=Math.max(0,Math.round(pl+x+wo/2-el.clientWidth/2))}SNAPLOCK=Date.now()+700;if(SMOOTH){el.scrollLeft=old;scrollAnim(el,x,620,easeO)}else{el.scrollLeft=x;requestAnimationFrame(()=>ctrMain())}SMOOTH=false;fxOn()};requestAnimationFrame(go)}}
@@ -2159,7 +2159,7 @@ function bkTurn(V){const k3=V.querySelector('.bk3'),iw=V.querySelector('.bkiw');
  const up=e=>{if(!on)return;on=0;if(!mv)return;const dx=e.clientX-x0,a=a0+dx*.6,n=Math.round((a-28)/360),base=28+n*360,cand=[base-236,base-208,base,base+124,base+360];let t=cand.reduce((p,c)=>Math.abs(c-a)<Math.abs(p-a)?c:p);const back=(((t-28)%360)+360)%360===124;k3.style.transition='transform .9s cubic-bezier(.35,0,.2,1)';k3.style.transform=T(t);V._ang=back?152:28;V._ani=t;V._nc=Date.now();setTimeout(()=>{if(!V.isConnected)return;const r=back?152:28;k3.style.transition='none';k3.style.transform=T(r);V._ani=r;void k3.offsetWidth;k3.style.transition='';if(!back){k3.style.transform='';V.classList.remove('tn')}},920)};
  iw.addEventListener('pointerup',up);iw.addEventListener('pointercancel',up)}
 function bkFront(V){const k3=V.querySelector('.bk3');if(!k3)return;k3.style.transition='transform .9s cubic-bezier(.35,0,.2,1)';k3.style.transform='translateX(calc(var(--th,16px) * .3)) rotateY(28deg)';V._ang=28;setTimeout(()=>{if(!V.isConnected)return;k3.style.transform='';k3.style.transition='';V.classList.remove('tn')},920)}
-window.readable=readable;window.__bk={info:(b,op)=>bkInfo(b,op),open:V=>bkOpen(V),books:()=>allBooks()};function bkInfo(b,op){if(!b||!b.t)return;if(b.cv)b.cv=cvHi(b.cv);try{backOk(backOf(b))}catch(_){}let V=$('bki');if(V)V.remove();V=document.createElement('div');V.id='bki';
+window.readable=readable;window.pk3=pk3;window.__bk={info:(b,op)=>bkInfo(b,op),open:V=>bkOpen(V),books:()=>allBooks()};function bkInfo(b,op){if(!b||!b.t)return;if(b.cv)b.cv=cvHi(b.cv);try{backOk(backOf(b))}catch(_){}let V=$('bki');if(V)V.remove();V=document.createElement('div');V.id='bki';
  const cv=(okU(b.cv)||/^data:image\//.test(b.cv||''))?cvBest(b):'';
  V.innerHTML=`<div class="bkib"></div><div class="bkiw"><button class="bkix" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bk3"${cv?` style="--cvu:url(&quot;${esc(cv)}&quot;)"`:''}><i class="bkjt"></i><div class="bksp${spOf(b)&&spOf(b)===b.sp&&/yes24\.com/.test(spOf(b))?' ys':''}"${spOf(b)?` style="--sp:url(&quot;${esc(spOf(b))}&quot;)"`:''}><i class="bkbd"></i></div><div class="bkbf"${backOf(b)?` style="--bk:url(&quot;${esc(backOf(b))}&quot;)"`:''}><i class="bkbd"></i></div><div class="bkfe"></div><div class="bkic"><div class="bkip"></div></div><i class="bkst"></i><i class="bkst2"></i><div class="bkls"><i></i><i></i></div><div class="bkicv" style="--c:${b.c||'#e9e8e5'}"><i class="bkbe"></i><div class="bkif">${cv?`<img src="${esc(cv)}" alt="" draggable="false">`:`<span>${esc(b.t)}</span>`}<i class="bkbd"></i></div><div class="bkib2"></div></div></div></div>`;
  document.body.appendChild(V);{const bx=V.querySelector('.bkix');if(bx&&bx.parentNode!==V)V.appendChild(bx)}const P=V.querySelector('.bkip');{/* 입체 책 책등도 책장에서 넓혀 그린(점무늬 이어 그림·표지 잇기) 그림을 써요 */const su=spOf(b),put=()=>{if(!su||!V.isConnected)return;const im=[].find.call(document.querySelectorAll('img[data-osrc]'),x=>x.dataset.osrc===su&&/^data:image\//.test(x.src));const sp=V.querySelector('.bksp');if(im&&sp){sp.style.setProperty('--sp','url("'+im.src+'")');sp.classList.remove('ys');return true}};if(!put())setTimeout(put,900)}bkTurn(V);if(cv)bandOf(cv,f=>{if(f&&f[0]&&V.isConnected){V.style.setProperty('--bd',(f[0]*100).toFixed(2)+'%');V.style.setProperty('--bdc',`rgb(${f[1]},${f[2]},${f[3]})`);V.classList.add('bd')}});
@@ -2652,7 +2652,7 @@ html body .bkip .bisb{font-size:12.5px!important;color:#8a8780!important;margin:
 html body .bkip .bids{line-height:1.85!important}
 html body .bkip .bir.bi2{grid-template-columns:7.2em 1fr!important}
 html body .mop .bpg{background:#fff!important}
-html body .mop2 .bc,html body #cvs .cv.bk.on.mop2 .bc{background:#fff!important;background-image:none!important}
+
 html body .mop .bpg .bpst{background:linear-gradient(90deg,rgba(0,0,0,.05),rgba(0,0,0,0) 60%),repeating-linear-gradient(90deg,#f7f7f7 0 .7px,#e9e9e9 .7px 1.4px)!important}
 html body .mop .bpg .bkip{padding:13% 13% 13% 15%!important}
 html body #bki .bkip{padding:34px 30px 36px!important}
@@ -2676,6 +2676,15 @@ html body #bki .bkip .bis,html body #bki .bkip .bih{margin-left:0!important;marg
 /* 펼친 책 정보 면: 스크롤은 되고 스크롤바는 안 보이게 (크롬·엣지·사파리·파이어폭스) */
 html body #bki .bkip,html body .bpg .bkip{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html body #bki .bkip::-webkit-scrollbar,html body .bpg .bkip::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* 메인 펼침: 왼쪽 장(넘어간 표지 안쪽 = 면지)은 표지 대표색 첫 번째, 흰 종이는 정보 있는 오른쪽 면만 */
+html body .mop2 .bc,html body #cvs .cv.bk.on.mop2 .bc{background:var(--p1,#d8d5ce)!important;background-image:none!important}
+/* 넘어가는 동안 표지 그림이 뒤로 비치지 않게(뒷면은 면지 색) */
+html body #cvs .cv.bk.on.mop .bc{transform-style:preserve-3d;background-color:var(--p1,#d8d5ce)}
+html body #cvs .cv.bk.on.mop .bc>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html body #cvs .cv.bk.on.mop2 .bc>*{visibility:hidden}
+/* 펼치는 책은 처음부터 옆 책들보다 앞에 */
+html body #cvs .cv.bk.on{z-index:5}
 
 /* PC(넓은 화면): 창을 넓게, 표는 스크롤 없이 한눈에 */
 @media (min-width:1000px){
