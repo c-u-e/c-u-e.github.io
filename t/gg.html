@@ -734,7 +734,7 @@ function dayPlan(t,mg){
  return ds.map(d=>({d,base:base(d),add:add[d],tgt:Math.max(0,base(d)+add[d]),sp:spent(d)}));
 }
 const UN=()=>DU&&DU!=='KRW'?CUR[DU].n:'원';
-const budView=t=>{DU=t.abroad?(t.budCur||'KRW'):null;try{return budView0(t)+potPlan(t)}finally{DU=null}};
+const budView=t=>{DU=t.abroad?(t.budCur||'KRW'):null;try{return budView0(t)+(usePot(t)?potPlan(t):'')}finally{DU=null}};
 function potPlan(t){
  const u=t.budCur||'KRW',cv=f=>{const k=potCurs(t).reduce((a,c)=>a+f(potSum(t,c))*potRate(t,c),0);return t.abroad&&u!=='KRW'?k/potRate(t,u):k},got=cv(p=>p.put),out=cv(p=>p.used),n=t.members.length;
  const need=(t.budget||0)-got;
