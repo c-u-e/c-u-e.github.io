@@ -1855,7 +1855,7 @@ function yrAll(){const GR=LS.get('bkyg','g')==='g';B.past=B.past||[];pastSort();
  const yb=esc(JSON.stringify(TT.map(b=>({t:b.t,cv:b.cv,c:b.c0,d:sd(b.s)+'~'+(b.e<td?sd(b.e):'')}))));
  return `<div class="yblk"><div class="yr3" data-yb="${yb}">${h}</div></div><div class="ytip" id="ytip" hidden></div>`}
 function bookH(o){const b=TM().books[o]||{};return b.t?`<span class="ti">${esc(b.t)}</span>`:`<span class="ti no">—</span>`}
-function draw(){try{clearTimeout(cutQ.tm);cutQ.tm=setTimeout(cutQ,600)}catch(_){}
+function draw(){try{window.TM&&TM('첫 그리기');clearTimeout(cutQ.tm);cutQ.tm=setTimeout(cutQ,600)}catch(_){}
  const O=ord(),n=O.length,last=nR(),r=R,me=ME();
  const g=rng(r);
  $('rt').textContent=r>last?'돌려주기':r+'회차';
@@ -58145,7 +58145,7 @@ const st=document.createElement('style');st.textContent=`#bki *{scrollbar-width:
 html body #vs .srow.bsxh>*::before,html body #vs .srow.bsxh>*::after,html body #vs .srow.bsxh>* *::before,html body #vs .srow.bsxh>* *::after,html body #vs .srow.bsxh::before,html body #vs .srow.bsxh::after,html .srow.bsxh>.ss::before,html .srow.bsxh>.ss::after{display:none!important;content:none!important}html body #vs .srow.bsxh.bsxh.bsxh.bsxh>*:not(.bsx):not(.zz),html body #vs .srow.bsxh.bsxh.bsxh.bsxh>*:not(.bsx) *,html body .srow.bsxh>*:not(.bsx){box-shadow:none!important;background:transparent!important;border-color:transparent!important;outline:none!important;filter:none!important}`;document.head.appendChild(st);
 const BOOKS=()=>{try{return window.allBooks?allBooks():[]}catch(_){return[]}};
 const crop=new Map();
-/* 책등 높이는 1:1 그대로(자르면 3D가 끝 줄을 늘려 채움). 예스24 그림만 맨 아래 표시(yes24 글자)를 그 줄 바탕색으로 덮음 *//* 교보·예스24 표지는 교차 출처라 3D가 못 읽음 → 앱의 readable(안 되면 구글로 받아 옴)로 받아 그림 데이터로 넘김 */const CVD=new Map();function cvData(u){if(CVD.has(u))return CVD.get(u);const p=new Promise(res=>{try{(window.readable||readable)(u,im=>{if(!im)return res(u);try{if(/^data:/.test(im.src))return res(im.src);const s=Math.min(1,1600/im.naturalHeight),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.92))}catch(_){res(u)}})}catch(_){res(u)}});CVD.set(u,p);return p}/* 앱이 처리한(표지 잇기·바탕 채우기) 책등이 끝날 때까지 기다렸다가 그 그림을 3D에 */function spineDone(u){return new Promise(res=>{const t0=Date.now();let last='',st=0;const f=()=>{const im=[...document.querySelectorAll('img')].find(i=>i.dataset.osrc===u||i.getAttribute('src')===u);const s=im?im.src:'';if(im&&im.complete&&s===last){if(Date.now()-st>700)return res(s||u)}else{last=s;st=Date.now()}if(Date.now()-t0>6000)return res((im&&im.src)||u);setTimeout(f,120)};f()})}function cropSpine(u,y24){const K=u+(y24?'|y':'');if(crop.has(K))return crop.get(K);const p=new Promise(res=>{if(!y24)return res(u);const im=new Image();if(!/^data:/.test(u))im.crossOrigin='anonymous';im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);const y0=Math.floor(h*.965),D=g.getImageData(0,y0,w,h-y0),a=D.data;for(let y=0;y<h-y0;y++){const M=[0,1,2].map(q=>{const v=[];for(let x=0;x<w;x++)v.push(a[(y*w+x)*4+q]);v.sort((m,n)=>m-n);return v[v.length>>1]});for(let x=0;x<w;x++){const t=(y*w+x)*4;if(Math.max(Math.abs(a[t]-M[0]),Math.abs(a[t+1]-M[1]),Math.abs(a[t+2]-M[2]))>7){a[t]=M[0];a[t+1]=M[1];a[t+2]=M[2]}}}g.putImageData(D,0,y0);res(c.toDataURL('image/png'))}catch(_){res(u)}};im.onerror=()=>res(u);im.src=u});crop.set(K,p);return p}
+/* 책등 높이는 1:1 그대로(자르면 3D가 끝 줄을 늘려 채움). 예스24 그림만 맨 아래 표시(yes24 글자)를 그 줄 바탕색으로 덮음 *//* 교보·예스24 표지는 교차 출처라 3D가 못 읽음 → 앱의 readable(안 되면 구글로 받아 옴)로 받아 그림 데이터로 넘김 */const CVD=new Map();function cvData(u){TM('표지 받기 시작');if(CVD.has(u))return CVD.get(u);const p=new Promise(res=>{try{(window.readable||readable)(u,im=>{if(!im)return res(u);try{if(/^data:/.test(im.src))return res(im.src);const s=Math.min(1,1600/im.naturalHeight),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.92))}catch(_){res(u)}})}catch(_){res(u)}});CVD.set(u,p);return p}/* 앱이 처리한(표지 잇기·바탕 채우기) 책등이 끝날 때까지 기다렸다가 그 그림을 3D에 *//* ?time=1: 단계별 시간(페이지 시작부터 초) 아래에 작게 */const TMON=/[?&]time=1/.test(location.search+(()=>{try{return top.location.search}catch(_){return ''}})()),TMV={};function TM(k,last){if(!TMON)return;const t=+(performance.now()/1000).toFixed(1);if(last||TMV[k]==null)TMV[k]=t;let el=document.getElementById('tmbar');if(!el){el=document.createElement('div');el.id='tmbar';el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:6px 12px;font:13px/1.4 Pretendard,sans-serif;color:#555;background:rgba(255,255,255,.92);border-top:1px solid #eee;white-space:nowrap;overflow-x:auto';document.body.appendChild(el)}el.textContent=Object.entries(TMV).map(([a,v])=>a+' '+v+'초').join(' · ')}window.TM=TM;function spineDone(u){TM('책등 기다림 시작');return new Promise(res0=>{const res=x=>{TM('책등 처리 끝',1);res0(x)};const t0=Date.now();let last='',st=0;const f=()=>{const im=[...document.querySelectorAll('img')].find(i=>i.dataset.osrc===u||i.getAttribute('src')===u);const s=im?im.src:'';if(im&&im.complete&&s===last){if(Date.now()-st>700)return res(s||u)}else{last=s;st=Date.now()}if(Date.now()-t0>6000)return res((im&&im.src)||u);setTimeout(f,120)};f()})}function cropSpine(u,y24){const K=u+(y24?'|y':'');if(crop.has(K))return crop.get(K);const p=new Promise(res=>{if(!y24)return res(u);const im=new Image();if(!/^data:/.test(u))im.crossOrigin='anonymous';im.onload=()=>{try{const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);const y0=Math.floor(h*.965),D=g.getImageData(0,y0,w,h-y0),a=D.data;for(let y=0;y<h-y0;y++){const M=[0,1,2].map(q=>{const v=[];for(let x=0;x<w;x++)v.push(a[(y*w+x)*4+q]);v.sort((m,n)=>m-n);return v[v.length>>1]});for(let x=0;x<w;x++){const t=(y*w+x)*4;if(Math.max(Math.abs(a[t]-M[0]),Math.abs(a[t+1]-M[1]),Math.abs(a[t+2]-M[2]))>7){a[t]=M[0];a[t+1]=M[1];a[t+2]=M[2]}}}g.putImageData(D,0,y0);res(c.toDataURL('image/png'))}catch(_){res(u)}};im.onerror=()=>res(u);im.src=u});crop.set(K,p);return p}
 function hardOf(b){const f=b.inf||(window.BK_INF&&BK_INF[b.isbn])||{},fm=f.fm||'';return f.bd==='h'||(/양장/.test(fm)&&!/반양장/.test(fm))}
 function book(b,id,sp,cv,bk){const z=Array.isArray(b.sz)&&b.sz.length>=3?b.sz.map(Number):[128,195,15];const h=z[1]>=80&&z[1]<=400?z[1]:195,w=z[0]>=60&&z[0]<=320?z[0]:Math.round(h*.66);const pg=+b.pg||0;const es0=typeof estSr==='function'?estSr(b):0,th=es0?es0*h:pg>=40?pg*.066+3:(b.sr>0?b.sr*h:(z[2]>=3?z[2]:14));
  return {id,title:b.t||'',widthMm:w,heightMm:h,thicknessMm:Math.max(4,Math.min(80,th)),binding:hardOf(b)?'양장':'무선',endpaperColor:(window.pk3&&pk3(b)||[])[0]||undefined,color:/^#[0-9a-f]{6}$/i.test(b.c||'')?b.c:undefined,spine:sp||'',front:cv||(window.cvBest?cvBest(b):b.cv)||'',back:bk||(window.backOf?backOf(b):'')||'',band:null}}
@@ -58163,11 +58163,11 @@ function makeLayer(host,kind,data,getPlace){
  L.follow=(ms=900)=>{const t0=performance.now(),end=t0+Math.max(ms,4000);let calm=0;cancelAnimationFrame(L.raf);const f=()=>{const grew=L.fit();let moved=false;if(L.shelf){if(grew)L.shelf.resize();moved=L.sync()||grew}calm=moved?0:calm+1;const now=performance.now();if(now<end&&(now<t0+ms||calm<24))L.raf=requestAnimationFrame(f)};f()};
  host.addEventListener('transitionrun',()=>L.follow(400));host.addEventListener('animationstart',()=>L.follow(400));
  L.fit();
- withBands(data,()=>{if(!L.box.isConnected)return;try{L.shelf=Bookshelf3D.mount(L.box,data,{external:true,pixelRatio:Math.min(2,window.devicePixelRatio||1),antialias:(window.devicePixelRatio||1)<2.5,textureHeight:MOB?1024:2048,maxPixels:MOB?4e6:8e6,pageSize:20,swipePages:false,
+ withBands(data,()=>{if(!L.box.isConnected)return;TM('띠지 판정 끝');TM('3D 만들기 시작');try{L.shelf=Bookshelf3D.mount(L.box,data,{external:true,pixelRatio:Math.min(2,window.devicePixelRatio||1),antialias:(window.devicePixelRatio||1)<2.5,textureHeight:MOB?1024:2048,maxPixels:MOB?4e6:8e6,pageSize:20,swipePages:false,
    resolveImage:(u,{side})=>side==='spine'&&/^data:|^https?:/.test(u)?spineDone(u).then(x=>cropSpine(x,/yes24\.com/.test(u))):(side==='front'||side==='back')&&/^https?:/.test(u)?cvData(u):u,onError(e){console.warn(e);LOG('err',e&&(e.message||e))}})}catch(e){console.warn(e);L.box.remove();fail('mount',e&&(e.message||e));return}
   const cvx=L.box.querySelector('canvas');if(cvx){cvx.addEventListener('webglcontextlost',e=>{if(L.gone)return;e.preventDefault();fail('lost',L.kind)},{once:true});setTimeout(()=>{if(L.gone||!L.box.isConnected)return;try{const c=L.box.querySelector('canvas');const gl=c&&c.dataset.renderer==='webgl'&&(c.getContext('webgl2')||c.getContext('webgl'));if(gl&&gl.isContextLost())fail('dead',L.kind)}catch(_){}},2500)}
   if(!window.__bs3ok){window.__bs3ok=1;LOG('ok',L.kind+' '+((L.box.querySelector('canvas')||{}).dataset||{}).renderer)}
-  L.host.classList.add('bsxh');L.follow(600)});
+  L.host.classList.add('bsxh');L.follow(600);TM('3D 첫 화면');Promise.resolve(L.shelf.ready).then(()=>TM('3D 그림 다 옴'))});
  L.dispose=()=>{L.gone=1;cancelAnimationFrame(L.raf);try{L.shelf&&L.shelf.dispose()}catch(_){}L.box.remove();L.host.classList.remove('bsxh')};
  return L}
 let SH=null,MN=null;
@@ -58294,4 +58294,25 @@ html body .tb tbody th,html body .tb tbody th b{font-size:15.5px!important}html 
 html body #vs .srow:not(.pal):not(.stk),html body #vs .srow:not(.pal):not(.stk) .ss{--L:min(100cqw,calc(100dvh * .7))!important}
 html body #vs .cvs{display:flex!important;justify-content:center}
 }
-</style></body></html>
+/* PC: 책장 보기 버튼(선반·쌓기·색·연간)과 교환 순서를 메인·일정·책장 탭 바로 옆으로 */
+@media (min-width:1000px){
+html body .lt .sp{flex:0 0 4px!important}
+html body #ltr{display:flex!important;align-items:center;gap:10px}
+html body #ltr .md{gap:10px}
+html body #vs .shv,html body #va .vrow{display:none!important}
+}
+</style><script>(function(){const mq=matchMedia('(min-width:1000px)');
+ function vis(el){return !!(el&&el.offsetParent!==null)}
+ let MDH=null;/* 일정 탭 보기 버튼(#md) 원래 자리 */
+ function mv(){const ltr=document.getElementById('ltr'),vs=document.getElementById('vs'),va=document.getElementById('va'),md2=document.getElementById('md');if(!ltr)return;
+  if(md2&&!MDH&&md2.parentNode!==ltr)MDH={p:md2.parentNode,n:md2.nextSibling};
+  const back=()=>{if(md2&&MDH&&md2.parentNode===ltr)MDH.p.insertBefore(md2,MDH.n&&MDH.n.parentNode===MDH.p?MDH.n:null)};
+  [...ltr.children].forEach(c=>{if(c!==md2)c.remove()});
+  if(!mq.matches){back();if(vis(vs)&&!vs.querySelector('.vrow.shv .md')&&typeof drawShelf==='function'&&typeof ord==='function')try{drawShelf(ord())}catch(_){}return}
+  if(vis(vs)){back();const md=vs.querySelector('.vrow.shv .md');if(md)ltr.appendChild(md)}
+  else if(vis(va)&&md2){if(md2.parentNode!==ltr)ltr.appendChild(md2)}
+  else back()}
+ const go=()=>{clearTimeout(mv.t);mv.t=setTimeout(mv,30)};
+ function start(){const vs=document.getElementById('vs');if(!vs){setTimeout(start,300);return}new MutationObserver(go).observe(vs,{childList:true});document.addEventListener('click',e=>{if(e.target.closest('[data-lt]'))setTimeout(mv,80)});mq.addEventListener&&mq.addEventListener('change',go);go()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script></body></html>

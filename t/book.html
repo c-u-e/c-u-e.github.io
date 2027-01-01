@@ -1855,7 +1855,7 @@ function yrAll(){const GR=LS.get('bkyg','g')==='g';B.past=B.past||[];pastSort();
  const yb=esc(JSON.stringify(TT.map(b=>({t:b.t,cv:b.cv,c:b.c0,d:sd(b.s)+'~'+(b.e<td?sd(b.e):'')}))));
  return `<div class="yblk"><div class="yr3" data-yb="${yb}">${h}</div></div><div class="ytip" id="ytip" hidden></div>`}
 function bookH(o){const b=TM().books[o]||{};return b.t?`<span class="ti">${esc(b.t)}</span>`:`<span class="ti no">—</span>`}
-function draw(){try{clearTimeout(cutQ.tm);cutQ.tm=setTimeout(cutQ,600)}catch(_){}
+function draw(){try{window.TM&&TM('첫 그리기');clearTimeout(cutQ.tm);cutQ.tm=setTimeout(cutQ,600)}catch(_){}
  const O=ord(),n=O.length,last=nR(),r=R,me=ME();
  const g=rng(r);
  $('rt').textContent=r>last?'돌려주기':r+'회차';
@@ -2703,4 +2703,25 @@ html body .tb tbody th,html body .tb tbody th b{font-size:15.5px!important}html 
 html body #vs .srow:not(.pal):not(.stk),html body #vs .srow:not(.pal):not(.stk) .ss{--L:min(100cqw,calc(100dvh * .7))!important}
 html body #vs .cvs{display:flex!important;justify-content:center}
 }
-</style></body></html>
+/* PC: 책장 보기 버튼(선반·쌓기·색·연간)과 교환 순서를 메인·일정·책장 탭 바로 옆으로 */
+@media (min-width:1000px){
+html body .lt .sp{flex:0 0 4px!important}
+html body #ltr{display:flex!important;align-items:center;gap:10px}
+html body #ltr .md{gap:10px}
+html body #vs .shv,html body #va .vrow{display:none!important}
+}
+</style><script>(function(){const mq=matchMedia('(min-width:1000px)');
+ function vis(el){return !!(el&&el.offsetParent!==null)}
+ let MDH=null;/* 일정 탭 보기 버튼(#md) 원래 자리 */
+ function mv(){const ltr=document.getElementById('ltr'),vs=document.getElementById('vs'),va=document.getElementById('va'),md2=document.getElementById('md');if(!ltr)return;
+  if(md2&&!MDH&&md2.parentNode!==ltr)MDH={p:md2.parentNode,n:md2.nextSibling};
+  const back=()=>{if(md2&&MDH&&md2.parentNode===ltr)MDH.p.insertBefore(md2,MDH.n&&MDH.n.parentNode===MDH.p?MDH.n:null)};
+  [...ltr.children].forEach(c=>{if(c!==md2)c.remove()});
+  if(!mq.matches){back();if(vis(vs)&&!vs.querySelector('.vrow.shv .md')&&typeof drawShelf==='function'&&typeof ord==='function')try{drawShelf(ord())}catch(_){}return}
+  if(vis(vs)){back();const md=vs.querySelector('.vrow.shv .md');if(md)ltr.appendChild(md)}
+  else if(vis(va)&&md2){if(md2.parentNode!==ltr)ltr.appendChild(md2)}
+  else back()}
+ const go=()=>{clearTimeout(mv.t);mv.t=setTimeout(mv,30)};
+ function start(){const vs=document.getElementById('vs');if(!vs){setTimeout(start,300);return}new MutationObserver(go).observe(vs,{childList:true});document.addEventListener('click',e=>{if(e.target.closest('[data-lt]'))setTimeout(mv,80)});mq.addEventListener&&mq.addEventListener('change',go);go()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script></body></html>
