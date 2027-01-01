@@ -58131,4 +58131,16 @@ html body #bki .bkip,html body #bki .bkip *{font-family:"Pretendard Variable",Pr
 html body #bki .bkip .bih b{font-weight:600;letter-spacing:-.01em}
 html body #bki .bkip .bist a{display:inline-flex;align-items:center;gap:.3em}
 html body #bki .bkip .bslg{width:1.15em;height:1.15em;border-radius:3px;object-fit:contain;flex:none}
+
+/* PC(넓은 화면): 창을 넓게, 표는 스크롤 없이 한눈에 */
+@media (min-width:1000px){
+html body .wrap{max-width:min(1180px,calc(100vw - 80px))!important}
+html body .tw{overflow-x:visible!important;scrollbar-width:none;margin-left:0!important;margin-right:0!important;padding:0!important}
+html body .tw::-webkit-scrollbar{display:none}
+html body .tb{width:100%;font-size:15.5px!important}
+html body .tb thead th,html body .tb thead th b{font-size:14.5px!important}
+html body .tb th,html body .tb td{padding-top:11px!important;padding-bottom:11px!important}
+html body .tb .tw2 img,html body .tb .tw2 .nc{width:26px!important;height:38px!important}
+html body .tb tbody th,html body .tb tbody th b{font-size:15.5px!important}html body .tb thead th small,html body .tb thead th span{font-size:12.5px!important}
+}
 </style></body></html>
