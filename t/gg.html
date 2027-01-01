@@ -328,7 +328,9 @@ button:active{transform:scale(.97)}
  #sClose{display:none}.sdh{padding:0 10px 14px}.sdh b{font-size:18px;font-weight:600;color:var(--on)}
  .tp{font-size:17px;min-height:54px;padding:10px;border-radius:0}.tp:hover,.tp.on{background:none}.tp.on{font-weight:700}.tp small{font-size:13.5px}
  .sdt{font-size:14px;padding:20px 10px 8px}.gset{border-top:0;margin-top:0}}
-.sdn{display:grid;place-items:center;width:44px;height:44px;padding:0!important;margin-right:-10px!important}.sdn svg{width:22px;height:22px}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
+.sdn{display:grid;place-items:center;width:44px;height:44px;padding:0!important;margin-right:-10px!important}.sdn svg{width:22px;height:22px}.ftop .ftt{border:0;background:none;outline:0;padding:0;font:inherit;font-size:24px;font-weight:650;color:var(--on);margin:2px 0 6px;width:100%}
+.ftop .ftt::placeholder,.fmm input::placeholder{color:#d3d2cf}.fmm{min-height:36px}.fmm input{font-size:15px;padding:6px 0}
+.fdr{margin-top:6px}.ftop input.ftt{font-size:24px!important}.ftop .amtin input#fAmt{font-size:22px!important;font-weight:600}body.dcB .dch .dc,body.dcB .dch .dco{border:1px solid transparent;border-radius:8px;padding:3px 8px}body.dcB .dch .dc.on,body.dcB .dch .dco.on{border-color:#37352f;font-weight:600}.dyp2{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.dyp2.pin,.dyp2.pin b,.dyp2.pin small{color:#c9c8c5!important}.dyp2.pin b{font-weight:400}body.dcB .dch{gap:4px}body.dcB .dch .dc,body.dcB .dch .dco{padding:3px 7px}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
 <aside id="side"></aside><div class="scrim" id="scrim"></div>
 <div class="wrap"><div class="in" id="app"></div></div>
 <nav class="tabs">
@@ -446,7 +448,7 @@ function balances(t){
  return b;
 }
 function transfers(t){
- const b=balances(t),cr=[],db=[];
+ const b=balances(t),cr=[],db=[];if(t.potMode){const o=[];Object.entries(b).forEach(([id,v])=>{if(id==='pot')return;const ar=Math.round(Math.abs(v.d)/10)*10;if(ar>=10)o.push(v.d>0?{from:'pot',to:id,amt:ar}:{from:id,to:'pot',amt:ar})});return o}
  Object.entries(b).forEach(([id,v])=>{if(v.d>0)cr.push({id,v:v.d});else if(v.d<0)db.push({id,v:-v.d})});
  cr.sort((x,y)=>y.v-x.v);db.sort((x,y)=>y.v-x.v);
  const out=[];let i=0,j=0;
@@ -577,7 +579,7 @@ function listView(t){
 }
 
 const potData=t=>(t.fx||[]).length>0||t.ex.some(e=>e.payer==='pot');
-const usePot=t=>potData(t);
+const usePot=t=>potData(t)||!!t.potMode;
 function potCard(t){
  const all=potCurs(t),used=all.filter(c=>{const p=potSum(t,c);return p.put||p.used}),cs=used.length?used:all.slice(0,1);
  if(!used.length)return `<div class="pe"><button class="bigb" data-padd="${all[0]}">공금 넣기</button></div>`;
@@ -718,7 +720,7 @@ function dayPlan(t,mg){
  /* 미리 끔: 미리는 날짜별에 안 넣고, 남은 예산(전체-미리)을 날에 나눠요 */
  const pd=mg?pt/n:0;/* 미리 합쳐: 미리 금액을 날수로 엔빵해서 날마다 더해요 */
  const spent=d=>t.ex.filter(e=>inc(e)&&!isPrep(e)&&e.date===d).reduce((s,e)=>s+BV(e),0)+pd;
- const base=d=>(db[d]!=null?db[d]:Math.max(0,t.budget-pt)/n)+pd;
+ const B0=d=>db[d]!=null?db[d]:t.budget/n;const base=d=>mg?B0(d):Math.max(0,B0(d)-pt/n);
  const add={};ds.forEach(d=>add[d]=0);
  ds.forEach((d,i)=>{const tgt=base(d)+add[d];if(d>=T0||mode==='none')return;const left=tgt-spent(d),rest=ds.slice(i+1);if(!rest.length)return;
   if(mode==='man')return;if(mode==='next')add[rest[0]]+=left;else rest.forEach(x=>add[x]+=left/rest.length)});
@@ -745,7 +747,7 @@ function budView0(t){
  <div class="trk${r>1?' over':''}"><i style="width:${Math.min(100,r*100)}%"></i></div>
  <div class="left" style="font-weight:500;color:var(--onm)">${won(sp)} 사용 · ${r>1?won(sp-t.budget)+' 넘음':won(t.budget-sp)+' 남음'}</div>${r>1?`<div class="left" style="font-weight:500;color:#d44c47;margin-top:2px">1인당 ${won(Math.ceil((sp-t.budget)/t.members.length/10)*10)}씩 더 내면 돼요</div>`:''}
  <div class="dsec"><div class="bh"><span>날짜별</span><button class="lk" id="dayEdit">수정</button></div>`;
- if(pt0)h+=S.prepIn?`<div class="dyr dyp"><span>미리</span><span class="v"><small>${nn(pt0)}${UN()}</small><button class="tg dtg${S.prepIn?' on':''}" data-pin="${S.prepIn?0:1}" aria-label="미리 합쳐 보기" aria-pressed="${!!S.prepIn}"></button></span></div>`:`<div class="dyr"><span>미리</span><span class="v btg"><b>${nn(pt0)}</b><small>${UN()}</small><button class="tg dtg${S.prepIn?' on':''}" data-pin="${S.prepIn?0:1}" aria-label="미리 합쳐 보기" aria-pressed="${!!S.prepIn}"></button></span></div>`;
+ if(pt0)h+=`<button class="dyr dyp2${S.prepIn?' pin':''}" data-pin="${S.prepIn?0:1}" aria-pressed="${!!S.prepIn}" aria-label="미리를 날짜별에 나누기"><span>미리</span><span class="v btg"><b>${nn(pt0)}</b><small>${UN()}</small></span></button>`;
  plan.forEach(x=>{const rr=x.tgt?x.sp/x.tgt:(x.sp?2:0),td=x.d===T0,fut=x.d>T0;
   h+=`<div class="dyr"><span>${sd(x.d)}${td?'<em class="tdp">오늘</em>':''}</span><span class="v btg">${`<span class="dl1"><b class="${x.sp>x.tgt?'ov':''}">${nn(Math.abs(x.tgt-x.sp))}</b><small>${UN()} ${x.sp>x.tgt?'넘음':'남음'}</small></span><small class="dsp">${nn(x.sp)}${UN()} 씀</small>`}${td?(()=>{const lf=Math.round(x.tgt-x.sp);return `<small class="mv${lf<0?' gout':''}">${lf>=0?`${won(lf)} 더 쓸 수 있어요`:`${won(-lf)} 넘음`}</small>`})():''}</span></div>`});
  const pin=!S.prepIn&&pt0>0,diff=Math.round(baseSum+(pin?pt0:0)-t.budget);
@@ -941,7 +943,7 @@ function pasteBox(pre){
   $('pbGo').onclick=go;
  },true);
 }
-function openForm(id,pre){
+function openForm(id,pre){window._amtF=0;
  const t=T(),e=id?t.ex.find(x=>x.id===id):null;
  F=e?{...e,w:[...e.w],catSet:true}:{id:null,date:tripDay(t),title:'',cat:'etc',amount:0,payer:t.members.includes(S.me)?S.me:t.members[0],w:[...t.members]};
  F.cur=e?ecur(t,F):t.abroad?natOf(t,F.date).c:'KRW';if(!e&&!pre&&usePot(t)&&potSum(t,F.cur).put>0)F.payer='pot';
@@ -951,11 +953,11 @@ function openForm(id,pre){
   const all=F.w.length===t.members.length;
   sheet(`<div class="shh"><b>${e?'지출 편집':'지출 추가'}</b><button class="x" id="x">닫기</button></div>
 
-  <div class="ftop"><div class="amtin"><input id="fAmt" inputmode="numeric" enterkeyhint="next" placeholder="0" value="${F.amount?F.amount.toLocaleString('ko-KR'):''}" aria-label="금액">${t.abroad?`<button class="cu" id="fCur">${F.cur==='KRW'?'원':CUR[F.cur].n}</button>`:'<span>원</span>'}</div>
-  <div class="frow fr1 fttl"><label for="fTitle">제목</label><input id="fTitle" enterkeyhint="next" value="${esc(F.title)}"></div>
-  <div class="frow"><label for="fMemo">메모</label><input id="fMemo" value="${esc(F.memo||'')}"></div>
-  <div class="frow fdr"><label for="fDate">날짜</label><span class="dch" id="dch"><button class="dc${F.prep?' on':''}" data-dc="prep">미리</button>${days(t).map(d=>`<button class="dc${!F.prep&&F.date===d?' on':''}" data-dc="${d}">${sd(d)}</button>`).join('')}<span class="fdt dco${!F.prep&&!days(t).includes(F.date)?' on':''}"><span id="fDateT">${!F.prep&&!days(t).includes(F.date)?dayLabel(F.date):'<svg class="dci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="다른 날"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'}</span><input id="fDate" type="date" value="${esc(F.date)}"></span></span></div></div>
-  <div class="blk"><div class="lh">카테고리</div><div class="cats">${CATS.map(c=>`<button class="cat${F.cat===c.k?' on':''}" data-cat="${c.k}">${c.i}${c.n}</button>`).join('')}</div></div>
+  <div class="ftop"><input class="ftt" id="fTitle" enterkeyhint="next" value="${esc(F.title)}" placeholder="제목" aria-label="제목">
+  <div class="amtin"><input id="fAmt" inputmode="numeric" enterkeyhint="next" placeholder="0" value="${F.amount?F.amount.toLocaleString('ko-KR'):''}" aria-label="금액">${t.abroad?`<button class="cu" id="fCur">${F.cur==='KRW'?'원':CUR[F.cur].n}</button>`:'<span>원</span>'}</div>
+  <div class="frow fmm"><input id="fMemo" value="${esc(F.memo||'')}" placeholder="메모" aria-label="메모"></div>
+  <div class="frow fdr"><span class="dch" id="dch"><button class="dc${F.prep?' on':''}" data-dc="prep">미리</button>${days(t).map(d=>`<button class="dc${!F.prep&&F.date===d?' on':''}" data-dc="${d}">${sd(d)}</button>`).join('')}<span class="fdt dco${!F.prep&&!days(t).includes(F.date)?' on':''}"><span id="fDateT">${!F.prep&&!days(t).includes(F.date)?dayLabel(F.date):'<svg class="dci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="다른 날"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'}</span><input id="fDate" type="date" value="${esc(F.date)}"></span></span></div></div>
+  <div class="blk"><div class="cats" aria-label="카테고리">${CATS.map(c=>`<button class="cat${F.cat===c.k?' on':''}" data-cat="${c.k}">${c.i}${c.n}</button>`).join('')}</div></div>
   <div class="blk fpl"><div class="pl"><div class="lh" style="margin:0">함께한 사람 ${F.w.length}<button class="lk" id="wAll">${all?'전체 해제':'전체 선택'}</button></div><span class="hc">결제</span><span class="hc">함께</span></div>
   ${usePot(t)||F.payer==='pot'?`<div class="pl"><div class="pr"><div><b>공금</b><small>${F.payer==='pot'?inC(potSum(t,F.cur).left-(e&&e.payer==='pot'?0:F.amount||0),F.cur)+' 남음':''}</small></div></div><button class="mk rd${F.payer==='pot'?' on':''}" style="--c:#37352f" data-pay="pot" aria-label="공금 결제">${CHK}</button><span></span></div>`:''}
   ${t.members.map(id=>{const m=fr(id),on=F.w.includes(id);return `<div class="pl"><div class="pr" style="--c:${m.color}"><div><b>${esc(m.name)}</b><small data-sh="${id}">${on&&F.amount?inC(F.amount/F.w.length,F.cur):''}</small></div></div><button class="mk rd${F.payer===id?' on':''}" style="--c:${m.color}" data-pay="${id}" aria-label="${esc(m.name)} 결제">${CHK}</button><button class="mk${on?' on':''}" style="--c:${m.color}" data-w="${id}" aria-label="${esc(m.name)} 함께">${CHK}</button></div>`}).join('')}</div>
@@ -964,7 +966,7 @@ function openForm(id,pre){
    $('fCur')&&($('fCur').onclick=()=>{const o=[...curs(t),'KRW'];F.cur=o[(o.indexOf(F.cur)+1)%o.length];F.curSet=true;draw()});
    const a=$('fAmt');
    const ar=a.closest&&a.closest('.ftop');ar&&(ar.onclick=ev=>{if(!ev.target.closest('button,input'))a.focus()});
-   const nx=(el,to)=>el&&(el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();to?$(to)&&$(to).focus():el.blur()}});nx(a,'fTitle');nx($('fTitle'),'fMemo');nx($('fMemo'),null);
+   const nx=(el,to)=>el&&(el.onkeydown=ev=>{if(ev.key==='Enter'&&!ev.isComposing){ev.preventDefault();to?$(to)&&$(to).focus():el.blur()}});nx(a,'fTitle');nx($('fTitle'),'fMemo');if(!e&&!window._amtF){window._amtF=1;setTimeout(()=>{try{a.focus()}catch(_){}},60)}nx($('fMemo'),null);
    const fit=()=>a.style.width=Math.max(0.75,(a.value||'0').length*0.6+0.15)+'em';fit();
    a.oninput=()=>{const n=+a.value.replace(/\D/g,'')||0;F.amount=n;a.value=n?n.toLocaleString('ko-KR'):'';fit();const s=F.w.length&&n?inC(n/F.w.length,F.cur):inC(0,F.cur);$('per')&&($('per').textContent=s);document.querySelectorAll('[data-sh]').forEach(el=>el.textContent=F.w.includes(el.dataset.sh)&&n?s:'');$('fSave').disabled=!n};
    $('fMemo').oninput=ev=>F.memo=ev.target.value;
@@ -1133,8 +1135,9 @@ function openSettings(){
  ${dateRows(t.start,t.end)}
  ${picker(t.members,'친구')}<hr>
  <div class="lock"><span>해외 여행</span><button class="tg${t.abroad?' on':''}" id="abT" aria-label="해외 여행" aria-pressed="${!!t.abroad}"></button></div>
+ <div class="lock"><span>공금 모드</span><button class="tg${t.potMode?' on':''}" id="potT" aria-label="공금 모드" aria-pressed="${!!t.potMode}"></button></div>
  ${abroadHtml(t)}<button class="lk" id="delTrip" style="color:#d44c47;margin:30px 0 0 auto">여행 지우기</button></div>`,()=>{
-  $('delTrip')&&($('delTrip').onclick=()=>openDelTrip(t));
+  $('delTrip')&&($('delTrip').onclick=()=>openDelTrip(t));$('potT')&&($('potT').onclick=()=>{t.potMode=!t.potMode||undefined;draw()});
   $('abT').onclick=()=>{t.abroad=!t.abroad;if(t.abroad){if(!nats(t).length){const f=findNation(t.name)||NATION[0];t.nations=[{n:f[0],c:f[1]}]}t.cur=t.nations[0].c}else t.natSet=true;draw()};
   bindAbroad(t,draw);
   $('x').onclick=()=>{close();render()};
