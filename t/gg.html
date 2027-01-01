@@ -330,7 +330,7 @@ button:active{transform:scale(.97)}
  .sdt{font-size:14px;padding:20px 10px 8px}.gset{border-top:0;margin-top:0}}
 .sdn{display:grid;place-items:center;width:44px;height:44px;padding:0!important;margin-right:-10px!important}.sdn svg{width:22px;height:22px}.ftop .ftt{border:0;background:none;outline:0;padding:0;font:inherit;font-size:24px;font-weight:650;color:var(--on);margin:2px 0 6px;width:100%}
 .ftop .ftt::placeholder,.fmm input::placeholder{color:#d3d2cf}.fmm{min-height:36px}.fmm input{font-size:15px;padding:6px 0}
-.fdr{margin-top:6px}.ftop input.ftt{font-size:24px!important}.ftop .amtin input#fAmt{font-size:22px!important;font-weight:600}body.dcB .dch .dc,body.dcB .dch .dco{border:1px solid transparent;border-radius:8px;padding:3px 8px}body.dcB .dch .dc.on,body.dcB .dch .dco.on{border-color:#37352f;font-weight:600}.dyp2{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.dyp2.pin,.dyp2.pin b,.dyp2.pin small{color:#c9c8c5!important}.dyp2.pin b{font-weight:400}body.dcB .dch{gap:4px}body.dcB .dch .dc,body.dcB .dch .dco{padding:3px 7px}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
+.fdr{margin-top:6px}.ftop input.ftt{font-size:24px!important}.ftop .amtin input#fAmt{font-size:22px!important;font-weight:600}body.dcB .dch .dc,body.dcB .dch .dco{border:1px solid transparent;border-radius:8px;padding:3px 8px}body.dcB .dch .dc.on,body.dcB .dch .dco.on{border-color:#37352f;font-weight:600}.dyp2{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}.dyp2.pin,.dyp2.pin b,.dyp2.pin small{color:#c9c8c5!important}.dyp2.pin b{font-weight:400}body.dcB .dch{gap:4px}body.dcB .dch .dc,body.dcB .dch .dco{padding:3px 7px}.dyp3 .pv3{font-size:13px;color:var(--onm);margin-left:6px}.pseg{display:flex;gap:2px;margin-right:-8px}.pseg button{border:0;background:none;font:inherit;font-size:14.5px;color:#b4b3b0;padding:8px 8px;min-height:40px}.pseg button.on{color:var(--on);font-weight:700}.dyv{cursor:pointer}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
 <aside id="side"></aside><div class="scrim" id="scrim"></div>
 <div class="wrap"><div class="in" id="app"></div></div>
 <nav class="tabs">
@@ -393,7 +393,7 @@ const guess=s=>{s=s.toLowerCase();for(const k of['cafe','move','stay','fun','foo
 const ALL=['a','b','c','d','e'];
 
 let S={
- me:null,admin:false,view:'list',cur:null,showDoneTrips:false,prepIn:!!(()=>{try{return JSON.parse(localStorage.getItem('gagyebu.prepIn'))}catch(e){return 0}})(),showDonePays:false,showCat:false,openBal:null,q:null,showSum:false,
+ me:null,admin:false,view:'list',cur:null,showDoneTrips:false,prepIn:!!(()=>{try{return JSON.parse(localStorage.getItem('gagyebu.prepIn'))}catch(e){return 0}})(),dayV:(()=>{try{return JSON.parse(localStorage.getItem('gagyebu.dayV'))||''}catch(e){return ''}})(),showDonePays:false,showCat:false,openBal:null,q:null,showSum:false,
  friends:[],trips:[]
 };
 let F=null;
@@ -510,7 +510,7 @@ function sumSet(t){
 }
 function sumBud(t){return ''}
 
-function prepWire(){const pn=document.getElementById('prepNew');if(pn)pn.onclick=()=>{window._prepNew=1;openForm(null)};try{const h=document.querySelector('.thd h1');if(h&&!h._ts){h._ts=1;h.style.cursor='pointer';h.setAttribute('role','button');h.setAttribute('aria-label','여행 고르기');h.onclick=()=>toggleSide()}}catch(e){}document.querySelectorAll('.prt[data-ex]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.ex));document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{S.prepIn=b.dataset.pin==='1';try{LS.set('prepIn',S.prepIn?1:0)}catch(e){}render()});document.querySelectorAll('[data-pdn]').forEach(b=>b.onclick=()=>{const e=T().ex.find(x=>String(x.id)===b.dataset.pdn);if(!e)return;e.prepDone=!e.prepDone;render();toast(e.prepDone?'정산 끝으로 표시했어요':'정산 전으로 돌렸어요')})}
+function prepWire(){const pn=document.getElementById('prepNew');if(pn)pn.onclick=()=>{window._prepNew=1;openForm(null)};try{const h=document.querySelector('.thd h1');if(h&&!h._ts){h._ts=1;h.style.cursor='pointer';h.setAttribute('role','button');h.setAttribute('aria-label','여행 고르기');h.onclick=()=>toggleSide()}}catch(e){}document.querySelectorAll('.prt[data-ex]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.ex));document.querySelectorAll('[data-dyv]').forEach(b=>b.onclick=()=>{S.dayV=S.dayV==='r'?'':'r';try{LS.set('dayV',S.dayV)}catch(e){}render()});document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{S.prepIn=b.dataset.pin==='1';try{LS.set('prepIn',S.prepIn?1:0)}catch(e){}render()});document.querySelectorAll('[data-pdn]').forEach(b=>b.onclick=()=>{const e=T().ex.find(x=>String(x.id)===b.dataset.pdn);if(!e)return;e.prepDone=!e.prepDone;render();toast(e.prepDone?'정산 끝으로 표시했어요':'정산 전으로 돌렸어요')})}
 function render(){setTimeout(prepWire,0);
  renderSide();
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===S.view));
@@ -747,11 +747,11 @@ function budView0(t){
  <div class="trk${r>1?' over':''}"><i style="width:${Math.min(100,r*100)}%"></i></div>
  <div class="left" style="font-weight:500;color:var(--onm)">${won(sp)} 사용 · ${r>1?won(sp-t.budget)+' 넘음':won(t.budget-sp)+' 남음'}</div>${r>1?`<div class="left" style="font-weight:500;color:#d44c47;margin-top:2px">1인당 ${won(Math.ceil((sp-t.budget)/t.members.length/10)*10)}씩 더 내면 돼요</div>`:''}
  <div class="dsec"><div class="bh"><span>날짜별</span><button class="lk" id="dayEdit">수정</button></div>`;
- if(pt0)h+=`<button class="dyr dyp2${S.prepIn?' pin':''}" data-pin="${S.prepIn?0:1}" aria-pressed="${!!S.prepIn}" aria-label="미리를 날짜별에 나누기"><span>미리</span><span class="v btg"><b>${nn(pt0)}</b><small>${UN()}</small></span></button>`;
+ if(pt0)h+=`<div class="dyr dyp3"><span>미리 <small class="pv3">${nn(pt0)}${UN()}</small></span><span class="pseg"><button class="${S.prepIn?'on':''}" data-pin="1">나누기</button><button class="${S.prepIn?'':'on'}" data-pin="0">빼기</button></span></div>`;
  plan.forEach(x=>{const rr=x.tgt?x.sp/x.tgt:(x.sp?2:0),td=x.d===T0,fut=x.d>T0;
-  h+=`<div class="dyr"><span>${sd(x.d)}${td?'<em class="tdp">오늘</em>':''}</span><span class="v btg">${`<span class="dl1"><b class="${x.sp>x.tgt?'ov':''}">${nn(Math.abs(x.tgt-x.sp))}</b><small>${UN()} ${x.sp>x.tgt?'넘음':'남음'}</small></span><small class="dsp">${nn(x.sp)}${UN()} 씀</small>`}${td?(()=>{const lf=Math.round(x.tgt-x.sp);return `<small class="mv${lf<0?' gout':''}">${lf>=0?`${won(lf)} 더 쓸 수 있어요`:`${won(-lf)} 넘음`}</small>`})():''}</span></div>`});
+  h+=`<div class="dyr dyv" data-dyv><span>${sd(x.d)}${td?'<em class="tdp">오늘</em>':''}</span><span class="v btg">${S.dayV==='r'?`<span class="dl1"><b class="${x.sp>x.tgt?'ov':''}">${nn(x.sp)}</b><small> / ${nn(x.tgt)}${UN()}</small></span>`:`<span class="dl1"><b class="${x.sp>x.tgt?'ov':''}">${nn(Math.abs(x.tgt-x.sp))}</b><small>${UN()} ${x.sp>x.tgt?'넘음':'남음'}</small></span><small class="dsp">${nn(x.sp)}${UN()} 씀</small>`}${td?(()=>{const lf=Math.round(x.tgt-x.sp);return `<small class="mv${lf<0?' gout':''}">${lf>=0?`${won(lf)} 더 쓸 수 있어요`:`${won(-lf)} 넘음`}</small>`})():''}</span></div>`});
  const pin=!S.prepIn&&pt0>0,diff=Math.round(baseSum+(pin?pt0:0)-t.budget);
- if(!pin&&diff)h+=`<div class="dsum"><span>합계 ${won(baseSum)}</span><span>${diff>0?'+':''}${won(diff)}</span></div>`;
+ if(diff)h+=`<div class="dsum"><span>합계 ${won(baseSum)}</span><span>${diff>0?'+':''}${won(diff)}</span></div>`;
  return h+'</div></div>'+prepCard(t)+catBud(t);
 }
 /* 미리: 여행 전에 미리 낸 돈. 항목마다 정산 끝 표시 */
@@ -1148,7 +1148,7 @@ function openSettings(){
  draw();
 }
 
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.view=b.dataset.tab;render();scrollTo(0,0);const a=$('app');if(a.classList){a.classList.remove('vin');void a.offsetWidth;a.classList.add('vin')}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.view=b.dataset.tab;render();scrollTo(0,0);const a=$('app');if(a.classList){a.classList.remove('vin');void a.offsetWidth;a.classList.add('vin');clearTimeout(window._vinT);window._vinT=setTimeout(()=>a.classList.remove('vin'),400)}});
 $('scrim').onclick=()=>document.body.classList.remove('so');
 $('tCal').onclick=()=>goCal();if(window.GG_IN){$('tCal').hidden=true;document.body.classList.add('ggin')}
 
