@@ -57580,8 +57580,8 @@ function mount(container,data=[],options={}){
  // Soft contact shadow only, transparent canvas stays transparent outside it.
  const shadowCanvas=canvas2(256,128),shadowCtx=shadowCanvas.getContext('2d');shadowCtx.save();shadowCtx.scale(1,.5);const sg=shadowCtx.createRadialGradient(128,128,35,128,128,128);sg.addColorStop(0,'rgba(20,20,20,.19)');sg.addColorStop(.62,'rgba(20,20,20,.10)');sg.addColorStop(1,'rgba(20,20,20,0)');shadowCtx.fillStyle=sg;shadowCtx.fillRect(0,0,256,256);shadowCtx.restore();
  const contactMap=texture(shadowCanvas,renderer),contactMat=new T.MeshBasicMaterial({map:contactMap,transparent:true,depthWrite:false,side:T.DoubleSide}),contact=new T.Mesh(new T.PlaneGeometry(1,1),contactMat);contact.rotation.x=-PI/2;rack.add(contact);contact.visible=false;
- const camera=new T.PerspectiveCamera(14,1,5,100000);const sun=new T.DirectionalLight(0xffffff,1.85),amb=new T.HemisphereLight(0xffffff,0xeeeeee,1.8);/* 전체 밝기 올림(그늘은 그대로) */scene.add(sun,sun.target,amb);
- sun.castShadow=!!opts.shadows;sun.shadow.mapSize.set(768,768);sun.shadow.bias=-.00008;sun.shadow.normalBias=.12;
+ const camera=new T.PerspectiveCamera(14,1,5,100000);const sun=new T.DirectionalLight(0xffffff,1.38),amb=new T.HemisphereLight(0xffffff,0xe3e3e3,1.46);scene.add(sun,sun.target,amb);
+ sun.castShadow=!!opts.shadows;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00008;sun.shadow.normalBias=.12;
  const paperMap=makePaper(renderer);
  const mat=(color,map=null)=>new T.MeshStandardMaterial({color,map,roughness:.92,metalness:0});
  const paper=mat('#ffffff',paperMap),edge=mat('#f8f8f8'),pageMap=innerPaper(renderer,'page'),softMap=innerPaper(renderer,'soft'),hardMap=innerPaper(renderer,'hard');
@@ -57744,7 +57744,7 @@ function mount(container,data=[],options={}){
   if(b.endpaperColor&&!hard){const c=canvas2(256,384),ct=c.getContext('2d'),g=ct.createLinearGradient(0,0,256,0),base=new T.Color(b.endpaperColor);g.addColorStop(0,'#'+base.clone().multiplyScalar(.70).getHexString());g.addColorStop(.045,'#'+base.clone().multiplyScalar(.85).getHexString());g.addColorStop(.21,'#'+base.getHexString());g.addColorStop(1,'#'+base.getHexString());ct.fillStyle=g;ct.fillRect(0,0,c.width,c.height);const m=texture(c,renderer);obj.innerCover=mattePaper(m);obj.textures.push(m);obj.materials.push(obj.innerCover)}
   if(hard){obj.insideBoard=canvas2(384,Math.round(384*h/w));paintBoard(obj.insideBoard,b.color||'#777777');obj.insideBoardMap=texture(obj.insideBoard,renderer);obj.insideBoardMat=mattePaper(obj.insideBoardMap);obj.materials.push(obj.insideBoardMat);obj.textures.push(obj.insideBoardMap)}
   if(hard){obj.pastedownMat=insideHard.clone();obj.pastedownMat.color.set(b.color||'#a49b8a');obj.materials.push(obj.pastedownMat)}
-  const hingeTint=obj.hingeTint=mat('#333333');obj.materials.push(hingeTint);const creaseTint=hard?hingeTint:mat('#d9d8d4');if(!hard)obj.materials.push(creaseTint);/* 무선: 접는 곳 틈은 표지 색 대신 종이 그늘색 */
+  const hingeTint=obj.hingeTint=mat('#333333');obj.materials.push(hingeTint);
   const bandMats=band?['front','back','spine'].map(side=>mat('#fff',BandMaps[side])):[];obj.bandMats=band?[...bandMats,bandTrim]:[];obj.materials.push(...bandMats);
   if(band){obj.bandVisual=new T.Group();root.add(obj.bandVisual);obj.bandScale=1;obj.bandY=0;obj.bandBottom=Math.min(band.bottomMm,h*(1-band.cut)*.25);obj.bandHeight=h*(1-band.cut)-obj.bandBottom}
   const flapInset=(coverFlap?.30:0)+(band?.37:0)+.13,pw=Math.max(.5,t-2*p-2*flapInset),ph=h-2*lip,pd=w-lip-joint;
@@ -57759,7 +57759,7 @@ function mount(container,data=[],options={}){
   const pg=new T.BufferGeometry();pg.setAttribute('position',new T.Float32BufferAttribute(pp,3));pg.setAttribute('uv',new T.Float32BufferAttribute(pu,2));pg.setIndex(pi);pg.computeVertexNormals();obj.pageLeaf=mesh(root,pg,endpaper);obj.pageLeaf.visible=false;obj.pageLeaf.castShadow=false;obj.pageLeaf.receiveShadow=false;
   const hinge=new T.Group();root.add(hinge);hinge.position.set(t/2,0,spineZ-joint);obj.hinge=hinge;if(band){obj.bandFront=new T.Group();hinge.add(obj.bandFront)}
   // A continuous dark paper joint hides the bright gap at the physical fold.
-  const bridge=box(root,Math.max(.45,p*.8),h-.15,Math.max(.45,p*.55),creaseTint,t/2-p*.55,0,spineZ-joint,.08);bridge.castShadow=false;
+  const bridge=box(root,Math.max(.45,p*.8),h-.15,Math.max(.45,p*.55),hingeTint,t/2-p*.55,0,spineZ-joint,.08);bridge.castShadow=false;
   const shade=new T.MeshBasicMaterial({map:gutterMap,transparent:true,opacity:.45,depthWrite:false,side:T.DoubleSide});obj.materials.push(shade);obj.shade=shade;
   obj.gutterShade=mesh(root,pg.clone(),shade);obj.gutterShade.visible=false;obj.gutterShade.castShadow=obj.gutterShade.receiveShadow=false;obj.gutterShade.renderOrder=3;
   function bendPart(panel){if(hard)return;const g=panel.geometry;obj.flex.push({panel,start:Float32Array.from(g.attributes.position.array),norm:Float32Array.from(g.attributes.normal.array),len:L})}
@@ -57772,7 +57772,7 @@ function mount(container,data=[],options={}){
    const fm=wrap?bandMats[0]:frontMat,bm=wrap?bandMats[1]:backMat,sm=wrap?bandMats[2]:spineMat,parent=wrap?obj.bandVisual:root,vy=y=>y/H+.5;
    // Fixed spine block and convex spine texture. The adjacent cover strips meet it.
    const z0=spineZ+ext,z1=spineZ-joint,depth=z0-z1,radius=t/2+ext;
-   const spine=box(parent,2*radius,H,depth,[fm,bm,sideTrim,sideTrim,sm,wrap?sideTrim:creaseTint],0,Y,(z0+z1)/2,0,wrap?1:24);/* 책등 안쪽 면(펼치면 접는 곳 틈으로 보임)은 어둡게 */
+   const spine=box(parent,2*radius,H,depth,[fm,bm,sideTrim,sideTrim,sm,sideTrim],0,Y,(z0+z1)/2,0,wrap?1:24);
    mapFace(spine,0,(x,y,z)=>[clamp((z0-(z+(z0+z1)/2))/w,0,1),vy(y)]);
    mapFace(spine,1,(x,y,z)=>[1-clamp((z0-(z+(z0+z1)/2))/w,0,1),vy(y)]);
    mapFace(spine,4,(x,y)=>[x/(2*radius)+.5,vy(y)]);
@@ -57794,7 +57794,7 @@ function mount(container,data=[],options={}){
    if(wrap){spine.castShadow=false;spine.receiveShadow=false;arc.castShadow=false;arc.receiveShadow=false;}
    for(const sign of [1,-1]){
     const isFront=sign===1,m=isFront?fm:bm,face=isFront?0:1,ms=[sideTrim,sideTrim,sideTrim,sideTrim,sideTrim,sideTrim];
-    ms[face]=m;if(isFront&&!wrap)ms[1]=hard?trim:(obj.innerCover||insideSoft);if(isFront&&!wrap)ms[4]=creaseTint;
+    ms[face]=m;if(isFront&&!wrap)ms[1]=hard?trim:(obj.innerCover||insideSoft);
     const len=L+ext,offset=sign*(t/2+ext-th/2);
     const isMoving=isFront,panel=box(isMoving?(wrap?obj.bandFront:hinge):parent,th,H,len,ms,offset-(isMoving?t/2:0),Y,(isMoving?0:spineZ-joint)-len/2,hard?(wrap?.065:.60):0,wrap?(hard?1:96):(hard?24:96));
     if(wrap){panel.castShadow=false;panel.receiveShadow=false;}
@@ -57990,6 +57990,13 @@ function mount(container,data=[],options={}){
   if(disposed||width<1)return;const fov=clamp(Number(view.fov)||12,1,40),D=height/(2*Math.tan(fov*PI/360)),vx=view.x??width/2,vy=view.y??height/2;
   for(const e of placeList){const o=byId.get(e.id);if(!o)continue;const b=o.b,st=!!e.stack,ang0=Number(e.turn??.3);let sc=(st?e.w/b.h:e.h/b.h)*(e.cover?.92:1);/* 표지 보이는 책은 옆 책과 띄움 */const half=((b.w+2*o.pad)*Math.cos(ang0)+(b.t+2*o.pad)*Math.sin(ang0))*sc/2;/* 펼친 책은 자리 왼쪽 끝에 맞춰 왼쪽 책을 덮지 않게 */
    o.root.scale.setScalar(sc);if(e.cover){/* 펼친 책(메인): 표지가 보이게, 책등이 왼쪽에 살짝 보이도록 조금 돌림 */const ang=Number(e.turn??.3);o.root.rotation.set(0,-PI/2+ang,0);o.root.position.set(e.cx-e.w/2+half+1,-e.cy,-(b.t/2+o.pad)*sc)}else{o.root.rotation.set(0,0,st?PI/2:0);if(o._fz==null&&!st){const p0=o.root.position.clone(),q0=o.root.quaternion.clone(),s0=o.root.scale.clone();o.root.position.set(0,0,0);o.root.quaternion.identity();o.root.scale.setScalar(1);o.root.updateMatrixWorld(true);const bx=new T.Box3().setFromObject(o.root);o._fz=isFinite(bx.max.z)?bx.max.z:(b.w/2+o.rise+o.pad);o.root.position.copy(p0);o.root.quaternion.copy(q0);o.root.scale.copy(s0)}/* 책등 앞면을 한 평면에 */o.root.position.set(e.cx,-e.cy,-(st?(b.w/2+o.rise+o.pad):o._fz)*sc)}o.root.visible=e.show!==false;o.home.copy(o.root.position);o.homeQ.copy(o.root.quaternion)}
+  {clearGaps();const sh=placeList.filter(e=>!e.stack&&!e.cover&&e.show!==false&&byId.get(e.id)).sort((p,q)=>p.cx-q.cx);let minL=1e9,maxR=-1e9,bot=null,wz=0;/* GPT 틈(어두운 틈 판+가장자리 그늘)과 바닥 접촉 그림자를 같은 방식으로 */
+   for(let i=0;i<sh.length;i++){const ea=sh[i],oa=byId.get(ea.id),sa=ea.h/oa.b.h;minL=Math.min(minL,ea.cx-ea.w/2);maxR=Math.max(maxR,ea.cx+ea.w/2);bot=bot==null?ea.cy+ea.h/2:Math.max(bot,ea.cy+ea.h/2);wz=Math.max(wz,oa.b.w*sa);
+    const eb=sh[i+1];if(!eb)continue;const ob=byId.get(eb.id),sb=eb.h/ob.b.h;if(Math.abs((ea.cy+ea.h/2)-(eb.cy+eb.h/2))>3)continue;oa.root.updateMatrix();ob.root.updateMatrix();
+    const right=ea.cx+ea.w/2,left=eb.cx-eb.w/2,H=Math.min(ea.h,eb.h),y0=-(ea.cy+ea.h/2),z=-(Math.max(oa.rise,ob.rise)+1)*Math.max(sa,sb);
+    if(left>right+.05){const m=mesh(gapGroup,new T.PlaneGeometry(H,left-right),gapMat,(left+right)/2,y0+H/2,z);m.rotation.z=PI/2;m.castShadow=m.receiveShadow=false}
+    edgeAO(oa,1,-oa.b.h/2,H/sa-oa.b.h/2);edgeAO(ob,-1,-ob.b.h/2,H/sb-ob.b.h/2)}
+   gapGroup.visible=true;if(sh.length){contact.visible=true;contact.position.set((minL+maxR)/2,-bot-.38,-wz/2);contact.scale.set(maxR-minL+10,wz+9,1)}else contact.visible=false}
   const near=D*.25,far=D+Math.max(width,height)*6;camera.position.set(vx,-vy,D);camera.up.set(0,1,0);camera.lookAt(vx,-vy,0);camera.near=near;camera.far=far;
   camera.projectionMatrix.makePerspective(-vx*near/D,(width-vx)*near/D,vy*near/D,(vy-height)*near/D,near,far);camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();camera.updateMatrixWorld(true);
   const e=Math.max(width,height);sun.target.position.set(width/2,-height/2,-60);sun.position.copy(sun.target.position).add(new V(-.45,2.2,1.8).multiplyScalar(e));
@@ -58166,7 +58173,7 @@ let SH=null,MN=null;
 function shelfLayer(){const row=document.querySelector('#vs .srow:not(.pal)');const els=row?[...row.children].filter(e=>e.classList.contains('ss')&&e.classList.contains('im')):[];
  if(!row||!els.length||!row.getClientRects().length){if(SH){SH.dispose();SH=null}return}
  const stk=row.classList.contains('stk');const all=BOOKS();
- const sig=(stk?'k':'s')+els.map(e=>((e.querySelector('b')||{}).textContent||'')+((e.querySelector('img')||{}).src||'').length).join('|');
+ const sig=(stk?'k':'s')+els.map(e=>((e.querySelector('b')||{}).textContent||'')+(((e.querySelector('img')||{}).dataset||{}).osrc||(e.querySelector('img')||{}).src||'').length).join('|');
  if(SH&&SH.host===row&&SH.sig===sig&&SH.box.isConnected){SH.follow(300);return}
  if(SH){SH.dispose();SH=null}
  if(getComputedStyle(row).position==='static')row.style.position='relative';
