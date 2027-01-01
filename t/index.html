@@ -68,7 +68,7 @@
   if(REPO&&path.indexOf(REPO)===0)path=path.slice(REPO.length);
   var seg=path.split('/').filter(Boolean),name='';
   try{name=seg.length?decodeURIComponent(seg[seg.length-1]):''}catch(e){}
-  if(name==='index.html'||name==='404.html')name='';
+  if(name==='index.html'||name==='404.html')name='';try{var qm=new URLSearchParams(location.search).get('me');if(qm)name=qm.slice(0,40)}catch(e){}/* 시험판: 주소 뒤 ?me=이름 */
   try{if(!name)name=localStorage.getItem('me')||''}catch(e){}
   var home=location.origin+REPO+'/';
   function go(n){}/* 시험판: 주소 안 바꿈 */
