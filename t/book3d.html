@@ -58241,7 +58241,7 @@ function find(O){const {w,h,d}=O,n=w*h,L=new Float32Array(n);for(let i=0;i<n;i++
  const ac=(lag,vert)=>{let c=0,k=0;for(let y=0;y+(vert?lag:0)<h;y++){if(!ok[y]||(vert&&!ok[y+lag]))continue;for(const x of cols){const x2=vert?x:x+lag;if(x2>=w)continue;c+=hp[y*w+x]*hp[(vert?y+lag:y)*w+x2];k++}}return k?c/k/(e2/ne):0};
  const pk=vert=>{const P=[];for(let lag=2;lag<=22;lag++)P.push([lag,ac(lag,vert)]);let bp=0,bc=0,mn=1e9;for(let k=1;k<P.length-1;k++){mn=Math.min(mn,P[k-1][1]);const v=P[k][1];if(v>=P[k-1][1]&&v>=P[k+1][1]&&v-mn>bc){bc=v-mn;bp=P[k][0]}}return [bp,bc]};
  const [bx,cx]=pk(0),[by,cyv]=pk(1);const bp=Math.round((bx+by)/2),bc=Math.min(cx,cyv);
- if(!bx||!by||Math.abs(bx-by)>1||bc<.12||bp<3)return {why:'per x='+bx+'/'+cx.toFixed(2)+' y='+by+'/'+cyv.toFixed(2)};
+ if(!bx||!by||Math.abs(bx-by)>1||bc<.2||bp<3||bp>14)return {why:'per x='+bx+'/'+cx.toFixed(2)+' y='+by+'/'+cyv.toFixed(2)};
  /* 밝은 점인지 어두운 점인지, 위치(위상) */
  let up=0,un=0,dn=0,nn=0;for(let y=0;y<h;y++){if(!ok[y])continue;for(const x of cols){const v=hp[y*w+x];if(v>2){up+=v;un++}else if(v<-2){dn+=v;nn++}}}const light=(up/Math.max(1,un))>(-dn/Math.max(1,nn)),sg=light?1:-1;
  const SX=new Float64Array(bp),SY=new Float64Array(bp);for(let y=0;y<h;y++){if(!ok[y])continue;for(const x of cols){const v=hp[y*w+x]*sg;if(v>0){SX[x%bp]+=v;SY[y%bp]+=v}}}
@@ -58249,7 +58249,7 @@ function find(O){const {w,h,d}=O,n=w*h,L=new Float32Array(n);for(let i=0;i<n;i++
  if((bp===8||bp===16)&&(px%8===0||px%8===7)&&(py%8===0||py%8===7))return {why:'jpeg grid'};
  const amp=Math.min(40,Math.max(8,(light?up/Math.max(1,un):-dn/Math.max(1,nn))*1.8));
  /* 줄마다 가장자리 근처에 점이 있는지(양쪽 따로) */
- const sw=Math.max(bp*2,Math.round(w*.12)),rowE=s=>{const E=new Float32Array(h);for(let y=0;y<h;y++){let t=0;const x0=s?w-3-sw:2,x1=s?w-3:2+sw;for(let x=Math.max(0,x0);x<Math.min(w,x1);x++)t+=Math.abs(hp[y*w+x]);E[y]=t/sw}const Eb=box(E,1,h,bp);return Eb};
+ const sw=Math.max(bp*2,Math.round(w*.12)),rowE=sd=>{const E=new Float32Array(h);for(let y=0;y+bp<h;y++){if(!ok[y]||!ok[y+bp])continue;let t=0;const x0=sd?Math.max(0,w-3-sw):2,x1=sd?w-3-bp:Math.min(w-bp,2+sw);for(let x=x0;x<x1;x++){const v=hp[y*w+x];t+=v*hp[y*w+x+bp]+v*hp[(y+bp)*w+x]}E[y]=Math.max(0,t/sw)}const Eb=box(E,1,h,bp);let mx=0;for(let y=0;y<h;y++)mx=Math.max(mx,Eb[y]);for(let y=0;y<h;y++)Eb[y]=mx>0?Eb[y]/mx:0;return Eb};
  return {p:bp,c:bc,px,py,sg,amp,EL:rowE(0),ER:rowE(1),hp,L,bl}}
 /* 넓힌 그림 W×h: 가운데 원본(off부터 w), 양옆 채운 부분만 바탕색 + 점 */
 function fill(O,Wd,F){const {w,h,d}=O,W=Wd.w,H=Wd.h;if(H!==h)return null;const off=Math.floor((W-w)/2);if(off<2)return null;
@@ -58257,7 +58257,7 @@ function fill(O,Wd,F){const {w,h,d}=O,W=Wd.w,H=Wd.h;if(H!==h)return null;const o
  /* 줄마다 바탕색: 가장자리 띠에서 점 아닌 픽셀(밝기가 주변 평균 이하/이상) 평균, 위아래 p줄 */
  const base=s=>{const B=new Float32Array(h*3),sw=Math.max(p*2,Math.round(w*.12));for(let y=0;y<h;y++){let r=0,g=0,b=0,k=0;for(let z=Math.max(0,y-p);z<=Math.min(h-1,y+p);z+=1)for(let x=s?w-3-sw:2;x<(s?w-3:2+sw);x++){if(x<0||x>=w)continue;const i=z*w+x;if(F.hp[i]*F.sg>1||Math.abs(F.L[i]-F.bl[i])>=30)continue;r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];k++}if(k){B[y*3]=r/k;B[y*3+1]=g/k;B[y*3+2]=b/k}else B[y*3]=-1}
   for(let y=0;y<h;y++)if(B[y*3]<0){let z=y;while(z<h&&B[z*3]<0)z++;const a=y>0?y-1:z,c=z<h?z:y-1;for(let q=y;q<z;q++)for(let t=0;t<3;t++)B[q*3+t]=(a>=0&&a<h&&B[a*3]>=0)?B[a*3+t]:(c>=0&&c<h&&B[c*3]>=0?B[c*3+t]:128);y=z}return B};
- const BL=base(0),BR=base(1),thr=1.2;
+ const BL=base(0),BR=base(1),thr=.3;
  /* 양옆이 표지 잇기 등으로 다른 그림이면 건드리지 않음 */{let dr=0,k=0;for(let y=0;y<H;y+=7)for(const x of [Math.max(0,off-2),Math.min(W-1,off+w+1)]){const s2=x>off?1:0,B=s2?BR:BL,t=(y*W+x)*4;dr+=Math.abs(o[t]-B[y*3])+Math.abs(o[t+1]-B[y*3+1])+Math.abs(o[t+2]-B[y*3+2]);k++}if(k&&dr/k>75)return null}
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const xi=x-off;if(xi>=2&&xi<w-2)continue;const s=xi>=w-2?1:0,B=s?BR:BL,E=s?F.ER:F.EL,t=(y*W+x)*4;let r=B[y*3],g=B[y*3+1],b=B[y*3+2];
   if(E[y]>thr){/* 원본 점 격자를 그대로 이어서: 가장 가까운 점 중심과의 거리 */const gx=Math.round((xi-F.px)/p)*p+F.px,gy=Math.round((y-F.py)/p)*p+F.py,dd=Math.hypot(xi+.5-gx-.5,y+.5-gy-.5),a=Math.max(0,Math.min(1,rr+.5-dd));if(a>0){const v=F.sg*F.amp*a;r+=v;g+=v;b+=v}}
