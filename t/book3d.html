@@ -58178,6 +58178,7 @@ function shelfLayer(){const row=document.querySelector('#vs .srow:not(.pal)');co
  if(SH){SH.dispose();SH=null}
  if(getComputedStyle(row).position==='static')row.style.position='relative';
  const seen={};const data=els.map((el,i)=>{const t=(el.querySelector('b')||{}).textContent||'';const b=all.find(x=>x&&x.t===t)||{t};let id=t||'b'+i;if(seen[id])id+='#'+i;seen[id]=1;el.dataset.bsx=id;const im=el.querySelector('img');return book(b,id,im?(im.dataset.osrc||im.getAttribute('src')):'',el.dataset.cv,el.dataset.bkc)}).slice(0,20);
+ if(!stk){const G=.48;els.slice(0,20).forEach((el,i)=>{if(!i)return;const d=data[i-1],o=data[i];const sc=el.offsetHeight/(o.heightMm||195);const gm=Math.min(.8,Math.max(.28,G*(.82+.32*(.5+.5*Math.sin((i-1)*2.31+(d.thicknessMm||15)*.18)))));const v=(gm*sc).toFixed(2)+'px';if(el.style.getPropertyValue('margin-left')!==v)el.style.setProperty('margin-left',v,'important')})}/* 책 사이 간격 = GPT 간격(누르는 자리도 같이 옮겨짐) */
  SH=makeLayer(row,'shelf',data,br=>{const list=els.slice(0,20).map(el=>{const r=lay(el,row);return {id:el.dataset.bsx,cx:r.x+r.w/2,cy:r.y+r.h/2,w:r.w,h:r.h,stack:stk}});
   /* 시점: 책 줄 가운데(쌓기는 더미 가운데) */const xs=list.map(e=>e.cx),ys=list.map(e=>e.cy);return {list,view:{fov:stk?1:1.5/* 쌓기는 거의 정면(윗책 밑면이 삐져 보이지 않게) */,x:(Math.min(...list.map(e=>e.cx-e.w/2))+Math.max(...list.map(e=>e.cx+e.w/2)))/2/* 시점: 놓인 책들 가운데 정면 */,y:stk?(Math.min(...ys)+Math.max(...ys))/2:Math.max(...list.map(e=>e.cy-e.h/2))/* 눈높이 = 가장 낮은 책머리: 책머리가 안 보이게 */}}});SH.sig=sig}
 /* 메인: 펼친 책(.on)은 표지가 보이게 살짝 돌린 모습, 나머지는 책등. 가로 스크롤·밀어내기는 예전 그대로 */
