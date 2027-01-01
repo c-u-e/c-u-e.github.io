@@ -58238,7 +58238,8 @@ function dots(im,scale,F){const w0=im.naturalWidth,h0=im.naturalHeight;if(!w0||!
  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);const D=g.getImageData(0,0,w,h),d=D.data,n=w*h;
  const pp=bp*s,rb=Math.max(2,Math.round(pp*1.2)),R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),L=new Float32Array(n);for(let i=0;i<n;i++){R[i]=d[i*4];G[i]=d[i*4+1];B[i]=d[i*4+2];L[i]=.299*R[i]+.587*G[i]+.114*B[i]}
  const mr=box(R,w,h,rb),mg=box(G,w,h,rb),mb=box(B,w,h,rb),ml=box(L,w,h,rb),rs=Math.max(rb+1,Math.round(pp*1.6)),m1=box(ml,w,h,rs),ml2=new Float32Array(n);for(let i=0;i<n;i++)ml2[i]=ml[i]*ml[i];const m2=box(ml2,w,h,rs);
- const bg=new Uint8Array(n);let nb=0;for(let i=0;i<n;i++){const sd=Math.sqrt(Math.max(0,m2[i]-m1[i]*m1[i]));if(sd<7&&Math.abs(L[i]-ml[i])<45){bg[i]=1;nb++}}if(nb<n*.15){window.__dr='bg '+(nb/n).toFixed(2);return null}
+ const bg=new Uint8Array(n);let nb=0;for(let i=0;i<n;i++){const sd=Math.sqrt(Math.max(0,m2[i]-m1[i]*m1[i]));if(sd<7&&Math.abs(L[i]-ml[i])<28){bg[i]=1;nb++}}
+ {/* 글자 둘레는 원본 그대로: 바탕이 아닌 곳을 조금 넓힘 */const dr=Math.max(2,Math.round(pp*.8)),nbm=new Float32Array(n);for(let i=0;i<n;i++)nbm[i]=bg[i]?0:1;const dl=box(nbm,w,h,dr);nb=0;for(let i=0;i<n;i++){if(bg[i]&&dl[i]>0.001)bg[i]=0;if(bg[i])nb++}}if(nb<n*.15){window.__dr='bg '+(nb/n).toFixed(2);return null}
  /* 점 밝기 차이: 원본 고른 바탕에서 점(밝은/어두운 쪽) 평균 */
  let up=0,un=0,dn=0,nn=0;for(let i=0;i<n0;i+=3){const v=hp[i];if(v>2){up+=v;un++}else if(v<-2){dn+=v;nn++}}const lift=Math.min(34,Math.max(18,up/Math.max(1,un)*1.8));
  for(let i=0;i<n;i++)if(bg[i]){d[i*4]=mr[i];d[i*4+1]=mg[i];d[i*4+2]=mb[i]}
