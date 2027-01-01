@@ -907,9 +907,9 @@ function openDetail(id){
  ${e.memo?`<div class="drow"><span>메모</span><span>${esc(e.memo)}</span></div>`:''}<div class="drow"><span>날짜</span><span>${dayLabel(e.date)}</span></div>
  <div class="dwh"><span>함께한 사람 ${e.w.length}명</span>${inc(e)&&e.w.length?`<span>1인 ${inC(e.amount/e.w.length,ecur(T(),e))}</span>`:''}</div>
  ${e.w.length?`<div class="dwn">${e.w.map(i=>{const m=fr(i);return `<span><b style="color:color-mix(in srgb,${m.color} 82%,#000)">${esc(m.name)}</b></span>`}).join('')}</div>`:'<div class="dwl"><div><span style="margin:0">함께한 사람 없음</span></div></div>'}
- <div class="foot fdet"><div class="sw"><span>정산에 포함</span><button class="tg${inc(e)?' on':''}" id="dInc" aria-label="정산에 포함" aria-pressed="${inc(e)}"></button></div><button class="del" id="dDel">삭제</button><span class="per"></span><button class="bigb" id="dEdit">편집</button></div>`,()=>{
+ <div class="foot fdet">${e.prep?`<div class="sw"><span>정산 끝</span><button class="tg${e.prepDone?' on':''}" id="dPd" aria-label="정산 끝" aria-pressed="${!!e.prepDone}"></button></div>`:''}<div class="sw"><span>정산에 포함</span><button class="tg${inc(e)?' on':''}" id="dInc" aria-label="정산에 포함" aria-pressed="${inc(e)}"></button></div><button class="del" id="dDel">삭제</button><span class="per"></span><button class="bigb" id="dEdit">편집</button></div>`,()=>{
   $('x').onclick=close;
-  $('dInc').onclick=()=>{if(inc(e))e.inc=false;else{e.inc=true;if(!e.w.length)e.w=[...t.members]}render();draw()};
+  $('dPd')&&($('dPd').onclick=()=>{e.prepDone=!e.prepDone||undefined;render();draw()});$('dInc').onclick=()=>{if(inc(e))e.inc=false;else{e.inc=true;if(!e.w.length)e.w=[...t.members]}render();draw()};
   $('dDel').onclick=()=>{t.ex=t.ex.filter(x=>x.id!==id);close();render();toast('지웠어요')};
   $('dEdit').onclick=()=>openForm(id);
  });
