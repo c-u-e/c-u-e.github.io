@@ -1584,7 +1584,7 @@ function infRows(b){const f=b.inf||{},z=b.sz&&b.sz.length>=3?b.sz:null,pw=f.pw||
 function infH(b,ld){const f=b.inf||{},R=infRows(b);const row=([k,v])=>v?`<div class="bir"><span>${k}</span><b>${esc(v)}</b></div>`:'';
  return `<div class="bih"><b>${esc(b.t||'—')}</b><small>${esc([b.a,b.p].filter(Boolean).join(' · '))}</small></div>
  <div class="bis"><div class="bih5"><span>품목정보</span>${f.i13?`<button class="bicp" data-i13="${esc(f.i13)}" aria-label="ISBN 복사">ISBN</button><em class="bicpd" hidden>ISBN 복사했어요</em>`:''}</div>${R.map(row).join('')}</div>
- ${f.ds?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bids">${esc(f.ds).replace(/\n/g,'<br>')}</p></div>`:ld?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bidl" aria-label="불러오는 중"><i></i><i></i><i></i></p></div>`:''}`}
+ ${f.ds?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bids">${esc(f.ds).replace(/\r/g,'').replace(/\n\s*\n+/g,'\u0001').replace(/\s*\n\s*/g,' ').replace(/\u0001/g,'<br><br>')}</p></div>`:ld?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bidl" aria-label="불러오는 중"><i></i><i></i><i></i></p></div>`:''}`}
 /* 표지가 열릴 때만: 표지를 세로 10조각으로 나눠 이어 붙이고, 조각마다 조금씩 늦게 따라오게 해서 책등에서 끝으로 갈수록 부드럽게 휘었다 평평하게 내려앉음 */
 function bkCurl(V){const cv=V.querySelector('.bkicv'),im=cv&&cv.querySelector('.bkif img');if(!(im&&im.naturalWidth)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{const N=10,W=cv.clientWidth,H=cv.clientHeight,ar=im.naturalWidth/im.naturalHeight;let dw=W+4,dh=H+4;if(dw/dh<ar)dw=dh*ar;else dh=dw/ar;const ox=(dw-W)/2,oy=(dh-H)/2,u=String(im.currentSrc||im.src).replace(/"/g,'%22');let h='';for(let i=N-1;i>=0;i--){const k=(1.2+7.5*Math.pow(i/(N-1),2)).toFixed(2);h=`<div class="bks${i?' bkn':''}" style="--k:${k}"><b class="f" style="background-image:url(&quot;${u}&quot;);background-size:${dw.toFixed(1)}px ${dh.toFixed(1)}px;background-position:${(-(i*W/N)-ox).toFixed(1)}px ${(-oy).toFixed(1)}px"></b><b class="k"></b>${h}</div>`}let c=cv.querySelector('.bkcu');if(c)c.remove();c=document.createElement('div');c.className='bkcu';c.innerHTML=h;cv.appendChild(c);V.classList.remove('cu');void V.offsetWidth;V.classList.add('cu');clearTimeout(V._cu);V._cu=setTimeout(()=>{V.classList.remove('cu');c.remove()},760)}catch(_){}}
 /* 메인: 이번 회차 책을 누르면 그 자리에서 표지가 열리고 안쪽에 책 정보, 한 번 더 누르면 닫혀요 */
@@ -1879,4 +1879,25 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ordi'))requestAnimationFrame(function(){requestAnimationFrame(al)})});
  addEventListener('resize',function(){clearTimeout(al.t);al.t=setTimeout(al,150)});addEventListener('load',function(){setTimeout(al,400);setTimeout(al,1200);setTimeout(al,2500)});try{document.fonts&&document.fonts.ready.then(function(){setTimeout(al,50)})}catch(_){}try{new ResizeObserver(function(){al()}).observe(document.documentElement)}catch(_){}new MutationObserver(function(){requestAnimationFrame(al)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-ov2','data-lt']})})();
 </script>
-<script>document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&window.BK_GH&&window.BK_LIVE&&window.bkStart){google.script.run.withSuccessHandler(function(t){var o=null;try{o=localStorage.getItem("fvc.bkd0")}catch(_){}if(t&&t!==o){try{localStorage.setItem("fvc.bkd0",t)}catch(_){}var d={};try{d=JSON.parse(t)}catch(_){}bkStart(d.people,d.books)}}).getBooks()}});</script></body></html>
+<script>document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&window.BK_GH&&window.BK_LIVE&&window.bkStart){google.script.run.withSuccessHandler(function(t){var o=null;try{o=localStorage.getItem("fvc.bkd0")}catch(_){}if(t&&t!==o){try{localStorage.setItem("fvc.bkd0",t)}catch(_){}var d={};try{d=JSON.parse(t)}catch(_){}bkStart(d.people,d.books)}}).getBooks()}});</script><style id="bkinfo">/* 펼친 책 안쪽 정보 면 (3D 모듈과 따로: 이 파일만 바꾸면 됨) */
+html body #bki,html body #bki *{scrollbar-width:none!important}
+html body #bki::-webkit-scrollbar,html body #bki *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body #bki .bkip .bih{text-align:center}
+html body #bki .bkip .bis{margin-top:2.1em}
+html body #bki .bkip .bih5{display:flex!important;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:.7em;font-size:10.5px;letter-spacing:.14em;color:#a19d94;font-weight:400}
+html body #bki .bkip .bih5 span{font-weight:400}
+html body #bki .bkip .bicp{margin:0!important;padding:0 0 0 8px!important;font-size:10.5px!important;letter-spacing:.08em!important;color:#b9b6ae!important;background:none;border:0}
+html body #bki .bkip .bicpd{font-size:10.5px;font-style:normal;color:#a19d94;letter-spacing:0}
+html body #bki .bkip .bir{display:grid!important;grid-template-columns:3.6em minmax(0,1fr)!important;gap:0 1.1em!important;align-items:baseline!important;padding:.32em 0!important;font-size:12px!important;line-height:1.5}
+html body #bki .bkip .bir span{color:#a19d94;white-space:nowrap}
+html body #bki .bkip .bir b{font-weight:400;color:#3f3d38;min-width:0;overflow-wrap:anywhere}
+html body #bki .bkip .bist b{overflow-wrap:normal}
+html body #bki .bkip .bist a{white-space:nowrap;color:#8f8c85}
+html body #bki .bkip .bist i{margin:0 .45em;color:#d3d2ce}
+html body #bki .bkip .bids{text-align:left!important;text-indent:0!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.8!important;font-size:12.5px!important;color:#45433d;margin:0}
+html body #bki .bkip{padding-left:1.5em!important;padding-right:1.5em!important;box-sizing:border-box}
+html body #bki .bkip,html body #bki .bkip *{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important}
+html body #bki .bkip .bih b{font-weight:600;letter-spacing:-.01em}
+html body #bki .bkip .bist a{display:inline-flex;align-items:center;gap:.3em}
+html body #bki .bkip .bslg{width:1.15em;height:1.15em;border-radius:3px;object-fit:contain;flex:none}
+</style></body></html>
