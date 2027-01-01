@@ -2710,6 +2710,15 @@ html body #ltr{display:flex!important;align-items:center;gap:10px}
 html body #ltr .md{gap:10px}
 html body #vs .shv,html body #va .vrow{display:none!important}
 }
+/* 고르는 창: 표지·책등 사진을 누르면 크게 보기(아이폰은 누를 수 있는 모양이어야 눌림), 책등은 누르는 자리 넓게 */
+#spkd .bkim{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#spkd .bkim.spim{position:relative}
+#spkd .bkim.spim::after{content:"";position:absolute;top:0;bottom:0;left:-18px;right:-18px}
+/* 폰 크게 보기: 가운데 보이는 것의 서점 이름 하나만 */
+@media (max-width:999px){
+#cvbg figcaption{visibility:hidden}
+#cvbg figure.vc figcaption{visibility:visible}
+}
 </style><script>(function(){const mq=matchMedia('(min-width:1000px)');
  function vis(el){return !!(el&&el.offsetParent!==null)}
  let MDH=null;/* 일정 탭 보기 버튼(#md) 원래 자리 */
@@ -2724,4 +2733,11 @@ html body #vs .shv,html body #va .vrow{display:none!important}
  const go=()=>{clearTimeout(mv.t);mv.t=setTimeout(mv,30)};
  function start(){const vs=document.getElementById('vs');if(!vs){setTimeout(start,300);return}new MutationObserver(go).observe(vs,{childList:true});document.addEventListener('click',e=>{if(e.target.closest('[data-lt]'))setTimeout(mv,80)});mq.addEventListener&&mq.addEventListener('change',go);go()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script><script>/* 크게 보기(표지·책등): 가운데에 보이는 것 하나에만 서점 이름(폰). 처음엔 지금 고른 것 */
+(function(){function mark(o){const r=o.querySelector('.cbr');if(!r)return;const F=[...r.querySelectorAll('figure')];if(!F.length)return;let best=null;
+  if(r.scrollWidth>r.clientWidth+4){const c=r.getBoundingClientRect(),cx=c.left+c.width/2;let bd=1e9;F.forEach(f=>{const b=f.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=f}})}
+  if(!best)best=F.find(f=>f.querySelector('figcaption.on'))||F[0];F.forEach(f=>f.classList.toggle('vc',f===best))}
+ function att(o){const r=o.querySelector('.cbr');if(r&&!r._vc){r._vc=1;r.addEventListener('scroll',()=>{clearTimeout(r._t);r._t=setTimeout(()=>mark(o),60)},{passive:true});const on=r.querySelector('figcaption.on');if(on&&on.parentNode.scrollIntoView&&r.scrollWidth>r.clientWidth+4)on.parentNode.scrollIntoView({inline:'center',block:'nearest'})}requestAnimationFrame(()=>mark(o))}
+ function hook(o){if(o._vc)return;o._vc=1;new MutationObserver(()=>att(o)).observe(o,{childList:true,attributes:true,attributeFilter:['hidden']});att(o)}
+ new MutationObserver(()=>{const o=document.getElementById('cvbg');if(o)hook(o)}).observe(document.body,{childList:true})})();
 </script></body></html>
