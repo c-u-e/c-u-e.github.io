@@ -74,7 +74,7 @@
   function go(n){}/* 시험판: 주소 안 바꿈 */
   if(name)go(name);
   var seen='';try{seen=localStorage.getItem('seen')?'&seen=1':''}catch(e){}
-  var GHV='01010441';var QS=(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen+'&xb=1';var GH=1;document.getElementById('app').src=home+'t/app.html?v='+GHV+'&'+QS;
+  var GHV='01010443';var QS=(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen+'&xb=1';var GH=1;document.getElementById('app').src=home+'t/app.html?v='+GHV+'&'+QS;
   /* 깃허브 판이 안 뜨면(데이터 못 받음·12초 안에 준비 안 됨) 예전 구글 화면으로 돌아가요 */
   function ghBack(){if(!GH)return;GH=0;try{document.getElementById('app').src=APP+'?'+QS}catch(e){}}
   var ghT=setTimeout(ghBack,20000);window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object')return;if(d.gg==='ghfail'&&e.origin===location.origin)ghBack();if(d.gg==='ready'){clearTimeout(ghT)}});
