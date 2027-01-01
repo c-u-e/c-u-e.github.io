@@ -58133,26 +58133,32 @@ new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,60)}).observe(documen
 addEventListener('resize',()=>{SH&&SH.follow(200);MN&&MN.follow(200)});setTimeout(run,300);
 })();
 </script><style id="bkinfo">/* 펼친 책 안쪽 정보 면 (3D 모듈과 따로: 이 파일만 바꾸면 됨) */
-html body #bki,html body #bki *{scrollbar-width:none!important}
-html body #bki::-webkit-scrollbar,html body #bki *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
-html body #bki .bkip .bih{text-align:center}
-html body #bki .bkip .bis{margin-top:2.1em}
-html body #bki .bkip .bih5{display:flex!important;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:.7em;font-size:10.5px;letter-spacing:.14em;color:#a19d94;font-weight:400}
-html body #bki .bkip .bih5 span{font-weight:400}
-html body #bki .bkip .bicp{margin:0!important;padding:0 0 0 8px!important;font-size:10.5px!important;letter-spacing:.08em!important;color:#b9b6ae!important;background:none;border:0}
-html body #bki .bkip .bicpd{font-size:10.5px;font-style:normal;color:#a19d94;letter-spacing:0}
-html body #bki .bkip .bir{display:grid!important;grid-template-columns:3.6em minmax(0,1fr)!important;gap:0 1.1em!important;align-items:baseline!important;padding:.32em 0!important;font-size:12px!important;line-height:1.5}
-html body #bki .bkip .bir span{color:#a19d94;white-space:nowrap}
-html body #bki .bkip .bir b{font-weight:400;color:#3f3d38;min-width:0;overflow-wrap:anywhere}
-html body #bki .bkip .bist b{overflow-wrap:normal}
-html body #bki .bkip .bist a{white-space:nowrap;color:#8f8c85}
-html body #bki .bkip .bist i{margin:0 .45em;color:#d3d2ce}
-html body #bki .bkip .bids{text-align:left!important;text-indent:0!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.8!important;font-size:12.5px!important;color:#45433d;margin:0}
-html body #bki .bkip{padding-left:1.5em!important;padding-right:1.5em!important;box-sizing:border-box}
-html body #bki .bkip,html body #bki .bkip *{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important}
-html body #bki .bkip .bih b{font-weight:600;letter-spacing:-.01em}
-html body #bki .bkip .bist a{display:inline-flex;align-items:center;gap:.3em}
-html body #bki .bkip .bslg{width:1.15em;height:1.15em;border-radius:3px;object-fit:contain;flex:none}
+html body #bki,html body #bki *,html body .bpg,html body .bpg *{scrollbar-width:none!important}
+html body #bki::-webkit-scrollbar,html body #bki *::-webkit-scrollbar,html body .bpg::-webkit-scrollbar,html body .bpg *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+html body .bkip .bih{text-align:center}
+html body .bkip .bis{margin-top:2.1em}
+html body .bkip .bih5{display:flex!important;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:.7em;font-size:10.5px;letter-spacing:.14em;color:#a19d94;font-weight:400}
+html body .bkip .bih5 span{font-weight:400}
+html body .bkip .bicp{margin:0!important;padding:0 0 0 8px!important;font-size:10.5px!important;letter-spacing:.08em!important;color:#b9b6ae!important;background:none;border:0}
+html body .bkip .bicpd{font-size:10.5px;font-style:normal;color:#a19d94;letter-spacing:0}
+html body .bkip .bir{display:grid!important;grid-template-columns:3.6em minmax(0,1fr)!important;gap:0 1.1em!important;align-items:baseline!important;padding:.32em 0!important;font-size:12px!important;line-height:1.5}
+html body .bkip .bir span{color:#a19d94;white-space:nowrap}
+html body .bkip .bir b{font-weight:400;color:#3f3d38;min-width:0;overflow-wrap:anywhere}
+html body .bkip .bist b{overflow-wrap:normal}
+html body .bkip .bist a{white-space:nowrap;color:#8f8c85}
+html body .bkip .bist i{margin:0 .45em;color:#d3d2ce}
+html body .bkip .bids{text-align:left!important;text-indent:0!important;word-break:keep-all;overflow-wrap:anywhere;line-height:1.8!important;font-size:12.5px!important;color:#45433d;margin:0}
+html body .bkip{padding-left:1.5em!important;padding-right:1.5em!important;box-sizing:border-box}
+html body .bkip,html body .bkip *{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important}
+html body .bkip .bih b{font-weight:600;letter-spacing:-.01em}
+html body .bkip .bist a{display:inline-flex;align-items:center;gap:.3em}
+html body .bkip .bslg{width:1.15em;height:1.15em;border-radius:3px;object-fit:contain;flex:none}
+html body .bkip .bih b{display:block!important;font-size:19px!important;line-height:1.35;color:#2f2d29}
+html body .bkip .bih small{display:block!important;margin-top:.5em;font-size:13px!important;color:#8f8c85!important;font-weight:400}
+html body .bkip .bis{text-align:left!important}
+html body .bkip .bir b{text-align:left!important}
+html body .bkip .bih5 span{display:inline!important}
+html body .bkip .bist a{text-decoration:none!important}html body .bkip{padding-top:1.2em!important}
 
 /* PC(넓은 화면): 창을 넓게, 표는 스크롤 없이 한눈에 */
 @media (min-width:1000px){
