@@ -58047,9 +58047,10 @@ globalThis.Bookshelf3D=Object.freeze({mount,version:'1.6.1'});
 </script><script>/* 3D는 책 껍데기만: 배치·크기·스크롤·누르기·정보 면은 예전 앱 그대로 두고,
    그 자리의 책만 Bookshelf3D로 덮어 그림(캔버스는 누르기를 막지 않음).
    책장(세움·쌓기)과 메인(펼친 책 + 책등 줄) 모두 같은 방식. */
-(function(){if(!window.Bookshelf3D)return;const MOB=(navigator.maxTouchPoints||0)>0;let OFF=0;try{OFF=sessionStorage.getItem('bs3off')==='1'}catch(_){}if(OFF)return;const fail=why=>{OFF=1;try{sessionStorage.setItem('bs3off','1')}catch(_){}try{SH&&SH.dispose()}catch(_){}try{MN&&MN.dispose()}catch(_){}SH=MN=null;console.warn('3D off',why)};
-const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(_){return false}})();if(!ok)return;
-const st=document.createElement('style');st.textContent=`.bsx{position:absolute;pointer-events:none;z-index:3}
+(function(){if(!window.Bookshelf3D)return;const MOB=(navigator.maxTouchPoints||0)>0;let OFF=0;const LOG=(why,x)=>{try{const L=JSON.parse(localStorage.getItem('bs3log')||'[]');L.unshift([new Date().toLocaleString('ko-KR'),why,String(x||'').slice(0,200),navigator.userAgent.slice(0,120),innerWidth+'x'+innerHeight+'@'+(devicePixelRatio||1)]);localStorage.setItem('bs3log',JSON.stringify(L.slice(0,8)))}catch(_){}};window.__bs3log=LOG;const fail=(why,x)=>{OFF=1;LOG(why,x);try{SH&&SH.dispose()}catch(_){}try{MN&&MN.dispose()}catch(_){}SH=MN=null;console.warn('3D off',why,x)};
+const ok=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(_){return false}})();if(!ok){try{const L=JSON.parse(localStorage.getItem('bs3log')||'[]');L.unshift([new Date().toLocaleString('ko-KR'),'no-webgl','',navigator.userAgent.slice(0,120)]);localStorage.setItem('bs3log',JSON.stringify(L.slice(0,8)))}catch(_){}return}
+const st=document.createElement('style');st.textContent=`#bki *{scrollbar-width:none}#bki *::-webkit-scrollbar{display:none;width:0;height:0}html body #bki .bkip .bir{grid-template-columns:4.6em 1fr;gap:10px}html body #bki .bist b{white-space:normal}html body #bki .bist a{white-space:nowrap}html body #bki .bist i{margin:0 6px}html body #bki .bkip .bih5{justify-content:space-between}html body #bki .bkip .bicp{margin-left:auto;letter-spacing:1px}
+.bsx{position:absolute;pointer-events:none;z-index:3}
 .srow.bsxh>.ss{background:transparent!important;box-shadow:none!important}.srow.bsxh>.ss>*,.srow.bsxh .sd,.srow.bsxh .gp{visibility:hidden!important}.srow.bsxh>.ss::before,.srow.bsxh>.ss::after{display:none!important}
 .shf.bsxh>.cv.bk *{visibility:hidden!important}html body #bki.op .bkiw{transform:translateX(0)!important}/* 펼친 책: 첫 페이지를 화면 가운데로 */html body #bki .bksp,html body #bki .bksp .bksh,html body #bki .bkif .bksh,html body #bki .bkbf .bksh{box-shadow:none!important}html body #bki .bksp{box-shadow:1px 0 0 rgba(18,14,10,.55),-1px 0 0 rgba(18,14,10,.35)!important}/* 접는 선 흰 줄 없앰: 책등·표지 가장자리 흰 하이라이트 제거, 이음새는 어둡게 */html .shf.bsxh>.cv.bk,html .shf.bsxh>.cv.bk *{box-shadow:none!important;background:transparent!important;border-color:transparent!important}html .shf.bsxh>.cv.bk::before,html .shf.bsxh>.cv.bk::after,html .shf.bsxh>.cv.bk *::before,html .shf.bsxh>.cv.bk *::after{display:none!important;content:none!important}#cvs .shf{position:relative}
 html body #vs .srow.bsxh>*::before,html body #vs .srow.bsxh>*::after,html body #vs .srow.bsxh>* *::before,html body #vs .srow.bsxh>* *::after,html body #vs .srow.bsxh::before,html body #vs .srow.bsxh::after,html .srow.bsxh>.ss::before,html .srow.bsxh>.ss::after{display:none!important;content:none!important}html body #vs .srow.bsxh.bsxh.bsxh.bsxh>*:not(.bsx):not(.zz),html body #vs .srow.bsxh.bsxh.bsxh.bsxh>*:not(.bsx) *,html body .srow.bsxh>*:not(.bsx){box-shadow:none!important;background:transparent!important;border-color:transparent!important;outline:none!important;filter:none!important}`;document.head.appendChild(st);
@@ -58074,10 +58075,11 @@ function makeLayer(host,kind,data,getPlace){
  host.addEventListener('transitionrun',()=>L.follow(400));host.addEventListener('animationstart',()=>L.follow(400));
  L.fit();
  withBands(data,()=>{if(!L.box.isConnected)return;try{L.shelf=Bookshelf3D.mount(L.box,data,{external:true,pixelRatio:Math.min(3,window.devicePixelRatio||1),antialias:(window.devicePixelRatio||1)<2.5,textureHeight:MOB?1024:2048,maxPixels:MOB?4e6:8e6,pageSize:20,swipePages:false,
-   resolveImage:(u,{side})=>side==='spine'&&/^data:|^https?:/.test(u)?cropSpine(u):u,onError(e){console.warn(e)}})}catch(e){console.warn(e);L.box.remove();fail('mount');return}
-  const cvx=L.box.querySelector('canvas');if(cvx){cvx.addEventListener('webglcontextlost',e=>{e.preventDefault();fail('lost')},{once:true});setTimeout(()=>{try{const c=L.box.querySelector('canvas');const gl=c&&c.dataset.renderer==='webgl'&&(c.getContext('webgl2')||c.getContext('webgl'));if(!c||(gl&&gl.isContextLost()))fail('dead')}catch(_){}},2500)}
+   resolveImage:(u,{side})=>side==='spine'&&/^data:|^https?:/.test(u)?cropSpine(u):u,onError(e){console.warn(e);LOG('err',e&&(e.message||e))}})}catch(e){console.warn(e);L.box.remove();fail('mount',e&&(e.message||e));return}
+  const cvx=L.box.querySelector('canvas');if(cvx){cvx.addEventListener('webglcontextlost',e=>{if(L.gone)return;e.preventDefault();fail('lost',L.kind)},{once:true});setTimeout(()=>{if(L.gone||!L.box.isConnected)return;try{const c=L.box.querySelector('canvas');const gl=c&&c.dataset.renderer==='webgl'&&(c.getContext('webgl2')||c.getContext('webgl'));if(gl&&gl.isContextLost())fail('dead',L.kind)}catch(_){}},2500)}
+  if(!window.__bs3ok){window.__bs3ok=1;LOG('ok',L.kind+' '+((L.box.querySelector('canvas')||{}).dataset||{}).renderer)}
   L.host.classList.add('bsxh');L.follow(600)});
- L.dispose=()=>{cancelAnimationFrame(L.raf);try{L.shelf&&L.shelf.dispose()}catch(_){}L.box.remove();L.host.classList.remove('bsxh')};
+ L.dispose=()=>{L.gone=1;cancelAnimationFrame(L.raf);try{L.shelf&&L.shelf.dispose()}catch(_){}L.box.remove();L.host.classList.remove('bsxh')};
  return L}
 let SH=null,MN=null;
 /* 책장: .srow 안의 .ss 자리 그대로. 세움은 책등, 쌓기는 눕힌 책등 */
@@ -58090,7 +58092,7 @@ function shelfLayer(){const row=document.querySelector('#vs .srow:not(.pal)');co
  if(getComputedStyle(row).position==='static')row.style.position='relative';
  const seen={};const data=els.map((el,i)=>{const t=(el.querySelector('b')||{}).textContent||'';const b=all.find(x=>x&&x.t===t)||{t};let id=t||'b'+i;if(seen[id])id+='#'+i;seen[id]=1;el.dataset.bsx=id;const im=el.querySelector('img');return book(b,id,im?im.getAttribute('src'):'',el.dataset.cv,el.dataset.bkc)}).slice(0,20);
  SH=makeLayer(row,'shelf',data,br=>{const list=els.slice(0,20).map(el=>{const r=lay(el,row);return {id:el.dataset.bsx,cx:r.x+r.w/2,cy:r.y+r.h/2,w:r.w,h:r.h,stack:stk}});
-  /* 시점: 책 줄 가운데(쌓기는 더미 가운데) */const xs=list.map(e=>e.cx),ys=list.map(e=>e.cy);return {list,view:{fov:stk?1:5/* 쌓기는 거의 정면(윗책 밑면이 삐져 보이지 않게) */,x:stk?(Math.min(...xs)+Math.max(...xs))/2:xs[0]/* 책장 시점: 첫 번째 책 정면 */,y:stk?(Math.min(...ys)+Math.max(...ys))/2:Math.max(...list.map(e=>e.cy-e.h/2))/* 눈높이 = 가장 낮은 책머리: 책머리가 안 보이게 */}}});SH.sig=sig}
+  /* 시점: 책 줄 가운데(쌓기는 더미 가운데) */const xs=list.map(e=>e.cx),ys=list.map(e=>e.cy);return {list,view:{fov:stk?1:1.5/* 쌓기는 거의 정면(윗책 밑면이 삐져 보이지 않게) */,x:stk?(Math.min(...xs)+Math.max(...xs))/2:xs[0]/* 책장 시점: 첫 번째 책 정면 */,y:stk?(Math.min(...ys)+Math.max(...ys))/2:Math.max(...list.map(e=>e.cy-e.h/2))/* 눈높이 = 가장 낮은 책머리: 책머리가 안 보이게 */}}});SH.sig=sig}
 /* 메인: 펼친 책(.on)은 표지가 보이게 살짝 돌린 모습, 나머지는 책등. 가로 스크롤·밀어내기는 예전 그대로 */
 function mainLayer(){const cvs=document.getElementById('cvs');const shf=cvs&&cvs.querySelector('.shf');const btns=shf?[...shf.querySelectorAll(':scope > .cv.bk')]:[];
  if(!cvs||cvs.hidden||!btns.length||!cvs.getClientRects().length){if(MN){MN.dispose();MN=null}return}
@@ -58102,7 +58104,7 @@ function mainLayer(){const cvs=document.getElementById('cvs');const shf=cvs&&cvs
    return {id:'r'+el.dataset.r,cx:r.x+r.w/2,cy:r.y+r.h/2,w:r.w,h:r.h,cover:on,show:r.w>1}});
   const on=list.find(e=>e.cover);return {list,view:{fov:14,x:on?on.cx:br.width/2,y:on?on.cy:br.height/2}}});MN.sig=sig;
  cvs.addEventListener('scroll',()=>MN&&MN.sync(),{passive:true})}
-function run(){if(OFF)return;try{shelfLayer()}catch(e){console.warn(e)}try{mainLayer()}catch(e){console.warn(e)}}
+function run(){if(OFF)return;try{shelfLayer()}catch(e){console.warn(e);LOG('shelf',e&&e.message)}try{mainLayer()}catch(e){console.warn(e);LOG('main',e&&e.message)}}
 let t=0;const mine=n=>n&&n.nodeType===1&&(n.tagName==='CANVAS'||(n.closest&&n.closest('.bsx'))||(n.classList&&(n.classList.contains('gp')||n.classList.contains('sd'))));
 new MutationObserver(ms=>{if(ms.every(m=>m.type==='attributes'?mine(m.target)||(m.attributeName==='class'&&(m.target.classList.contains('bsxh'))):[...m.addedNodes,...m.removedNodes].every(n=>n.nodeType!==1||mine(n))))return;clearTimeout(t);t=setTimeout(run,60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
 new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,60)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-lt','class']});
