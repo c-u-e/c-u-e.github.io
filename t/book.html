@@ -2070,7 +2070,7 @@ function joinS(im,wd,cv,bk,est,u,ct,kk){const k=kk||(ek(u)+'|'+est.toFixed(4)+'|
   const eL=Math.max(1,Math.round(w*.04)),L=ct[0]&&bk&&near(avg(im,0,eL),avg(bk,bk.naturalWidth-Math.max(1,Math.round(bk.naturalWidth*.01)),Math.max(1,Math.round(bk.naturalWidth*.01))))&&bk,R=ct[1]&&cv&&near(avg(im,w-eL,eL),avg(cv,0,Math.max(1,Math.round(cv.naturalWidth*.01))))&&cv;
   if(L){g.save();g.beginPath();g.rect(0,0,off+fp,h);g.clip();const bs=h/bk.naturalHeight,bw2=bk.naturalWidth*bs;g.drawImage(bk,off+fp-bw2,0,bw2,h);const gr=g.createLinearGradient(off+fp,0,0,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.1)');g.fillStyle=gr;g.fillRect(0,0,off+fp,h);g.restore()}
   if(R){g.save();g.beginPath();g.rect(off+w-fp,0,W-(off+w-fp),h);g.clip();const cs=h/cv.naturalHeight,cw=cv.naturalWidth*cs;g.drawImage(cv,off+w-fp,0,cw,h);const gr=g.createLinearGradient(off+w-fp,0,W,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.3,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.1)');g.fillStyle=gr;g.fillRect(off+w-fp,0,W-(off+w-fp),h);g.restore()}
-  if(!L&&!R)return null;
+  window.__dl&&__dl('joinS ct='+ct+' L='+!!L+' R='+!!R+' bk='+!!bk+' cv='+!!cv+' eL='+JSON.stringify(avg(im,0,Math.max(1,Math.round(w*.04))))+' bkE='+JSON.stringify(bk?avg(bk,bk.naturalWidth-Math.max(1,Math.round(bk.naturalWidth*.01)),Math.max(1,Math.round(bk.naturalWidth*.01))):null));if(!L&&!R)return null;
   const T=document.createElement('canvas');T.width=w;T.height=h;const t=T.getContext('2d');t.drawImage(im,0,0);t.globalCompositeOperation='destination-in';const m=t.createLinearGradient(0,0,w,0),f=Math.min(.49,Math.min(fp,3)/w);m.addColorStop(0,L?'rgba(0,0,0,0)':'#000');m.addColorStop(f*.45,L?'rgba(0,0,0,.5)':'#000');m.addColorStop(f,'#000');m.addColorStop(1-f,'#000');m.addColorStop(1-f*.45,R?'rgba(0,0,0,.5)':'#000');m.addColorStop(1,R?'rgba(0,0,0,0)':'#000');t.fillStyle=m;t.fillRect(0,0,w,h);g.drawImage(T,off,0);
   out=C.toDataURL('image/jpeg',.88)}catch(_){out=null}if(out){WIDE[k]=out;wideSave(k)}return out}
 const JQ2={};function joinGo2(u,wdU,cvU,bkU,est,ct,done){const k=ek(u)+'|'+est.toFixed(4)+'|c6|'+ek(cvU||'');if(JQ2[k]){JQ2[k].push(done);return}JQ2[k]=[done];const fin=r=>{const L=JQ2[k]||[];delete JQ2[k];L.forEach(f=>{try{f(r)}catch(_){}})};
@@ -2086,7 +2086,7 @@ function spPaint(img,box,est,vert){const m=thkM();{const h0=box.closest('.bk')||
   const cvU0=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'';{const J0=WIDE[ek(u)+'|'+est.toFixed(4)+'|j2|'+ek(cvU0)];if(J0&&!own)return sw(J0)}
   if(EXT[ek(u)]===0&&!own){const cvU=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'',bkU=box.dataset.bkc||((box.closest('.bk')||{}).dataset||{}).bkc||'';if(/^(https:|data:image\/)/.test(cvU))joinGo(u,cvU,bkU,est,r=>{if(r)rerun()})}
   {const J1=WIDE[ek(u)+'|'+est.toFixed(4)+'|c6|'+ek(cvU0)];if(J1&&!own)return sw(J1)}
-  const cj=wd=>{const CT=CUT[ek(u)];if(own||!wd||!CT||!(CT[0]||CT[1]))return;const cvU=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'',bkU=box.dataset.bkc||((box.closest('.bk')||{}).dataset||{}).bkc||'';joinGo2(u,wd,cvU,bkU,est,CT,r=>{if(r&&img.isConnected&&img.dataset.osrc===u)img.src=r})};
+  const cj=wd=>{const CT=CUT[ek(u)];window.__dl&&__dl('cj CT='+JSON.stringify(CT)+' own='+!!own+' w='+img.naturalWidth+' est='+est);if(own||!wd||!CT||!(CT[0]||CT[1]))return;const cvU=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'',bkU=box.dataset.bkc||((box.closest('.bk')||{}).dataset||{}).bkc||'';joinGo2(u,wd,cvU,bkU,est,CT,r=>{if(r&&img.isConnected&&img.dataset.osrc===u)img.src=r})};
   const W0=WIDE[ek(u)+'|'+est.toFixed(4)+'|f5'];if(W0){cj(W0);img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=W0;return est}
   const P=window.SP_WIDE&&SP_WIDE[ek(u)];if(P){if(!P.d)EXT[ek(u)]=0;else{img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=P.d;return est}}
   if(own||EXT[ek(u)]!==0){const go=im=>{const wd=im&&widen(im,est,u,own);if(wd&&img.isConnected&&!img.dataset.osrc){img.dataset.osrc=u;img.dataset.west=String(est);img.src=wd;cj(wd)}else if(EXT[ek(u)]===0)rerun()};
@@ -2689,32 +2689,43 @@ html body .tb tbody th,html body .tb tbody th b{font-size:15.5px!important}html 
 html body #vs .srow:not(.bsxh){zoom:1.35}
 html body #vs .cvs{display:flex!important;justify-content:center}
 }
-</style><script>/* 책등 망점: 표지처럼 고르고 또렷한 점으로 다시 그림. 점무늬가 있는 책등만(주기 찾기), 글자·로고는 그대로. 모든 책등에 같은 규칙 */
-(function(){const readable=(u,cb)=>{if(typeof window.readable==='function')window.readable(u,cb);else cb(null)};let DBG=0;try{DBG=/[?&]dots=1/.test(top.location.search)}catch(_){}const LOGS=[];const lg=t=>{if(!DBG)return;LOGS.push(t);let b=document.getElementById('dotsdbg');if(!b){b=document.createElement('pre');b.id='dotsdbg';b.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:11px monospace;max-height:40vh;overflow:auto;margin:0;padding:4px;opacity:.92';document.body.appendChild(b)}b.textContent=LOGS.join('\n')};const OUT={},BUSY={},KEYOF={},SEL='#cvs .bk .bs img,#vs .ss.im img,.cv.sp.im img';
+</style><script>/* 책등 망점 이어 채우기: 책 두께 비율에 맞추느라 책등 그림 양옆을 넓힌(채운) 부분에만, 원본 책등의 점과 같은 간격·위치·밝기의 동그란 점을 이어 찍어요.
+   원본 책등 부분은 그대로 둬요. 점무늬가 있는 책등만(주기 찾기), 모든 책에 같은 규칙 */
+(function(){const readable=(u,cb)=>{if(typeof window.readable==='function')window.readable(u,cb);else cb(null)};
+let DBG=0;try{DBG=/[?&]dots=1/.test(top.location.search)}catch(_){}const LOGS=[];
+const lg=t=>{if(!DBG)return;LOGS.push(t);let b=document.getElementById('dotsdbg');if(!b){b=document.createElement('pre');b.id='dotsdbg';b.style.cssText='position:fixed;left:0;bottom:0;z-index:99999;background:#fff;color:#000;font:11px monospace;max-height:40vh;overflow:auto;margin:0;padding:4px;opacity:.92';document.body.appendChild(b)}b.textContent=LOGS.join('\n')};if(DBG)window.__dl=lg;
+const OUT={},BUSY={},SEL='#cvs .bk .bs img[data-osrc],#vs .ss.im img[data-osrc],.cv.sp.im img[data-osrc]';
 function box(a,w,h,r){const W=w+1,I=new Float64Array(W*(h+1));for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=a[y*w+x];I[(y+1)*W+x+1]=I[y*W+x+1]+s}}const o=new Float32Array(w*h);for(let y=0;y<h;y++){const y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1);o[y*w+x]=(I[y1*W+x1]-I[y0*W+x1]-I[y1*W+x0]+I[y0*W+x0])/((y1-y0)*(x1-x0))}}return o}
-function dots(im,scale,F){const w0=im.naturalWidth,h0=im.naturalHeight;if(!w0||!h0||w0*h0>4e6||w0>h0)return null;
- const s=Math.max(.2,Math.min(1,scale||1)),w=Math.max(8,Math.round(w0*s)),h=Math.max(8,Math.round(h0*s));
- /* 원본 크기에서 점 간격 찾기 */
- const c0=document.createElement('canvas');c0.width=w0;c0.height=h0;const g0=c0.getContext('2d');g0.drawImage(im,0,0);const d0=g0.getImageData(0,0,w0,h0).data,n0=w0*h0,L0=new Float32Array(n0);for(let i=0;i<n0;i++)L0[i]=.299*d0[i*4]+.587*d0[i*4+1]+.114*d0[i*4+2];
- const bl=box(L0,w0,h0,Math.max(3,Math.round(w0*.03))),hp=new Float32Array(n0);for(let i=0;i<n0;i++){const v=L0[i]-bl[i];hp[i]=Math.abs(v)<30?v:0}
- let e=0;for(let i=0;i<n0;i++)e+=hp[i]*hp[i];if(e/n0<1.5){window.__dr='flat';return null}
- let bp=0,bc=0;const P=[];if(F){bp=Math.max(3,Math.round(F.pr*h0));bc=1}else{for(let lag=2;lag<=Math.min(24,w0/4|0);lag++){let c=0;for(let y=0;y<h0;y+=2)for(let x=0;x+lag<w0;x++)c+=hp[y*w0+x]*hp[y*w0+x+lag];c/=e/2;P.push([lag,c]);}
- {let mn=1e9;for(let k=1;k<P.length-1;k++){mn=Math.min(mn,P[k-1][1]);const v=P[k][1];if(v>=P[k-1][1]&&v>=P[k+1][1]){const pr=v-mn;if(pr>bc){bc=pr;bp=P[k][0]}}}}
- }if(!F&&(bc<.1||bp<3||(bp>=7&&bp<=9)||(bp>=15&&bp<=17))){window.__dr='per bp='+bp+' c='+bc.toFixed(3);return null}let cy=1;if(!F){cy=0;for(let y=0;y+bp<h0;y+=1)for(let x=0;x<w0;x+=2)cy+=hp[y*w0+x]*hp[(y+bp)*w0+x];cy/=e/2}if(cy<.08){window.__dr='cy '+cy.toFixed(3);return null}
- /* 작게(화면 크기) 그려서 고른 바탕 찾기 */
- const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,w,h);const D=g.getImageData(0,0,w,h),d=D.data,n=w*h;
- const pp=bp*s,rb=Math.max(2,Math.round(pp*1.2)),R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n),L=new Float32Array(n);for(let i=0;i<n;i++){R[i]=d[i*4];G[i]=d[i*4+1];B[i]=d[i*4+2];L[i]=.299*R[i]+.587*G[i]+.114*B[i]}
- const mr=box(R,w,h,rb),mg=box(G,w,h,rb),mb=box(B,w,h,rb),ml=box(L,w,h,rb),rs=Math.max(rb+1,Math.round(pp*1.6)),m1=box(ml,w,h,rs),ml2=new Float32Array(n);for(let i=0;i<n;i++)ml2[i]=ml[i]*ml[i];const m2=box(ml2,w,h,rs);
- const bg=new Uint8Array(n);let nb=0;for(let i=0;i<n;i++){const sd=Math.sqrt(Math.max(0,m2[i]-m1[i]*m1[i]));if(sd<7&&Math.abs(L[i]-ml[i])<28){bg[i]=1;nb++}}
- {/* 글자 둘레는 원본 그대로: 바탕이 아닌 곳을 조금 넓힘 */const dr=Math.max(2,Math.round(pp*.8)),nbm=new Float32Array(n);for(let i=0;i<n;i++)nbm[i]=bg[i]?0:1;const dl=box(nbm,w,h,dr);nb=0;for(let i=0;i<n;i++){if(bg[i]&&dl[i]>0.001)bg[i]=0;if(bg[i])nb++}}if(nb<n*.15){window.__dr='bg '+(nb/n).toFixed(2);return null}
- /* 점 밝기 차이: 원본 고른 바탕에서 점(밝은/어두운 쪽) 평균 */
- let up=0,un=0,dn=0,nn=0;for(let i=0;i<n0;i+=3){const v=hp[i];if(v>2){up+=v;un++}else if(v<-2){dn+=v;nn++}}const lift=Math.min(34,Math.max(18,up/Math.max(1,un)*1.8));
- for(let i=0;i<n;i++)if(bg[i]){d[i*4]=mr[i];d[i*4+1]=mg[i];d[i*4+2]=mb[i]}
- /* 고른 점 다시 찍기: 간격은 원본 점 간격(화면에서 최소 3px), 반지름은 간격의 0.24 */
- const q=Math.max(3,pp),rr=Math.max(.8,q*.27);for(let y=q/2;y<h;y+=q)for(let x=q/2;x<w;x+=q){const xi=Math.round(x),yi=Math.round(y);if(xi>=w||yi>=h||!bg[yi*w+xi])continue;const x0=Math.floor(x-rr-1),x1=Math.ceil(x+rr+1),y0=Math.floor(y-rr-1),y1=Math.ceil(y+rr+1);for(let yy=Math.max(0,y0);yy<Math.min(h,y1);yy++)for(let xx=Math.max(0,x0);xx<Math.min(w,x1);xx++){const k=yy*w+xx;if(!bg[k])continue;const dd=Math.hypot(xx+.5-x,yy+.5-y),a=Math.max(0,Math.min(1,rr+.5-dd));if(a<=0)continue;for(let ch=0;ch<3;ch++){const o=k*4+ch;d[o]=Math.max(0,Math.min(255,d[o]+lift*a))}}}
- g.putImageData(D,0,0);return {pr:bp/h0,u:c.toDataURL('image/jpeg',.93),p:bp,c:bc,bg:(nb/n).toFixed(2),lift:Math.round(lift),P:P.map(x=>x[0]+':'+x[1].toFixed(2)).join(' ')};}
-const BK={};function proc(u,sc,cb,tag,key){readable(u,im=>{if(!im){lg('noread '+u.slice(0,60));cb(null);return}try{window.__dr='';const r=dots(im,sc,key&&BK[key]);if(r&&key&&!BK[key]){BK[key]={pr:r.pr};setTimeout(()=>{for(const k in OUT)if(OUT[k]==='x'&&KEYOF[k]===key){delete OUT[k]}document.querySelectorAll(SEL).forEach(x=>{if(KEYOF[x.getAttribute('src')||'']===key)delete x.dataset.dsd});run()},50)}lg(im.naturalWidth+'x'+im.naturalHeight+' sc'+sc.toFixed(2)+' '+(r?('DOTS p='+r.p+' c='+r.c.toFixed(3)+' bg='+r.bg+' lift='+r.lift):('no '+(window.__dr||'')))+' @'+(tag||''));cb(r&&r.u)}catch(e){lg('err '+e);cb(null)}})}
-window.bkDots=dots;
-function run(){const dpr=Math.min(2,window.devicePixelRatio||1);document.querySelectorAll(SEL).forEach(im=>{const u=im.getAttribute('src')||'';if(!u||im.dataset.dsd===u)return;if(OUT[u]){if(OUT[u]!=='x'){im.dataset.dsd=OUT[u];im.src=OUT[u];if(DBG){const o=OUT[u];setTimeout(()=>lg('after3s '+(im.src===o?'KEPT':'CHANGED to '+im.src.slice(0,40)+' osrc='+(im.dataset.osrc?'y':'n'))+' conn='+im.isConnected),3000)}}else im.dataset.dsd=u;return}const key=((im.closest('[data-cv]')||{}).dataset||{}).cv||'';if(key)KEYOF[u]=key;if(BUSY[u])return;const hh=im.getBoundingClientRect().height;if(!hh)return;BUSY[u]=1;const nh=im.naturalHeight||0,sc=nh?Math.min(1,hh*dpr*1.5/nh):1;proc(u,sc,o=>{OUT[u]=o||'x';if(o)OUT[o]='x';delete BUSY[u];run()},Math.round(im.getBoundingClientRect().left)+','+Math.round(im.getBoundingClientRect().top)+' '+(im.closest('#cvs')?'main':'shelf'),key)})}
-let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,300)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});setTimeout(run,1500)})();
+function pix(im){const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);return {w,h,c,g,d:g.getImageData(0,0,w,h).data}}
+/* 원본 책등에서 점 찾기: 간격 p, 위치(px,py), 밝기 차이, 점이 있는 줄 */
+function find(O){const {w,h,d}=O,n=w*h,L=new Float32Array(n);for(let i=0;i<n;i++)L[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ const bl=box(L,w,h,Math.max(3,Math.round(w*.03))),hp=new Float32Array(n);for(let i=0;i<n;i++){const v=L[i]-bl[i];hp[i]=Math.abs(v)<30?v:0}
+ let e=0;for(let i=0;i<n;i++)e+=hp[i]*hp[i];if(e/n<1.5)return {why:'flat'};
+ const P=[];for(let lag=2;lag<=Math.min(24,w/3|0);lag++){let c=0;for(let y=0;y<h;y+=2)for(let x=0;x+lag<w;x++)c+=hp[y*w+x]*hp[y*w+x+lag];P.push([lag,c/(e/2)])}
+ let bp=0,bc=0,mn=1e9;for(let k=1;k<P.length-1;k++){mn=Math.min(mn,P[k-1][1]);const v=P[k][1];if(v>=P[k-1][1]&&v>=P[k+1][1]&&v-mn>bc){bc=v-mn;bp=P[k][0]}}
+ if(bc<.1||bp<3||(bp>=7&&bp<=9)||(bp>=15&&bp<=17))return {why:'per bp='+bp+' c='+bc.toFixed(3)};/* 8px 안팎은 JPEG 네모 무늬 */
+ let cy=0;for(let y=0;y+bp<h;y++)for(let x=0;x<w;x+=2)cy+=hp[y*w+x]*hp[(y+bp)*w+x];cy/=e/2;if(cy<.08)return {why:'cy '+cy.toFixed(3)};
+ /* 밝은 점인지 어두운 점인지, 위치(위상) */
+ let up=0,un=0,dn=0,nn=0;for(let i=0;i<n;i++){const v=hp[i];if(v>2){up+=v;un++}else if(v<-2){dn+=v;nn++}}const light=(up/Math.max(1,un))>(-dn/Math.max(1,nn)),sg=light?1:-1;
+ const SX=new Float64Array(bp),SY=new Float64Array(bp);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=hp[y*w+x]*sg;if(v>0){SX[x%bp]+=v;SY[y%bp]+=v}}
+ let px=0,py=0;for(let a=1;a<bp;a++){if(SX[a]>SX[px])px=a;if(SY[a]>SY[py])py=a}
+ const amp=Math.min(40,Math.max(8,(light?up/Math.max(1,un):-dn/Math.max(1,nn))*1.8));
+ /* 줄마다 가장자리 근처에 점이 있는지(양쪽 따로) */
+ const sw=Math.max(bp*2,Math.round(w*.12)),rowE=s=>{const E=new Float32Array(h);for(let y=0;y<h;y++){let t=0;const x0=s?w-3-sw:2,x1=s?w-3:2+sw;for(let x=Math.max(0,x0);x<Math.min(w,x1);x++)t+=Math.abs(hp[y*w+x]);E[y]=t/sw}const Eb=box(E,1,h,bp);return Eb};
+ return {p:bp,c:bc,px,py,sg,amp,EL:rowE(0),ER:rowE(1),hp,L,bl}}
+/* 넓힌 그림 W×h: 가운데 원본(off부터 w), 양옆 채운 부분만 바탕색 + 점 */
+function fill(O,Wd,F){const {w,h,d}=O,W=Wd.w,H=Wd.h;if(H!==h)return null;const off=Math.floor((W-w)/2);if(off<2)return null;
+ const D=Wd.g.getImageData(0,0,W,H),o=D.data,p=F.p,rr=Math.max(.8,p*.27);
+ /* 줄마다 바탕색: 가장자리 띠에서 점 아닌 픽셀(밝기가 주변 평균 이하/이상) 평균, 위아래 p줄 */
+ const base=s=>{const B=new Float32Array(h*3),sw=Math.max(p*2,Math.round(w*.12));for(let y=0;y<h;y++){let r=0,g=0,b=0,k=0;for(let z=Math.max(0,y-p);z<=Math.min(h-1,y+p);z+=1)for(let x=s?w-3-sw:2;x<(s?w-3:2+sw);x++){if(x<0||x>=w)continue;const i=z*w+x;if(F.hp[i]*F.sg>1||Math.abs(F.L[i]-F.bl[i])>=30)continue;r+=d[i*4];g+=d[i*4+1];b+=d[i*4+2];k++}if(k){B[y*3]=r/k;B[y*3+1]=g/k;B[y*3+2]=b/k}else B[y*3]=-1}
+  for(let y=0;y<h;y++)if(B[y*3]<0){let z=y;while(z<h&&B[z*3]<0)z++;const a=y>0?y-1:z,c=z<h?z:y-1;for(let q=y;q<z;q++)for(let t=0;t<3;t++)B[q*3+t]=(a>=0&&a<h&&B[a*3]>=0)?B[a*3+t]:(c>=0&&c<h&&B[c*3]>=0?B[c*3+t]:128);y=z}return B};
+ const BL=base(0),BR=base(1),thr=1.2;
+ /* 양옆이 표지 잇기 등으로 다른 그림이면 건드리지 않음 */{let dr=0,k=0;for(let y=0;y<H;y+=7)for(const x of [Math.max(0,off-2),Math.min(W-1,off+w+1)]){const s2=x>off?1:0,B=s2?BR:BL,t=(y*W+x)*4;dr+=Math.abs(o[t]-B[y*3])+Math.abs(o[t+1]-B[y*3+1])+Math.abs(o[t+2]-B[y*3+2]);k++}if(k&&dr/k>75)return null}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const xi=x-off;if(xi>=2&&xi<w-2)continue;const s=xi>=w-2?1:0,B=s?BR:BL,E=s?F.ER:F.EL,t=(y*W+x)*4;let r=B[y*3],g=B[y*3+1],b=B[y*3+2];
+  if(E[y]>thr){/* 원본 점 격자를 그대로 이어서: 가장 가까운 점 중심과의 거리 */const gx=Math.round((xi-F.px)/p)*p+F.px,gy=Math.round((y-F.py)/p)*p+F.py,dd=Math.hypot(xi+.5-gx-.5,y+.5-gy-.5),a=Math.max(0,Math.min(1,rr+.5-dd));if(a>0){const v=F.sg*F.amp*a;r+=v;g+=v;b+=v}}
+  o[t]=Math.max(0,Math.min(255,r));o[t+1]=Math.max(0,Math.min(255,g));o[t+2]=Math.max(0,Math.min(255,b));o[t+3]=255}
+ Wd.g.putImageData(D,0,0);return Wd.c.toDataURL('image/jpeg',.92)}
+function proc(osrc,src,cb,tag){readable(osrc,io=>{if(!io){lg('noread orig '+tag);cb(null);return}readable(src,iw=>{if(!iw){lg('noread wide '+tag);cb(null);return}try{const O=pix(io),F=find(O);if(!F.p){lg(O.w+'x'+O.h+' no '+F.why+' @'+tag);cb(null);return}const Wd=pix(iw),u=fill(O,Wd,F);lg(O.w+'x'+O.h+'→'+Wd.w+' DOTS p='+F.p+' c='+F.c.toFixed(3)+' amp='+Math.round(F.amp*F.sg)+' @'+tag+(u?'':' (no band)'));cb(u)}catch(e){lg('err '+e);cb(null)}})})}
+function run(){document.querySelectorAll(SEL).forEach(im=>{const u=im.getAttribute('src')||'',os=im.dataset.osrc||'';if(!u||!os||im.dataset.dsd===u)return;if(OUT[u]){if(OUT[u]!=='x'){im.dataset.dsd=OUT[u];im.src=OUT[u]}else im.dataset.dsd=u;return}if(BUSY[u])return;BUSY[u]=1;const R=im.getBoundingClientRect();proc(os,u,o=>{OUT[u]=o||'x';if(o)OUT[o]='x';delete BUSY[u];run()},Math.round(R.left)+','+Math.round(R.top)+' '+(im.closest('#cvs')?'main':'shelf'))})}
+let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(run,300)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-osrc']});setTimeout(run,1500)})();
 </script></body></html>
