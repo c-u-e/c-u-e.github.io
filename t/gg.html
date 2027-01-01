@@ -445,7 +445,7 @@ function transfers(t){
  Object.entries(b).forEach(([id,v])=>{if(v.d>0)cr.push({id,v:v.d});else if(v.d<0)db.push({id,v:-v.d})});
  cr.sort((x,y)=>y.v-x.v);db.sort((x,y)=>y.v-x.v);
  const out=[];let i=0,j=0;
- while(i<db.length&&j<cr.length){const a=Math.min(db[i].v,cr[j].v);if(a>=1)out.push({from:db[i].id,to:cr[j].id,amt:a});db[i].v-=a;cr[j].v-=a;if(db[i].v<1)i++;if(cr[j].v<1)j++}
+ while(i<db.length&&j<cr.length){const a=Math.min(db[i].v,cr[j].v);{const ar=Math.round(a/10)*10;if(ar>=10)out.push({from:db[i].id,to:cr[j].id,amt:ar})}/* 보낼 돈은 10원 단위로 */db[i].v-=a;cr[j].v-=a;if(db[i].v<1)i++;if(cr[j].v<1)j++}
  return out;
 }
 const isDone=t=>t.ex.length>0&&!transfers(t).length;
