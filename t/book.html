@@ -2027,7 +2027,7 @@ function spBands(box,on,cv,b,bk){let L=box.querySelector(':scope>.sfl'),R=box.qu
 /* 바탕 이어 칠하기: 책등 양끝이 단색·그라데이션이면, 줄마다 끝 색을 그 폭만큼 그대로 이어 칠해 넓힌 그림을 만들어 씀(이음새 없음). 그림이 있는 책등만 표지 잇기 */
 /* 책등 넓히기·잇기는 무거운 일이라 한 번에 하나씩 쉬어 가며(아이폰에서 바깥 화면 누르기가 막히지 않게) */
 const WQ=[];function wq(f){WQ.push(f);if(WQ.length===1)setTimeout(wqn,30)}function wqn(){const f=WQ[0];try{f()}catch(_){}WQ.shift();if(WQ.length)setTimeout(wqn,45)}
-const RDY={},WIDE={},EXT=(()=>{try{return JSON.parse(localStorage.getItem('fvc.ext2')||'{}')||{}}catch(_){return {}}})();const CUT=(()=>{try{return JSON.parse(localStorage.getItem('fvc.cut1')||'{}')||{}}catch(_){return {}}})();
+const RDY={},WIDE={},EXT=(()=>{try{return JSON.parse(localStorage.getItem('fvc.ext2')||'{}')||{}}catch(_){return {}}})();const CUT=(()=>{try{return JSON.parse(localStorage.getItem('fvc.cut2')||'{}')||{}}catch(_){return {}}})();
 function ek(u){if(u.length<300)return u;let h=2166136261;const st=Math.max(1,u.length/4000|0);for(let i=0;i<u.length;i+=st){h^=u.charCodeAt(i);h=Math.imul(h,16777619)}return 'h'+u.length+'_'+(h>>>0).toString(36)}
 try{localStorage.removeItem('fvc.ext');localStorage.removeItem('fvc.wide');localStorage.removeItem('fvc.wide2');localStorage.removeItem('fvc.wide3')}catch(_){}
 const RQ={};function readable(u,cb0){if(RDY[u]){cb0(RDY[u]);return}if(RQ[u]){RQ[u].push(cb0);return}RQ[u]=[cb0];let dn=0;const cb=r=>{if(dn)return;dn=1;const L=RQ[u]||[];delete RQ[u];L.forEach(f=>{try{f(r)}catch(_){}})};const ok=im=>{try{const c=document.createElement('canvas');c.width=c.height=1;c.getContext('2d').drawImage(im,0,0,1,1);c.getContext('2d').getImageData(0,0,1,1);RDY[u]=im;cb(im)}catch(_){cb(null)}};
@@ -2037,7 +2037,7 @@ const RQ={};function readable(u,cb0){if(RDY[u]){cb0(RDY[u]);return}if(RQ[u]){RQ[
 let WDB=null;function wdb(cb){if(WDB){cb(WDB);return}try{const r=indexedDB.open('fvc',1);r.onupgradeneeded=()=>{try{r.result.createObjectStore('wide')}catch(_){}};r.onsuccess=()=>{WDB=r.result;cb(WDB)};r.onerror=()=>cb(null)}catch(_){cb(null)}}
 function wideSave(k){if(!k||!WIDE[k])return;wdb(db=>{if(!db)return;try{db.transaction('wide','readwrite').objectStore('wide').put(WIDE[k],k)}catch(_){}})}
 wdb(db=>{if(!db)return;try{const rq=db.transaction('wide','readonly').objectStore('wide').openCursor();let n=0;rq.onsuccess=()=>{const c=rq.result;if(c){if(!(c.key in WIDE)){WIDE[c.key]=c.value;n++}c.continue()}else if(n){document.querySelectorAll('#cvs .bk .bs img,#vs .ss.im img').forEach(im=>{if(im.dataset.osrc||!im.naturalWidth)return;if(im.closest('#cvs'))window.bkSr&&bkSr(im);else if(im.onload)im.onload()})}}}catch(_){}});
-function widen(im,est,u,force){const k=ek(u)+'|'+est.toFixed(4)+'|f7';if(k in WIDE)return WIDE[k];let out=null;try{const w=im.naturalWidth,h=im.naturalHeight,W=Math.max(w+2,Math.round(h*est)),off=Math.floor((W-w)/2),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);const src=g.getImageData(0,0,w,h).data;
+function widen(im,est,u,force){const k=ek(u)+'|'+est.toFixed(4)+'|f8';if(k in WIDE)return WIDE[k];let out=null;try{const w=im.naturalWidth,h=im.naturalHeight,W=Math.max(w+2,Math.round(h*est)),off=Math.floor((W-w)/2),c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);const src=g.getImageData(0,0,w,h).data;
   const K=ek(u);if(!(K in EXT)){const R=12,xs=[Math.min(2,w-1),Math.max(0,w-3)],fr=xs.map(x=>{const c=new Float32Array(h*3);for(let y=0;y<h;y++){let r=0,g2=0,b2=0;for(let o=-1;o<=1;o++){const xx=Math.min(w-1,Math.max(0,x+o)),t=(y*w+xx)*4;r+=src[t];g2+=src[t+1];b2+=src[t+2]}c[y*3]=r/3;c[y*3+1]=g2/3;c[y*3+2]=b2/3}let n=0,hit=0;const S=[0,0,0];for(let y=0;y<2*R+1&&y<h;y++)for(let q=0;q<3;q++)S[q]+=c[y*3+q];for(let k=R;k<h-R-1;k++){if(k>R)for(let q=0;q<3;q++)S[q]+=c[(k+R)*3+q]-c[(k-R-1)*3+q];if(k%2)continue;let d=0;for(let q=0;q<3;q++)d=Math.max(d,Math.abs(c[k*3+q]-S[q]/(2*R+1)));n++;if(d>8)hit++}return hit/Math.max(1,n)});EXT[K]=(fr[0]>.1&&fr[1]>.1)?0:1;try{const ks=Object.keys(EXT);if(ks.length>500)delete EXT[ks[0]];localStorage.setItem('fvc.ext2',JSON.stringify(EXT))}catch(_){}}
   if(EXT[K]||force){const B=Math.max(2,Math.round(w*.08)),P=2*B,C=document.createElement('canvas');C.width=W;C.height=h;const G=C.getContext('2d'),D=G.createImageData(W,h),d=D.data;
    /* 옆 채움: 가장자리 띠에 글자·그림이 걸친 줄은 그 줄 바탕색(위아래 깨끗한 줄에서 이어 받은 색)으로만 칠하고, 깨끗한 줄(바탕·잔무늬만)만 무늬를 거울 반복해 이어 줘요 → 글자 조각은 절대 복사 안 됨 */
@@ -2049,8 +2049,8 @@ function widen(im,est,u,force){const k=ek(u)+'|'+est.toFixed(4)+'|f7';if(k in WI
     if(dd.every(v=>v)){const M=[[],[],[]];for(let y=0;y<h;y+=2)for(let q=0;q<3;q++)M[q].push(bg[y*3+q]);const md=M.map(a=>{a.sort((p,q)=>p-q);return a[a.length>>1]});for(let y=0;y<h;y++)for(let q=0;q<3;q++)bg[y*3+q]=md[q]}
     else{let y=0;while(y<h){if(!dd[y]){pv=y;y++;continue}let e=y;while(e<h&&dd[e])e++;fixRun(y,e);y=e}}
     let ct=0;const cx=s?[w-1,w-2,w-3]:[0,1,2];for(let y=0;y<h;y++){for(const x of cx){if(x<0||x>=w)continue;const t=(y*w+x)*4;if(Math.max(Math.abs(src[t]-bg[y*3]),Math.abs(src[t+1]-bg[y*3+1]),Math.abs(src[t+2]-bg[y*3+2]))>60){ct++;break}}}const cf=ct/h;
-    return {bg,dd,cut:cf>.02&&cf<.6}};
-   const SL=side(0),SR=side(1);if(!force){CUT[K]=[SL.cut?1:0,SR.cut?1:0];try{const ks=Object.keys(CUT);if(ks.length>500)delete CUT[ks[0]];localStorage.setItem('fvc.cut1',JSON.stringify(CUT))}catch(_){}}
+    return {bg,dd,cut:cf>.02}};
+   const SL=side(0),SR=side(1);if(!force){CUT[K]=[SL.cut?1:0,SR.cut?1:0];try{const ks=Object.keys(CUT);if(ks.length>500)delete CUT[ks[0]];localStorage.setItem('fvc.cut2',JSON.stringify(CUT))}catch(_){}}
    for(let y=0;y<h;y++){for(let x=0;x<W;x++){const t=(y*W+x)*4,xi=x-off;let s0=-1,S=null;if(xi<2){S=SL;if(0){const dz=2-xi,mm=dz%P,c=mm<=B?mm:P-mm;s0=(y*w+Math.min(w-1,2+c))*4}}else if(xi>=w-2){S=SR;if(0){const dz=xi-(w-3),mm=dz%P,c=mm<=B?mm:P-mm;s0=(y*w+Math.max(0,w-3-c))*4}}else s0=(y*w+xi)*4;
     if(s0>=0){d[t]=src[s0];d[t+1]=src[s0+1];d[t+2]=src[s0+2]}else{d[t]=S.bg[y*3];d[t+1]=S.bg[y*3+1];d[t+2]=S.bg[y*3+2]}d[t+3]=255}}G.putImageData(D,0,0);out=C.toDataURL('image/jpeg',.88)}}catch(_){out=null}if(out){WIDE[k]=out;wideSave(k)}return out}
 /* 그림 있는 책등: 앞표지 왼쪽 끝·뒷표지 오른쪽 끝을 책등 양옆에 그대로 붙이고 경계만 부드럽게 섞은 한 장 그림을 만들어 씀(세우기·쌓기 모두 같은 그림) */
@@ -2073,7 +2073,7 @@ function joinS(im,wd,cv,bk,est,u,ct,kk){const k=kk||(ek(u)+'|'+est.toFixed(4)+'|
   if(!L&&!R)return null;
   g.drawImage(im,off,0);
   out=C.toDataURL('image/jpeg',.88)}catch(_){out=null}if(out){WIDE[k]=out;wideSave(k)}return out}
-const JQ2={};function joinGo2(u,wdU,cvU,bkU,est,ct,done){const k=ek(u)+'|'+est.toFixed(4)+'|c8|'+ek(cvU||'');if(JQ2[k]){JQ2[k].push(done);return}JQ2[k]=[done];const fin=r=>{const L=JQ2[k]||[];delete JQ2[k];L.forEach(f=>{try{f(r)}catch(_){}})};
+const JQ2={};function joinGo2(u,wdU,cvU,bkU,est,ct,done){const k=ek(u)+'|'+est.toFixed(4)+'|c9|'+ek(cvU||'');if(JQ2[k]){JQ2[k].push(done);return}JQ2[k]=[done];const fin=r=>{const L=JQ2[k]||[];delete JQ2[k];L.forEach(f=>{try{f(r)}catch(_){}})};
  readable(u,im=>{if(!im){fin(null);return}const wi=new Image();wi.onload=()=>{const two=(cv,bk)=>wq(()=>fin(joinS(im,wi,cv,bk,est,u,ct,k)));const getBk=cv=>{if(!ct[0]||!bkU){two(cv,null);return}const ok=backOk(bkU,()=>{BKOK[bkU]===1?readable(bkU,b=>two(cv,b)):two(cv,null)});if(ok===true)readable(bkU,b=>two(cv,b));else if(ok===false)two(cv,null)};if(ct[1]&&/^(https:|data:image\/)/.test(cvU))readable(cvU,cv=>getBk(cv));else getBk(null)};wi.onerror=()=>fin(null);wi.src=wdU})}
 function spPaint(img,box,est,vert){const m=thkM();{const h0=box.closest('.bk')||box,s0=img.dataset.osrc||img.currentSrc||img.src||'',ow=box.dataset.own||((box.closest('.bk')||{}).dataset||{}).own;h0.classList.toggle('nc',!!ow||!!((box.closest('.bk')||box).dataset||{}).nc||/drive\.google\.com|aladin\.co\.kr/.test(s0))}img.style.removeProperty('-webkit-mask-image');img.style.removeProperty('mask-image');
  if(img.dataset.osrc&&(m!=='f'||!est||img.dataset.west!==String(est))){const o=img.dataset.osrc;delete img.dataset.osrc;delete img.dataset.west;img.src=o;return est&&m==='f'?est:(+img.dataset.sri0||img.naturalWidth/img.naturalHeight)}
@@ -2085,9 +2085,9 @@ function spPaint(img,box,est,vert){const m=thkM();{const h0=box.closest('.bk')||
   const own=box.dataset.own||((box.closest('.bk')||{}).dataset||{}).own,sw=d=>{img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=d;return est};
   const cvU0=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'';{const J0=WIDE[ek(u)+'|'+est.toFixed(4)+'|j4|'+ek(cvU0)];if(J0&&!own)return sw(J0)}
   if(EXT[ek(u)]===0&&!own){const cvU=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'',bkU=box.dataset.bkc||((box.closest('.bk')||{}).dataset||{}).bkc||'';if(/^(https:|data:image\/)/.test(cvU))joinGo(u,cvU,bkU,est,r=>{if(r)rerun()})}
-  {const J1=WIDE[ek(u)+'|'+est.toFixed(4)+'|c8|'+ek(cvU0)];if(J1&&!own)return sw(J1)}
+  {const J1=WIDE[ek(u)+'|'+est.toFixed(4)+'|c9|'+ek(cvU0)];if(J1&&!own)return sw(J1)}
   const cj=wd=>{const CT=CUT[ek(u)];if(own||!wd||!CT||!(CT[0]||CT[1]))return;const cvU=box.dataset.cv||((box.closest('.bk')||box).querySelector('.bc img')||{}).src||'',bkU=box.dataset.bkc||((box.closest('.bk')||{}).dataset||{}).bkc||'';joinGo2(u,wd,cvU,bkU,est,CT,r=>{if(r&&img.isConnected&&img.dataset.osrc===u)img.src=r})};
-  const W0=WIDE[ek(u)+'|'+est.toFixed(4)+'|f7'];if(W0){cj(W0);img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=W0;return est}
+  const W0=WIDE[ek(u)+'|'+est.toFixed(4)+'|f8'];if(W0){cj(W0);img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=W0;return est}
   const P=window.SP_WIDE&&SP_WIDE[ek(u)];if(P){if(!P.d)EXT[ek(u)]=0;else{img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');box.style.removeProperty('background');spBands(box,false);img.src=P.d;return est}}
   if(own||EXT[ek(u)]!==0){const go=im=>{const wd=im&&widen(im,est,u,own);if(wd&&img.isConnected&&!img.dataset.osrc){img.dataset.osrc=u;img.dataset.west=String(est);img.src=wd;cj(wd)}else if(EXT[ek(u)]===0)rerun()};
    if(RDY[u]){const wd=widen(RDY[u],est,u,own);if(wd){img.dataset.osrc=u;img.dataset.west=String(est);img.style.setProperty('object-fit','fill','important');img.src=wd;cj(wd);spBands(box,false);box.style.removeProperty('background');return est}}
@@ -2698,7 +2698,7 @@ html body .tb .tw2 img,html body .tb .tw2 .nc{width:26px!important;height:38px!i
 html body .tb tbody th,html body .tb tbody th b{font-size:15.5px!important}html body .tb thead th small,html body .tb thead th span{font-size:12.5px!important}
 }
 @media (min-width:1000px){
-html body #vs .srow:not(.bsxh){zoom:1.35}
+html body #vs .srow:not(.pal):not(.stk),html body #vs .srow:not(.pal):not(.stk) .ss{--L:min(100cqw,calc(100dvh * .7))!important}
 html body #vs .cvs{display:flex!important;justify-content:center}
 }
 </style></body></html>
