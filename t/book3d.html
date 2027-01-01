@@ -57408,9 +57408,9 @@ function normalize(data){
   const flag=field(raw,'양장인지','hardcover','binding'),hard=flag===true||flag==='양장'||flag==='양장본';
   const flagBand=field(raw,'띠지있는지','hasBand','band'),meta=raw.band&&typeof raw.band==='object'?raw.band:raw.bandOptions||{};
   const band=flagBand===true||(flagBand&&typeof flagBand==='object')?{
-   cut:clamp(Number(meta.topRatio??.78)||.78,.05,.98),explicit:meta.topRatio!=null,cuts:meta.cuts||{},color:meta.color,front:meta.front,spine:meta.spine,back:meta.back,flapMm:clamp(Number(meta.flapMm)||w*.54,2,w*.70),bottomMm:clamp(Number(meta.bottomMm)||0,0,h*.01)
+   cut:clamp(Number(meta.topRatio??.78)||.78,.05,.98),explicit:meta.topRatio!=null,cuts:meta.cuts||{},color:meta.color,front:meta.front,spine:meta.spine,back:meta.back,flapMm:clamp(Number(meta.flapMm)||(hard?w:w*.54),2,hard?w:w*.70),bottomMm:clamp(Number(meta.bottomMm)||0,0,h*.01)
   }:null;
-  const fmeta=field(raw,'책날개','coverFlap','flap'),fm=fmeta&&typeof fmeta==='object'?fmeta:{};const coverFlap=!hard&&fmeta!==false?{width:clamp(Number(fm.widthMm??raw.flapWidthMm)||w*.33,3,w*.49),color:fm.color||'#e8e8e5'}:null;
+  const fmeta=field(raw,'책날개','coverFlap','flap'),fm=fmeta&&typeof fmeta==='object'?fmeta:{};const coverFlap=!hard&&fmeta!==false?{width:clamp(Number(fm.widthMm??raw.flapWidthMm)||w*.33,3,w*.49),color:fm.color||'#e8e8e8'}:null;
   return {id,raw,coverFlap,endpaperColor:raw.endpaperColor,title:field(raw,'제목','title')??'',w,h,t,pages:Number.isFinite(pg)&&pg>0?pg:null,hard,band,hingeMm:raw.hingeMm,color:raw.color,front:field(raw,'표지그림주소','front','frontUrl'),spine:field(raw,'책등그림주소','spine','spineUrl'),back:field(raw,'뒤표지그림주소','back','backUrl')};
  })
 }
@@ -57470,7 +57470,7 @@ function makePaper(renderer){
 }
 function innerPaper(renderer,kind){
  const c=canvas2(256,384),ct=c.getContext('2d'),g=ct.createLinearGradient(0,0,256,0);
- const page=kind==='page';g.addColorStop(0,page?'#e2e2e2':'#dddddd');g.addColorStop(.018,'#e9e9e9');g.addColorStop(.065,'#f3f3f3');g.addColorStop(.20,page?'#f5f5f4':'#efefed');g.addColorStop(.88,page?'#f6f6f5':'#f0f0ee');g.addColorStop(1,'#ededeb');
+ const page=kind==='page';g.addColorStop(0,page?'#e2e2e2':'#dddddd');g.addColorStop(.018,'#e9e9e9');g.addColorStop(.065,'#f3f3f3');g.addColorStop(.20,page?'#fafafa':'#f7f7f7');g.addColorStop(.88,page?'#fafafa':'#f7f7f7');g.addColorStop(1,'#ededed');
  ct.fillStyle=g;ct.fillRect(0,0,256,384);let seed=21;
  for(let i=0;i<5500;i++){seed=seed*16807%2147483647;const x=seed%256;seed=seed*16807%2147483647;const y=seed%384;ct.fillStyle=i%2?'rgba(120,120,120,.018)':'rgba(255,255,255,.06)';ct.fillRect(x,y,1,1)}
  
@@ -57478,7 +57478,7 @@ function innerPaper(renderer,kind){
 }
 function paintBoard(c,color){
  const ct=c.getContext('2d'),W=c.width,H=c.height,gr=ct.createLinearGradient(0,0,W,0);
- gr.addColorStop(0,'#c5c5c5');gr.addColorStop(.028,'#e0e0e0');gr.addColorStop(.10,'#f7f7f7');gr.addColorStop(.25,'#efefed');gr.addColorStop(.85,'#f0f0ee');gr.addColorStop(1,'#ececea');ct.fillStyle=color;ct.fillRect(0,0,W,H);const rim=Math.max(3,Math.round(W*.012));ct.fillStyle=gr;ct.fillRect(0,rim,W-rim,H-2*rim);
+ gr.addColorStop(0,'#c5c5c5');gr.addColorStop(.028,'#e0e0e0');gr.addColorStop(.10,'#f7f7f7');gr.addColorStop(.25,'#f7f7f7');gr.addColorStop(.85,'#f7f7f7');gr.addColorStop(1,'#ececec');ct.fillStyle=color;ct.fillRect(0,0,W,H);const rim=Math.max(3,Math.round(W*.012));ct.fillStyle=gr;ct.fillRect(0,rim,W-rim,H-2*rim);
 }
 function makeGroove(renderer,hard){const c=canvas2(96,16),ct=c.getContext('2d'),g=ct.createLinearGradient(0,0,96,0);
  g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.25,hard?'rgba(255,255,255,.12)':'rgba(255,255,255,.06)');
@@ -57589,7 +57589,7 @@ function mount(container,data=[],options={}){
  // Soft ambient contact shadow rather than a hard directional silhouette; identical in both renderers.
  const gutterCanvas=canvas2(256,32),gct=gutterCanvas.getContext('2d'),ggr=gct.createLinearGradient(0,0,256,0);
  ggr.addColorStop(0,'rgba(26,26,26,.19)');ggr.addColorStop(.12,'rgba(26,26,26,.11)');ggr.addColorStop(.35,'rgba(26,26,26,.045)');ggr.addColorStop(.65,'rgba(26,26,26,.025)');ggr.addColorStop(1,'rgba(26,26,26,0)');gct.fillStyle=ggr;gct.fillRect(0,0,256,32);const gutterMap=texture(gutterCanvas,renderer);
- const bic=canvas2(384,160),bi=bic.getContext('2d');bi.fillStyle='#edede8';bi.fillRect(0,0,384,160);
+ const bic=canvas2(384,160),bi=bic.getContext('2d');bi.fillStyle='#f2f2f2';bi.fillRect(0,0,384,160);
  const bg=bi.createLinearGradient(0,0,384,0);bg.addColorStop(0,'rgba(35,35,35,.085)');bg.addColorStop(.04,'rgba(35,35,35,0)');bg.addColorStop(.97,'rgba(35,35,35,0)');bg.addColorStop(1,'rgba(35,35,35,.085)');bi.fillStyle=bg;bi.fillRect(0,0,384,160);
  const bt=bi.createLinearGradient(0,0,0,160);bt.addColorStop(0,'rgba(255,255,255,.32)');bt.addColorStop(.025,'rgba(0,0,0,.055)');bt.addColorStop(.065,'rgba(0,0,0,0)');bt.addColorStop(1,'rgba(0,0,0,0)');bi.fillStyle=bt;bi.fillRect(0,0,384,160);
  const bandInsideMap=texture(bic,renderer),bandInnerMat=new T.MeshBasicMaterial({color:0xffffff,map:bandInsideMap});
@@ -57717,7 +57717,7 @@ function mount(container,data=[],options={}){
     gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.37,'rgba(20,20,20,'+strength*(b.hard?.10:.035)+')');gr.addColorStop(.50,'rgba(20,20,20,'+strength*(b.hard?.21:.075)+')');gr.addColorStop(.72,'rgba(255,255,255,'+strength*(b.hard?.055:.024)+')');gr.addColorStop(1,'rgba(255,255,255,0)');ct.fillStyle=gr;ct.fillRect(x-half,0,half*2,c.height);
    }
    if(obj.bandVisual){obj.bandScale=Math.max(.05,b.h*(1-top)-obj.bandBottom)/Math.max(.05,b.h*(1-nominal)-obj.bandBottom);obj.bandY=(obj.bandScale-1)*(b.h/2-obj.bandBottom);for(const g of [obj.bandVisual,obj.bandFront])if(g){g.scale.y=obj.bandScale;g.position.y=obj.bandY}obj.bandHeight=Math.max(.05,b.h*(1-top)-obj.bandBottom)}
-   obj.trim?.color.set(color);obj.bandTrim?.color.set(bandColor);obj.foldMats?.forEach(m=>m.color.set(bandColor));obj.bandJoinMat?.color.set(bandColor);obj.hingeTint?.color.set(color).multiplyScalar(b.hard?.76:.90);if(obj.insideBoard){paintBoard(obj.insideBoard,color);obj.insideBoardMap.needsUpdate=true}
+   obj.pastedownMat?.color.set(avg(front,0,cuts.front)||color);obj.trim?.color.set(color);obj.bandTrim?.color.set(bandColor);obj.foldMats?.forEach(m=>m.color.set(bandColor));obj.bandJoinMat?.color.set(bandColor);obj.hingeTint?.color.set(color).multiplyScalar(b.hard?.76:.90);if(obj.insideBoard){paintBoard(obj.insideBoard,color);obj.insideBoardMap.needsUpdate=true}
    Object.values(Maps).concat(Object.values(BandMaps)).forEach(m=>m.needsUpdate=true);render()
   };
   return {Maps,BandMaps,refresh}
@@ -57743,6 +57743,7 @@ function mount(container,data=[],options={}){
   obj.materials.push(trim,bandTrim,frontMat,backMat,spineMat);
   if(b.endpaperColor&&!hard){const c=canvas2(256,384),ct=c.getContext('2d'),g=ct.createLinearGradient(0,0,256,0),base=new T.Color(b.endpaperColor);g.addColorStop(0,'#'+base.clone().multiplyScalar(.70).getHexString());g.addColorStop(.045,'#'+base.clone().multiplyScalar(.85).getHexString());g.addColorStop(.21,'#'+base.getHexString());g.addColorStop(1,'#'+base.getHexString());ct.fillStyle=g;ct.fillRect(0,0,c.width,c.height);const m=texture(c,renderer);obj.innerCover=mattePaper(m);obj.textures.push(m);obj.materials.push(obj.innerCover)}
   if(hard){obj.insideBoard=canvas2(384,Math.round(384*h/w));paintBoard(obj.insideBoard,b.color||'#777777');obj.insideBoardMap=texture(obj.insideBoard,renderer);obj.insideBoardMat=mattePaper(obj.insideBoardMap);obj.materials.push(obj.insideBoardMat);obj.textures.push(obj.insideBoardMap)}
+  if(hard){obj.pastedownMat=insideHard.clone();obj.pastedownMat.color.set(b.color||'#a49b8a');obj.materials.push(obj.pastedownMat)}
   const hingeTint=obj.hingeTint=mat('#333333');obj.materials.push(hingeTint);const creaseTint=hard?hingeTint:mat('#d9d8d4');if(!hard)obj.materials.push(creaseTint);/* 무선: 접는 곳 틈은 표지 색 대신 종이 그늘색 */
   const bandMats=band?['front','back','spine'].map(side=>mat('#fff',BandMaps[side])):[];obj.bandMats=band?[...bandMats,bandTrim]:[];obj.materials.push(...bandMats);
   if(band){obj.bandVisual=new T.Group();root.add(obj.bandVisual);obj.bandScale=1;obj.bandY=0;obj.bandBottom=Math.min(band.bottomMm,h*(1-band.cut)*.25);obj.bandHeight=h*(1-band.cut)-obj.bandBottom}
@@ -57776,6 +57777,18 @@ function mount(container,data=[],options={}){
    mapFace(spine,1,(x,y,z)=>[1-clamp((z0-(z+(z0+z1)/2))/w,0,1),vy(y)]);
    mapFace(spine,4,(x,y)=>[x/(2*radius)+.5,vy(y)]);
    const arc=spineArc(parent,sm,radius,H,Y,z0+.012,rise,wrap,h);
+   if(wrap&&hard&&obj.bandBottom<.5){
+    const n=40,pts=[],uv=[],ix=[],bottom=Y-H/2;
+    for(let j=0;j<2;j++)for(let i=0;i<=n;i++){
+     const u=i/n,x=(u-.5)*2*radius,f=2*u-1,round=Math.min(.55,radius*.24),d=radius-Math.abs(x);
+     const bend=d<round?round*(1-Math.sqrt(Math.max(0,1-(1-d/round)**2))):0;
+     pts.push(x,bottom-(j?.12:0),j?z1:z0+.012+rise*(1-f*f)-bend);uv.push(u,j);
+    }
+    for(let i=0;i<n;i++){const a=i,c=n+1+i;ix.push(a,a+1,c+1,a,c+1,c)}
+    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
+    const m=bandTrim.clone();m.side=T.DoubleSide;obj.materials.push(m);(obj.foldMats??=[]).push(m);
+    const cap=mesh(parent,geo,m);cap.castShadow=cap.receiveShadow=false;cap.userData.bandSpineTailFold=true;
+   }
    if(wrap){const a=arc.geometry.attributes.position,round=Math.min(.55,radius*.24);for(let i=0;i<a.count;i++){const d=radius-Math.abs(a.getX(i));if(d<round){const u=1-d/round;a.setZ(i,a.getZ(i)-round*(1-Math.sqrt(Math.max(0,1-u*u))))}}a.needsUpdate=true;arc.geometry.computeVertexNormals();const v=spine.geometry.attributes.position;for(let i=0;i<v.count;i++){const x=v.getX(i),z=v.getZ(i);if(z>depth/2-.001&&Math.abs(x)>radius-round){const u=(Math.abs(x)-radius+round)/round;v.setZ(i,z-round*(1-Math.sqrt(Math.max(0,1-u*u))))}}v.needsUpdate=true;spine.geometry.computeVertexNormals();}
    if(!wrap){const pos=spine.geometry.attributes.position;for(let i=0;i<pos.count;i++){const x=pos.getX(i),d=pos.getZ(i)+depth/2;if(Math.abs(x)>radius-.01){const dip=(hard?.16:.023)*(x>0?1:.23)*Math.exp(-((d/.65)**2));pos.setX(i,x-Math.sign(x)*dip)}}pos.needsUpdate=true;spine.geometry.computeVertexNormals()}
    if(wrap){spine.castShadow=false;spine.receiveShadow=false;arc.castShadow=false;arc.receiveShadow=false;}
@@ -57805,16 +57818,42 @@ function mount(container,data=[],options={}){
      // The ribbon folds around the fore-edge of each cover and returns onto its inside.
      // It is a paper skin, not a wide band across the page block.
      const parentSide=isFront?obj.bandFront:parent,originX=isFront?t/2:0,baseZ=isFront?0:spineZ-joint,freeZ=baseZ-L;
-     const insideX=sign*(t/2-p-(coverFlap?.20:0)-(hard?.18:.07))-originX,wrapX=sign*(t/2+pad)-originX;/* 띠지 안쪽 접힌 부분은 표지(와 책날개) 바로 안쪽, 면지보다 바깥: 펼치면 면지 뒤로 숨음 */
+     const insideX=sign*(t/2-p-(hard?.12:flapInset+.045))-originX,wrapX=sign*(t/2+pad)-originX;
      // An elliptical paper fold around the fore-edge: no square cap and no thick solid block.
      const foldRadius=Math.max(.9,Math.min(1.5,p*1.2+pad*1.6))/* 사진처럼 모서리를 둥글게 감싼 띠지 */,cx=(wrapX+insideX)/2,rx=(wrapX-insideX)/2,NF=18;
-     const pp=[],uv=[],indices=[];for(let j=0;j<2;j++)for(let k=0;k<=NF;k++){const a=PI*k/NF;pp.push(cx+rx*Math.cos(a),Y+(j-.5)*H,freeZ-pad-foldRadius*Math.sin(a));uv.push(k/NF,j)}
+     const pp=[],uv=[],indices=[];for(let j=0;j<2;j++)for(let k=0;k<=NF;k++){const a=PI*k/NF;pp.push(cx+rx*Math.cos(a),Y+(j-.5)*H,freeZ-pad*(hard?(1+Math.cos(a))/2:1)-foldRadius*Math.sin(a));uv.push(k/NF,j)}
      for(let k=0;k<NF;k++){const a=k,c=NF+1+k;indices.push(a,a+1,c+1,a,c+1,c)}
      const geom=new T.BufferGeometry();geom.setAttribute('position',new T.Float32BufferAttribute(pp,3));geom.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geom.setIndex(indices);geom.computeVertexNormals();
      const foldMat=bandTrim.clone();foldMat.side=T.DoubleSide;obj.materials.push(foldMat);(obj.foldMats??=[]).push(foldMat);
      const fold=mesh(parentSide,geom,foldMat);
-     const flapW=Math.max(1,L-.6)/* 띠지 안쪽은 접는 곳까지 끝까지 */,flap=box(parentSide,.105,H,flapW+pad,bandInnerMat,insideX,Y,freeZ+(flapW-pad)/2,0,hard?1:48);mapFace(flap,isFront?1:0,(x,y,z)=>[z/(flapW+pad)+.5,vy(y)]);
-     // The return lies over the endpaper only across its lower part. Rear return stays behind the pages.
+     // The actual paper return remains present. For hardbacks, tuck it between
+     // the cover board and its entire pastedown, not in front of the pastedown.
+     const flapStart=freeZ-(hard?0:pad),flapEnd=freeZ+Math.min(band.flapMm,hard?L-.15:L*.73);
+     const flapW=flapEnd-flapStart,flapZ=(flapStart+flapEnd)/2;
+     const flap=box(parentSide,.105,H,flapW,hard?bandTrim:bandInnerMat,insideX,Y,flapZ,0,hard?1:48);
+     mapFace(flap,isFront?1:0,(x,y,z)=>[z/flapW+.5,vy(y)]);
+     flap.userData.bandReturn=true;
+     // At the tail of a hard cover the band also turns around the board thickness.
+     // Keep the lower edge a continuous thin curved sheet, not a painted block.
+     if(hard&&obj.bandBottom<.5){
+      const tailY=Y-H/2,tailDepth=Math.max(.20,.30-obj.bandBottom*.25),N=18,pts=[],tex=[],tri=[];
+      for(let j=0;j<2;j++)for(let k=0;k<=N;k++){
+       const a=PI*k/N,xx=cx+rx*Math.cos(a);
+       const zz=j?freeZ-pad*(1+Math.cos(a))/2-foldRadius*Math.sin(a):baseZ;
+       pts.push(xx,tailY-tailDepth*Math.sin(a),zz);tex.push(j,k/N);
+      }
+      for(let k=0;k<N;k++){const a=k,c=N+1+k;tri.push(a,a+1,c+1,a,c+1,c)}
+      const tailGeo=new T.BufferGeometry();tailGeo.setAttribute('position',new T.Float32BufferAttribute(pts,3));tailGeo.setAttribute('uv',new T.Float32BufferAttribute(tex,2));tailGeo.setIndex(tri);tailGeo.computeVertexNormals();
+      const tail=mesh(parentSide,tailGeo,foldMat);tail.castShadow=tail.receiveShadow=false;tail.userData.bandTailFold=true;
+      // Close the tiny curved corner between the fore-edge and tail folds.
+      const cornerPts=[],cornerUV=[],cornerIdx=[];
+      for(let j=0;j<2;j++)for(let k=0;k<=N;k++){
+       const a=PI*k/N;cornerPts.push(cx+rx*Math.cos(a),tailY-j*tailDepth*Math.sin(a),freeZ-pad*(1+Math.cos(a))/2-foldRadius*Math.sin(a));cornerUV.push(k/N,j)
+      }
+      for(let k=0;k<N;k++){const a=k,c=N+1+k;cornerIdx.push(a,a+1,c+1,a,c+1,c)}
+      const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cornerPts,3));cg.setAttribute('uv',new T.Float32BufferAttribute(cornerUV,2));cg.setIndex(cornerIdx);cg.computeVertexNormals();
+      const corner=mesh(parentSide,cg,foldMat);corner.castShadow=corner.receiveShadow=false;corner.userData.bandTailCorner=true;
+     }
      for(const m of [fold,flap]){m.castShadow=m.receiveShadow=false;if(isFront)bendPart(m)}
 
     }
@@ -57831,8 +57870,18 @@ function mount(container,data=[],options={}){
   // The free inner endpaper lies over the turned-in cover and obi; only a hairline at the fore-edge is exposed.
   for(const sign of [1,-1]){
    const front=sign===1,parent=front?hinge:root,margin=hard?1.60:.42,th=.105;
-   const matInner=hard?insideHard:(obj.innerCover||insideSoft);
-   const z=front?0:spineZ-joint,inner=sign*(t/2-p-flapInset+.025)-(front?t/2:0);
+   const matInner=hard?obj.pastedownMat:(obj.innerCover||insideSoft);
+   const z=front?0:spineZ-joint,inner=sign*(t/2-p-(hard&&band?.34:flapInset-.025))-(front?t/2:0);
+   // Leave a 1.6 mm head, tail, and fore-edge rim on the cover board.
+   // Its outward face is .2875 mm from the board; the band lies .0675–.1725 mm
+   // from the board. Thus their volumes cannot overlap during rigid opening.
+   // Original pastedown remains bonded to the board, underneath the band.
+   // The second, uninterrupted colored paper covers the band from the inside.
+   if(hard&&band){
+    const base=box(parent,.035,h-2*margin,L-margin,insideHard,sign*(t/2-p-.025)-(front?t/2:0),0,z-(L-margin)/2);
+    base.castShadow=base.receiveShadow=false;
+    base.userData.originalPastedown=true;
+   }
    const lining=box(parent,th,h-2*margin,L-margin,matInner,inner,0,z-(L-margin)/2,0,hard?1:96);
    mapFace(lining,front?1:0,(x,y,z)=>[clamp((L-margin)/2-z,0,L-margin)/(L-margin),y/(h-2*margin)+.5]);
    lining.castShadow=lining.receiveShadow=false;lining.userData.endpaperLining=true;if(front)bendPart(lining);
@@ -58071,7 +58120,7 @@ function mount(container,data=[],options={}){
   get page(){return page},get pageCount(){return pageCount()},get totalBooks(){return allBooks.length},get visibleIds(){return books.map(b=>b.id)},get ready(){return loaded},get mode(){return mode},get selectedId(){return selected?.id??null},get rendererMode(){return canvas.dataset.renderer},get canvas(){return canvas}};
  resize();setData(data);return api;
 }
-globalThis.Bookshelf3D=Object.freeze({mount,version:'1.6.1'});
+globalThis.Bookshelf3D=Object.freeze({mount,version:'1.6.3-pastedown-wrap+app'});
 
 })();
 
