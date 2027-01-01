@@ -74,7 +74,7 @@
   function go(n){try{history.replaceState(null,'',REPO+'/'+encodeURIComponent(n))}catch(e){}}
   if(name)go(name);
   var seen='';try{seen=localStorage.getItem('seen')?'&seen=1':''}catch(e){}
-  var QS=(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen+'&xb=1';var GH=1;document.getElementById('app').src=home+'app/app.html?v=01011154&'+QS;
+  var QS=(name?'me='+encodeURIComponent(name)+'&':'')+'home='+encodeURIComponent(home)+seen+'&xb=1';var GH=1;document.getElementById('app').src=home+'app/app.html?v=01011221&'+QS;
   /* 깃허브 판이 안 뜨면(데이터 못 받음·20초 안에 준비 안 됨) 예전 구글 화면으로 돌아가요 */
   function ghBack(){if(!GH)return;GH=0;try{document.getElementById('app').src=APP+'?'+QS}catch(e){}}
   var ghT=setTimeout(ghBack,20000);window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d!=='object')return;if(d.gg==='ghfail'&&e.origin===location.origin)ghBack();if(d.gg==='ready'){clearTimeout(ghT)}});
@@ -140,4 +140,4 @@
   });
 })();
 </script>
-<script>(function(){var L="cal";try{L=localStorage.getItem("pickLast")||"cal"}catch(e){}if(["cal","gg","bk"].indexOf(L)<0)L="cal";var b=document.querySelector('#wst button[data-w="'+L+'"]');if(b)b.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}))})();</script></body></html>
+<script>window.addEventListener("message",function(e){var d=e.data;if(d&&typeof d==="object"&&d.gg==="tabpick"&&e.origin===location.origin&&["cal","gg","bk"].indexOf(d.w)>=0){try{localStorage.setItem("lastTab1",d.w)}catch(_){}}});(function(){var L="cal";try{L=localStorage.getItem("lastTab1")||"cal"}catch(e){}if(["cal","gg","bk"].indexOf(L)<0)L="cal";var b=document.querySelector('#wst button[data-w="'+L+'"]');if(b)b.dispatchEvent(new MouseEvent("mousedown",{bubbles:true,cancelable:true}))})();</script></body></html>
