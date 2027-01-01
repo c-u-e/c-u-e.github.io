@@ -1101,61 +1101,7 @@ html[data-lt="m"] body #ord .ov{justify-content:flex-end!important;text-align:ri
 .sfr{right:0}.sfl{left:0;transform:scaleX(-1)}
 .sfl.bk2{transform:none;background-position:0 0,right top}
 </style>
-<style>
-/* 입체 책(시안2): 닫힌 책은 왼쪽 책등(실제 책등 그림)이 보이게 돌아가 있고, 펼치면 책을 살짝 눕혀 보듯 바뀌며 아래쪽에 두께(왼쪽 표지·오른쪽 종이 묶음)가 보임. 두께=쪽수 계산 */
-#bki .bkiw{perspective:2200px!important}
-#bki .bk3{position:absolute;inset:0;transform-style:preserve-3d;transform:translateX(calc(var(--th,16px) * .3)) rotateY(28deg);transition:transform .8s cubic-bezier(.35,0,.2,1)}
-#bki.op .bk3{transform:none}
-#bki.cl .bk3{transform:translateX(calc(var(--th,16px) * .3)) rotateY(28deg);transition:transform .6s cubic-bezier(.35,0,.2,1)}
-#bki .bkic{box-shadow:none!important;transform:translateZ(-.6px)}
-#bki .bksp{position:absolute;top:0;bottom:0;left:calc(1px - var(--th,16px));width:var(--th,16px);transform-origin:100% 50%;transform:rotateY(-90deg);background:var(--sp,none) center/100% 100% no-repeat,var(--c,#d8d5ce);transition:opacity .35s ease .25s;pointer-events:none}
-#bki .bksp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.18) 30%,rgba(0,0,0,.12) 70%,rgba(0,0,0,.1) 90%,rgba(0,0,0,.14))}#bki.hc .bksp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.36),rgba(0,0,0,.2) 16%,rgba(255,255,255,.06) 46%,rgba(0,0,0,.06) 66%,rgba(0,0,0,.16) 86%,rgba(0,0,0,.16))}
-#bki.op .bksp{opacity:0;transition:opacity .25s ease}
-#bki.cl .bksp{opacity:1;transition:opacity .3s ease .2s}
-#bki .bkfe{position:absolute;top:1.1%;bottom:1.1%;left:calc(100% - 1px);width:var(--th,16px);transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,rgba(60,50,30,0),rgba(60,50,30,.12)),repeating-linear-gradient(90deg,#f7f5ef 0 .6px,#ebe7de .6px 1.3px);pointer-events:none}
-#bki .bkbt{position:absolute;left:0;right:1.1%;top:calc(100% - 1px);height:var(--th,16px);transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(180deg,rgba(60,50,30,.02),rgba(60,50,30,.14)),repeating-linear-gradient(180deg,#f8f6f0 0 .6px,#e9e5dc .6px 1.3px);pointer-events:none}
-#bki .bkcb{position:absolute;left:0;right:0;top:calc(100% - 1px);height:var(--tc,3px);transform-origin:50% 0;transform:rotateX(90deg);background:color-mix(in srgb,var(--c,#ccc) 82%,#000);pointer-events:none}
-#bki .bkiw::before{content:"";position:absolute;left:2%;right:-4%;bottom:-18px;height:24px;background:radial-gradient(ellipse at 50% 40%,rgba(0,0,0,.2),rgba(0,0,0,0) 70%);pointer-events:none;transition:opacity .6s ease,transform .8s ease}
-#bki.op .bkiw::before{opacity:0}
-#bki:not(.hc) .bkicv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(0,0,0,0) 1.4%,rgba(0,0,0,0) 2.5%,rgba(0,0,0,.05) 2.75%,rgba(255,255,255,.07) 3.05%,rgba(0,0,0,0) 3.4%);pointer-events:none}#bki.op .bkicv::after{opacity:0;transition:opacity .2s}#bki .bkib{background:rgba(15,15,15,.5)!important}#bki.hc .bkicv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 2.2%,rgba(0,0,0,.07) 4.2%,rgba(0,0,0,0) 7.5%);pointer-events:none}
-</style><style>.ym.yw i.y1{z-index:2}.ym.yw i.y1[data-m]::after{font-size:8.5px!important;line-height:1!important;letter-spacing:-.1px!important;left:1.5px!important;top:1.5px!important}</style><style>html #bki.op .bkiw{perspective:1400px!important;transition:opacity .3s ease,transform .7s cubic-bezier(.4,0,.2,1),perspective .7s cubic-bezier(.4,0,.2,1)!important}html #bki.cl .bkiw{perspective:2200px!important;transition:transform .6s cubic-bezier(.35,0,.2,1),perspective .6s ease!important}</style><style>.ym.yw.m31{grid-template-columns:16px repeat(31,minmax(0,1fr))!important}.ym.yw.m31 .yml{font-size:9.5px;color:#b4b3b0;text-align:right;padding-right:4px;line-height:1;font-variant-numeric:tabular-nums}.yhd{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px 16px}.yhd:first-child{margin-top:0}.yhy{font-size:15px;font-weight:600;color:#b4b3b0;cursor:pointer}.yhy.on{color:#37352f;font-weight:700}.yhd .ygb{margin:0}.ym.yw.m31 i{aspect-ratio:1/1.5!important}</style><style>html #bki .bkic{box-shadow:none!important}html #bki:not(.op):not(.cl) .bkic,html #bki:not(.op):not(.cl) .bkls{visibility:hidden}</style><style>/* 책등은 아래를 자르지 않아요(출판사 로고 잘림) */.cv.sp.im img,#vs .srow:not(.stk) .ss.im img{height:100%!important}</style><style>/* 예스24 책등은 아래 3.3%(워터마크·여백)를 표지처럼 숨겨 표지와 높이를 맞춰요 */#bki .bksp.ys{background-size:100% 103.4%,auto!important;background-position:50% 0,0 0!important}</style><style>/* 메인 이번 회차 책: 입체(표지를 살짝 돌리고 책등 면이 보이게) + 옅은 접는 선 — 선생 선택 3안 */
-#cvs .cv.bk.on .bc::after{content:"";position:absolute;top:0;bottom:0;left:3.6%;width:3px;background:linear-gradient(90deg,rgba(0,0,0,.08),rgba(255,255,255,.16) 55%,rgba(255,255,255,0));pointer-events:none;z-index:2}
-html #cvs .cv.bk.on{overflow:visible!important;perspective:1200px!important;margin-left:calc(var(--dm) * var(--k,1) * .45px)!important}
-html #cvs:not(.go) .cv.bk.on .bc{transform-origin:0 50%!important;transform:rotateY(26deg)!important;opacity:1!important;overflow:hidden;border-radius:0 3px 3px 0}
-html #cvs:not(.go) .cv.bk.on .bs{opacity:1!important;left:calc(var(--dm) * var(--k,1) * -1px)!important;width:calc(var(--dm) * var(--k,1) * 1px)!important;transform-origin:100% 50%!important;transform:rotateY(-64deg)!important;overflow:hidden;border-radius:3px 0 0 3px}
-#cvs .cv.bk.on .bs::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.1) 60%,rgba(0,0,0,.06));pointer-events:none}
-</style><style>html:has(#bki) #thksw{display:none!important}</style><style>#bki>.bkix{position:fixed!important;top:calc(env(safe-area-inset-top) + 10px)!important;right:12px!important;left:auto!important;z-index:5}</style><style>/* 책등과 표지 이음: 각지지 않게 둥그스름한 꺾임(45도 면) + 표지 쪽 휘는 그늘·빛 */
-#bki .bkjt{position:absolute;top:.15%;bottom:.15%;left:0;width:calc(var(--th,16px) * .34);transform-origin:0 50%;transform:rotateY(-45deg);background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.06) 45%,rgba(255,255,255,.1) 80%,rgba(255,255,255,.04)),var(--cvu,none) 0 50% / var(--bw,300px) 100% no-repeat,var(--c,#d8d5ce);pointer-events:none;border-radius:2px 0 0 2px}
-#bki.op .bkjt{opacity:0;transition:opacity .2s}
-#bki .bkif{position:absolute}
-#bki .bkif>.bkcrv{display:none}
-#bki:not(.op) .bkicv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5%;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,.04) 30%,rgba(255,255,255,.07) 55%,rgba(255,255,255,0));pointer-events:none;z-index:3;border-radius:2px 0 0 2px}
-#bki .bksp{border-radius:2px 1px 1px 2px}
-/* 메인 입체 책도 이음 부드럽게 */
-html #cvs .cv.bk.on .bc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6%;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,.04) 30%,rgba(255,255,255,.08) 55%,rgba(255,255,255,0));pointer-events:none;z-index:2}
-</style><style>/* 메인 그 자리에서 펼치기 */
-#cvs .cv.bk .bpg{display:none}
-#cvs .cv.bk.on.mop .bpg{display:block;position:absolute;inset:0;background:#fbfaf6;border-radius:0 3px 3px 0;overflow:hidden;z-index:1}
-#cvs .cv.bk.on.mop .bpg .bkip{position:absolute;inset:0;overflow:auto;padding:9% 9% 9% 11%;font-size:12px;-webkit-overflow-scrolling:touch}
-#cvs .cv.bk.on.mop .bpg .bpst{position:absolute;top:.8%;bottom:0;right:0;width:5px;background:linear-gradient(90deg,rgba(0,0,0,.06),rgba(0,0,0,0) 50%),repeating-linear-gradient(90deg,#f6f3ec 0 .7px,#e2ddd2 .7px 1.4px)}
-html #cvs .cv.bk.on .bc{transition:transform .8s cubic-bezier(.35,0,.2,1),background .1s!important;z-index:2}
-html #cvs:not(.go) .cv.bk.on.mop .bc{transform:rotateY(-158deg)!important}
-html #cvs .cv.bk.on.mop2 .bc img,html #cvs .cv.bk.on.mop2 .bc::after,html #cvs .cv.bk.on.mop2 .bc::before{opacity:0!important}
-html #cvs .cv.bk.on.mop2 .bc{background:color-mix(in srgb,var(--c,#ddd) 28%,#f3efe7)!important}
-html #cvs .cv.bk.on.mop{z-index:5}
-</style><style>/* 이음: 따로 붙은 면 없이 그늘로만 둥글게(정면에서 앞표지가 불룩해 보이지 않게) */
-#bki .bkjt{display:none!important}
-#bki .bksp{box-shadow:inset -3px 0 4px -2px rgba(0,0,0,.16),inset 3px 0 4px -2px rgba(0,0,0,.12)!important}
-</style><style>/* 이음: 어두운 틈 없이, 책등 양끝이 둥글게 빛을 받게 */
-#bki .bksp{box-shadow:inset 5px 0 5px -4px rgba(255,255,255,.16),inset -5px 0 5px -4px rgba(255,255,255,.16)!important}
-#bki .bkbf::before{display:none!important}
-/* 표지 바깥 모서리(책장 층 쪽)는 거의 각지게 */
-#bki .bkif{border-radius:0 2px 2px 0!important}
-#bki .bkbf{border-radius:2px 0 0 2px!important}
-#bki .bkib2{border-radius:2px 0 0 2px!important}
-#bki .bkic{border-radius:0 2px 2px 0!important}
-</style></head>
-<body>
+<style>.ym.yw i.y1{z-index:2}.ym.yw i.y1[data-m]::after{font-size:8.5px!important;line-height:1!important;letter-spacing:-.1px!important;left:1.5px!important;top:1.5px!important}</style><style>html #bki.op .bkiw{perspective:1400px!important;transition:opacity .3s ease,transform .7s cubic-bezier(.4,0,.2,1),perspective .7s cubic-bezier(.4,0,.2,1)!important}html #bki.cl .bkiw{perspective:2200px!important;transition:transform .6s cubic-bezier(.35,0,.2,1),perspective .6s ease!important}</style><style>.ym.yw.m31{grid-template-columns:16px repeat(31,minmax(0,1fr))!important}.ym.yw.m31 .yml{font-size:9.5px;color:#b4b3b0;text-align:right;padding-right:4px;line-height:1;font-variant-numeric:tabular-nums}.yhd{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px 16px}.yhd:first-child{margin-top:0}.yhy{font-size:15px;font-weight:600;color:#b4b3b0;cursor:pointer}.yhy.on{color:#37352f;font-weight:700}.yhd .ygb{margin:0}.ym.yw.m31 i{aspect-ratio:1/1.5!important}</style><style>html #bki .bkic{box-shadow:none!important}html #bki:not(.op):not(.cl) .bkic,html #bki:not(.op):not(.cl) .bkls{visibility:hidden}</style><style>/* 책등은 아래를 자르지 않아요(출판사 로고 잘림) */.cv.sp.im img,#vs .srow:not(.stk) .ss.im img{height:100%!important}</style><style>/* 예스24 책등은 아래 3.3%(워터마크·여백)를 표지처럼 숨겨 표지와 높이를 맞춰요 */#bki .bksp.ys{background-size:100% 103.4%,auto!important;background-position:50% 0,0 0!important}</style></head><body>
 <div class="wrap">
  <div id="vm">
  <div class="hd"><h1 class="bkt">독서</h1><span class="sp"></span><button class="now" id="nowb" hidden>이번</button><button class="tic" id="ordb" title="순서" aria-label="순서"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5"/><path d="M19.5 4.5v4h-4"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5"/><path d="M4.5 19.5v-4h4"/></svg></button><button class="tic" id="setb" title="설정" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M18 8h2M4 16h2M11 16h9"/><circle cx="15.5" cy="8" r="2.3"/><circle cx="8.5" cy="16" r="2.3"/></svg></button><span hidden><b id="rt"></b><b id="rd"></b><button id="pv"></button><button id="nx"></button></span></div>
@@ -1587,14 +1533,11 @@ function infH(b,ld){const f=b.inf||{},R=infRows(b);const row=([k,v])=>v?`<div cl
  ${f.ds?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bids">${esc(f.ds).replace(/\n/g,'<br>')}</p></div>`:ld?`<div class="bis"><div class="bih5"><span>책 소개</span></div><p class="bidl" aria-label="불러오는 중"><i></i><i></i><i></i></p></div>`:''}`}
 /* 표지가 열릴 때만: 표지를 세로 10조각으로 나눠 이어 붙이고, 조각마다 조금씩 늦게 따라오게 해서 책등에서 끝으로 갈수록 부드럽게 휘었다 평평하게 내려앉음 */
 function bkCurl(V){const cv=V.querySelector('.bkicv'),im=cv&&cv.querySelector('.bkif img');if(!(im&&im.naturalWidth)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;try{const N=10,W=cv.clientWidth,H=cv.clientHeight,ar=im.naturalWidth/im.naturalHeight;let dw=W+4,dh=H+4;if(dw/dh<ar)dw=dh*ar;else dh=dw/ar;const ox=(dw-W)/2,oy=(dh-H)/2,u=String(im.currentSrc||im.src).replace(/"/g,'%22');let h='';for(let i=N-1;i>=0;i--){const k=(1.2+7.5*Math.pow(i/(N-1),2)).toFixed(2);h=`<div class="bks${i?' bkn':''}" style="--k:${k}"><b class="f" style="background-image:url(&quot;${u}&quot;);background-size:${dw.toFixed(1)}px ${dh.toFixed(1)}px;background-position:${(-(i*W/N)-ox).toFixed(1)}px ${(-oy).toFixed(1)}px"></b><b class="k"></b>${h}</div>`}let c=cv.querySelector('.bkcu');if(c)c.remove();c=document.createElement('div');c.className='bkcu';c.innerHTML=h;cv.appendChild(c);V.classList.remove('cu');void V.offsetWidth;V.classList.add('cu');clearTimeout(V._cu);V._cu=setTimeout(()=>{V.classList.remove('cu');c.remove()},760)}catch(_){}}
-/* 메인: 이번 회차 책을 누르면 그 자리에서 표지가 열리고 안쪽에 책 정보, 한 번 더 누르면 닫혀요 */
-function mainOpen(c,b){if(c.classList.contains('mop')){c.classList.remove('mop2');clearTimeout(c._mt);c._mt=setTimeout(()=>c.classList.remove('mop'),30);return}let pg=c.querySelector('.bpg');if(!pg){pg=document.createElement('div');pg.className='bpg';c.insertBefore(pg,c.firstChild)}const need=(!b.inf||b.inf.v!==4)&&b.isbn&&GAS;pg.innerHTML='<div class="bkip">'+infH(b,need)+'</div><i class="bpst"></i>';c.classList.add('mop');clearTimeout(c._mt);c._mt=setTimeout(()=>c.classList.add('mop2'),380);
- if(need)google.script.run.withSuccessHandler(r=>{try{const x=JSON.parse(r||'{}');if(x&&(x.pd||x.ds||x.pw)){b.inf=x;save()}}catch(_){}if(c.isConnected)pg.innerHTML='<div class="bkip">'+infH(b,false)+'</div><i class="bpst"></i>'}).withFailureHandler(()=>{if(c.isConnected)pg.innerHTML='<div class="bkip">'+infH(b,false)+'</div><i class="bpst"></i>'}).bookInfo(b.isbn)}
 function bkOpen(V){if(V.classList.contains('op'))return;bkCurl(V);V.classList.add('op')}
 function bkInfo(b,op){if(!b||!b.t)return;if(b.cv)b.cv=cvHi(b.cv);try{backOk(backOf(b))}catch(_){}let V=$('bki');if(V)V.remove();V=document.createElement('div');V.id='bki';
  const cv=(okU(b.cv)||/^data:image\//.test(b.cv||''))?cvBest(b):'';
- V.innerHTML=`<div class="bkib"></div><div class="bkiw"><button class="bkix" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bk3"${cv?` style="--cvu:url(&quot;${esc(cv)}&quot;)"`:''}><i class="bkjt"></i><div class="bksp${spOf(b)&&spOf(b)===b.sp&&/yes24\.com/.test(spOf(b))?' ys':''}"${spOf(b)?` style="--sp:url(&quot;${esc(spOf(b))}&quot;)"`:''}></div><div class="bkic"><div class="bkip"></div></div><div class="bkls"><i></i><i></i></div><div class="bkicv" style="--c:${b.c||'#e9e8e5'}"><div class="bkif">${cv?`<img src="${esc(cv)}" alt="" draggable="false">`:`<span>${esc(b.t)}</span>`}</div><div class="bkib2"></div></div></div></div>`;
- document.body.appendChild(V);{const bx=V.querySelector('.bkix');if(bx&&bx.parentNode!==V)V.appendChild(bx)}const P=V.querySelector('.bkip');{/* 입체 책 책등도 책장에서 넓혀 그린(점무늬 이어 그림·표지 잇기) 그림을 써요 */const su=spOf(b),put=()=>{if(!su||!V.isConnected)return;const im=[].find.call(document.querySelectorAll('img[data-osrc]'),x=>x.dataset.osrc===su&&/^data:image\//.test(x.src));const sp=V.querySelector('.bksp');if(im&&sp){sp.style.setProperty('--sp','url("'+im.src+'")');sp.classList.remove('ys');return true}};if(!put())setTimeout(put,900)}
+ V.innerHTML=`<div class="bkib"></div><div class="bkiw"><button class="bkix" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="bkic"><div class="bkip"></div></div><div class="bkls"><i></i><i></i></div><div class="bkicv" style="--c:${b.c||'#e9e8e5'}"><div class="bkif">${cv?`<img src="${esc(cv)}" alt="" draggable="false">`:`<span>${esc(b.t)}</span>`}</div><div class="bkib2"></div></div></div>`;
+ document.body.appendChild(V);const P=V.querySelector('.bkip');
  /* 띄운 책 틀 = 책 비율(예스24 가로*세로). 표지 그림이 오면 그림 비율과 8% 안쪽 차이면 그림 비율로 맞춰 잘림 없이, 더 다르면 틀은 책 비율·표지는 안 잘리게 담기 */
  {const wr=V.querySelector('.bkiw'),z=Array.isArray(b.sz)&&b.sz.length>=2?b.sz.map(Number):null,r0=z&&z[0]>40&&z[1]>60?z[0]/z[1]:.68,fit=r=>{const mw=Math.min(innerWidth*.78,350),mh=Math.min(innerHeight*.74,560);let w=mw,h=w/r;if(h>mh){h=mh;w=h*r}wr.style.setProperty('--bw',w.toFixed(1)+'px');wr.style.setProperty('--bh',h.toFixed(1)+'px');const dm=z&&z[2]>0?z[2]:szOf(b).d,wm=z&&z[0]>40?z[0]:133,th=Math.max(6,Math.min(w*.32,w*dm/wm));wr.style.setProperty('--th',th.toFixed(1)+'px');wr.style.setProperty('--tc',Math.max(2,th*.1).toFixed(1)+'px')};fit(r0);const im=V.querySelector('.bkicv img'),ck=()=>{if(!im.naturalWidth)return;const r=im.naturalWidth/im.naturalHeight;if(Math.abs(r/r0-1)<=.08)fit(r);else im.style.objectFit='contain'};if(im){if(im.complete)ck();else im.addEventListener('load',ck)}}
  const need=(!b.inf||b.inf.v!==4)&&b.isbn;let local=!GAS&&window.BK_INF&&BK_INF[b.isbn];if(local&&need){b.inf=local}
@@ -1689,7 +1632,7 @@ function goR(nr){const last=nR();nr=Math.max(1,Math.min(last,nr));if(nr===R){con
 {const el=$('cvs'),stop=()=>{if(el._sa){cancelAnimationFrame(el._sa);el._sa=0}SNAPLOCK=0;window.UT=Date.now()};['touchstart','pointerdown','wheel'].forEach(t=>el.addEventListener(t,()=>{window.UTOUCH=t!=='wheel';stop()},{passive:true}));['touchend','touchcancel','pointerup','pointercancel'].forEach(t=>el.addEventListener(t,()=>{window.UTOUCH=false;window.UT=Date.now()},{passive:true}));el.addEventListener('scroll',()=>{if(window.UTOUCH||Date.now()-(window.UT||0)<250)window.UT=Date.now()},{passive:true})}
 function userBusy(){return !!window.UTOUCH||Date.now()-(window.UT||0)<350}
 function preCovers(){document.querySelectorAll('#cvs .bc img[loading="lazy"]').forEach(i=>{i.loading='eager'})}
-$('cvs').onclick=e=>{const cv=$('cvs');if(cv._lp&&Date.now()-cv._lp<700)return;if(cv._dr&&Date.now()-cv._dr<400)return;if(e.target.closest('.bpg'))return;const c=e.target.closest('[data-r]');if(!c)return;if(c.classList.contains('on')&&+c.dataset.r===R){const b=TM().books[c.dataset.o];if(b&&b.t){mainOpen(c,b);return}}goR(+c.dataset.r)};
+$('cvs').onclick=e=>{const cv=$('cvs');if(cv._lp&&Date.now()-cv._lp<700)return;if(cv._dr&&Date.now()-cv._dr<400)return;const c=e.target.closest('[data-r]');if(!c)return;if(c.classList.contains('on')&&+c.dataset.r===R){const b=TM().books[c.dataset.o];if(b&&b.t){bkInfo(b,1);return}}goR(+c.dataset.r)};
 function openFind(o,T){if(!P[o])return;FT=T||B;closeEd();$('setp').hidden=true;$('setb').classList.remove('op');$('fnd').hidden=false;bkSearchUI(o)}
 function closeFind(){$('fnd').hidden=true;$('bed').innerHTML=''}
 function closeEd(){document.querySelectorAll('#tb tr.edr').forEach(x=>x.remove());document.querySelectorAll('#tb .edon').forEach(x=>x.classList.remove('edon'))}
@@ -1879,4 +1822,19 @@ html[data-lt="m"] #ord .ov1{display:flex!important;justify-content:flex-end!impo
  document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#ordi'))requestAnimationFrame(function(){requestAnimationFrame(al)})});
  addEventListener('resize',function(){clearTimeout(al.t);al.t=setTimeout(al,150)});addEventListener('load',function(){setTimeout(al,400);setTimeout(al,1200);setTimeout(al,2500)});try{document.fonts&&document.fonts.ready.then(function(){setTimeout(al,50)})}catch(_){}try{new ResizeObserver(function(){al()}).observe(document.documentElement)}catch(_){}new MutationObserver(function(){requestAnimationFrame(al)}).observe(document.documentElement,{attributes:true,attributeFilter:['data-ov2','data-lt']})})();
 </script>
-<script>document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&window.BK_GH&&window.BK_LIVE&&window.bkStart){google.script.run.withSuccessHandler(function(t){var o=null;try{o=localStorage.getItem("fvc.bkd0")}catch(_){}if(t&&t!==o){try{localStorage.setItem("fvc.bkd0",t)}catch(_){}var d={};try{d=JSON.parse(t)}catch(_){}bkStart(d.people,d.books)}}).getBooks()}});</script></body></html>
+<script>document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&window.BK_GH&&window.BK_LIVE&&window.bkStart){google.script.run.withSuccessHandler(function(t){var o=null;try{o=localStorage.getItem("fvc.bkd0")}catch(_){}if(t&&t!==o){try{localStorage.setItem("fvc.bkd0",t)}catch(_){}var d={};try{d=JSON.parse(t)}catch(_){}bkStart(d.people,d.books)}}).getBooks()}});</script><style id="ltrpc">/* PC: 책장 보기 버튼·일정 편집·교환 순서를 메인·일정·책장 탭 바로 옆으로 */
+@media (min-width:1000px){html body .lt .sp{flex:0 0 4px!important}html body #ltr{display:flex!important;align-items:center;gap:10px}html body #ltr .md{gap:10px}html body #vs .shv,html body #va .vrow{display:none!important}}</style><script>(function(){const mq=matchMedia('(min-width:1000px)');
+ function vis(el){return !!(el&&el.offsetParent!==null)}
+ let MDH=null;/* 일정 탭 보기 버튼(#md) 원래 자리 */
+ function mv(){const ltr=document.getElementById('ltr'),vs=document.getElementById('vs'),va=document.getElementById('va'),md2=document.getElementById('md');if(!ltr)return;
+  if(md2&&!MDH&&md2.parentNode!==ltr)MDH={p:md2.parentNode,n:md2.nextSibling};
+  const back=()=>{if(md2&&MDH&&md2.parentNode===ltr)MDH.p.insertBefore(md2,MDH.n&&MDH.n.parentNode===MDH.p?MDH.n:null)};
+  [...ltr.children].forEach(c=>{if(c!==md2)c.remove()});
+  if(!mq.matches){back();if(vis(vs)&&!vs.querySelector('.vrow.shv .md')&&typeof drawShelf==='function'&&typeof ord==='function')try{drawShelf(ord())}catch(_){}return}
+  if(vis(vs)){back();const md=vs.querySelector('.vrow.shv .md');if(md)ltr.appendChild(md)}
+  else if(vis(va)&&md2){if(md2.parentNode!==ltr)ltr.appendChild(md2)}
+  else back()}
+ const go=()=>{clearTimeout(mv.t);mv.t=setTimeout(mv,30)};
+ function start(){const vs=document.getElementById('vs');if(!vs){setTimeout(start,300);return}new MutationObserver(go).observe(vs,{childList:true});document.addEventListener('click',e=>{if(e.target.closest('[data-lt]'))setTimeout(mv,80)});mq.addEventListener&&mq.addEventListener('change',go);go()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start()})();
+</script></body></html>
