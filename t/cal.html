@@ -1199,8 +1199,9 @@ html.inshell .top{margin:0!important}
 </style><style>html,body{touch-action:pan-x pan-y}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script><style>
 /* 시험판 01-01: 마지막 주 아래 선, 고른 날 표시, < 오늘 > 크게 */
 html body #cal .pm.k2g{border-bottom:.5px solid #e3e2e0!important}
-html body #cal .kd2.sel span.n{position:relative}
-html body #cal .kd2.sel span.n::before{content:"";position:absolute;left:50%;bottom:-3px;width:14px;height:2px;margin-left:-7px;border-radius:1px;background:currentColor}
+html body #cal .kd2.sel span.n{background:#ededec!important;border-radius:5px!important;padding:0 4px!important}
+html body #cal .kd2.sel.wsun span.n{background:#fbe5e4!important}
+html body #cal .kd2.sel.wsat span.n{background:#e5ecfa!important}
 html body .nav{gap:2px!important}
 html body .nav .chv,html body .nav #pv,html body .nav #nx{width:40px;height:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:#787774!important}
 html body .nav .chv svg{width:22px!important;height:22px!important;stroke-width:1.6}
@@ -1480,7 +1481,7 @@ function drawPhone(){$('pxa').style.display=VIEW==='m'?'':'none';
   $('cal').innerHTML=h+'</div>';$('sheet').innerHTML='';return}
  const first=Math.round((Date.UTC(mY,mM-1,1)-S0)/864e5),dim=new Date(Date.UTC(mY,mM,0)).getUTCDate(),last=first+dim-1;
  $('mt').textContent=`${mY}년 ${mM}월`;$('pv').disabled=first<=0;$('nx').disabled=last>=ND-1;
- if(SELD<first||SELD>last)SELD=Math.max(first,Math.min(last,todayI>=first&&todayI<=last?todayI:first));
+ if(SELD<first||SELD>last){const tin=todayI>=first&&todayI<=last;SELD=tin?todayI:first;window.__nosel=!tin}
  let h=`<div class="pm${PM==='k2'?' k2g':''}">`;
  if(PM==='k2'){const AB=t=>({'방학식':'방학','개학식':'개학','종업식':'종업','졸업식':'졸업'}[t]||String(t).slice(0,2));let R=1;const RS=2;
   for(let ws=first-wd(first);ws<=last;ws+=7,R+=RS){h+=`<i class="kwl" style="grid-row:${R}"></i>`;
@@ -1500,7 +1501,7 @@ function drawPhone(){$('pxa').style.display=VIEW==='m'?'':'none';
     const G={};E.forEach(([k,t])=>(G[t]=G[t]||[]).push(k));const ev=Object.entries(G).map(([t,ks])=>`<span class="eg"><u style="--gv:${gsplit(ks,'180deg')}"></u><b>${esc(t)}</b></span>`).join('')+'<em hidden></em>';const UK=[...new Set(E.map(([k])=>k))];
     const mk=om?(rest(d)?[]:ALLD.filter(k=>OFF[k][d])):cellPeople(d,ALLD,comD(d));
     const dots=mk.map(k=>`<span style="--c:${col(k)};color:color-mix(in srgb,${col(k)} 85%,#000)">${NM(k)}</span>`).join('');const mini=mk.length?`<span class="dmw">${mk.map(k=>`<span class="dm" data-i="${esc([...D.people[k].n][0]||'')}" style="--c:${col(k)}"></span>`).join('')}<b class="dmc">${mk.length}명</b></span>`:'';
-    const cl=om?' oth ox':(comD(d)?' com':'')+(i==0||HOL[d]?' wsun':i==6?' wsat':'')+(d===SELD?' sel':d===PSELD?' unsel':'');const bg=!om&&FOC>=0&&isOff(FOC,d)?`background:color-mix(in srgb,${col(FOC)} ${GRP.size>1?22:15}%,#fff)!important;`:'';
+    const cl=om?' oth ox':(comD(d)?' com':'')+(i==0||HOL[d]?' wsun':i==6?' wsat':'')+(d===SELD&&!window.__nosel?' sel':d===PSELD?' unsel':'');const bg=!om&&FOC>=0&&isOff(FOC,d)?`background:color-mix(in srgb,${col(FOC)} ${GRP.size>1?22:15}%,#fff)!important;`:'';
     h+=`<div class="kd2${cl}"${om?` data-od="${d}"`:` data-pd="${d}"`} style="${bg}grid-column:${c};grid-row:${R}"><span class="dl${UK.length?' has':''}"${UK.length?` style="--gh:${gsplit(UK,'to right')}" data-gc="${UK.map(k=>col(k)).join('|')}"`:''}><span class="${nc(d,i)}">${iD(d).getUTCDate()}</span>${HOL[d]?`<span class="kh">${esc(HOL[d])}</span>`:''}${E.length?`<span class="kl kf">${ev}</span>`:''}</span>${HID[i]?`<span class="kmore">+${HID[i]}</span>`:''}</div><div class="kb2${cl}${CMP()?' hv':''}"${om?` data-od="${d}"`:` data-pd="${d}"`} style="grid-column:${c};grid-row:${R+1}${PT?`;padding-top:${PT}px;--pt:${PT}px`:''}">${dots}</div>`}}}
  else for(let ws=first-wd(first);ws<=last;ws+=7){let wE=0,wP=0,w2=0;for(let x=Math.max(ws,first);x<=Math.min(ws+6,last);x++){if(ALLD.some(k=>(EVD[k][x]||[]).length))wE=1;if(ALLD.filter(k=>(EVD[k][x]||[]).length).length>1)w2=1;if(!rest(x)&&ALLD.some(k=>OFFV[k][x]))wP=1}const zf=(wE?'':' ne')+(wP?'':' np')+(w2?' w2':'');for(let i=0;i<7;i++){const d=ws+i;if(d<first||d>last){h+=PM==='k2'?`<div class="pc kc kt oth${zf}"><div class="kd"></div></div>`:PM==='k1'?`<div class="pc kc kz oth${zf}"><div class="kd"></div><div class="kze"></div><div class="kzp"></div></div>`:'<div class="pc oth"></div>';continue}
   const E=[];ALLD.forEach(k=>(EVD[k][d]||[]).forEach(t=>{if(!E.some(x=>x[0]===k))E.push([k,t])}));const evK=new Set(E.map(x=>x[0]));
@@ -1520,17 +1521,17 @@ function drawPhone(){$('pxa').style.display=VIEW==='m'?'':'none';
   const sym=PM==='cnt'?(o.length?`<div class="pcnt">${o.length}명</div>`:''):PM==='txt'?`<div class="pnm2">${o.map(k=>`<span style="color:color-mix(in srgb,${col(k)} 82%,#000)">${NM(k)}</span>`).join('')}</div>`:`<div class="pch">${o.map(k=>`<span style="background:color-mix(in srgb,${col(k)} 15%,#fff);color:color-mix(in srgb,${col(k)} 78%,#000)">${NM(k)}</span>`).join('')}</div>`;
   h+=`<div class="pc${comD(d)&&!rest(d)?' com':''}${d===SELD?' sel':''}" data-pd="${d}"><div class="pd"${tint(d)}>${lab}${HOL[d]?`<span class="hl">${esc(HOL[d])}</span>`:''}<span class="${nc(d,i)}">${iD(d).getUTCDate()}</span></div>${sym}</div>`}}
  $('cal').innerHTML=h+'</div>';if(PM==='k2')fitK2();
- $('sheet').innerHTML=`<div class="sh"><h3>${iD(SELD).getUTCMonth()+1}월 ${iD(SELD).getUTCDate()}일 ${'일월화수목금토'[wd(SELD)]}요일${HOL[SELD]?' · '+esc(HOL[SELD]):''}</h3>${rows(SELD,false)}</div>`;
+ $('sheet').innerHTML=window.__nosel?'':`<div class="sh"><h3>${iD(SELD).getUTCMonth()+1}월 ${iD(SELD).getUTCDate()}일 ${'일월화수목금토'[wd(SELD)]}요일${HOL[SELD]?' · '+esc(HOL[SELD]):''}</h3>${rows(SELD,false)}</div>`;
 }
 $('cal').addEventListener('click',e=>{const c=e.target.closest('[data-pd]');if(!c||!MQ.matches||window.PXALL)return;const v=+c.dataset.pd;window.PXON=(v===SELD&&window.PXON)?false:true;if(!window.PXON)window.PXW=null},true);
-$('cal').addEventListener('click',e=>{const o=e.target.closest('[data-od]');if(o&&!e.target.closest('[data-pd]')){const v=+o.dataset.od;if(v>=0&&v<ND)goDay(v,v>(SELD??0)?1:-1);return}const c=e.target.closest('[data-pd]');if(!c)return;const v=+c.dataset.pd;if(v!==SELD)PSELD=SELD;SELD=v;draw();PSELD=null});
+$('cal').addEventListener('click',e=>{const o=e.target.closest('[data-od]');if(o&&!e.target.closest('[data-pd]')){const v=+o.dataset.od;if(v>=0&&v<ND)goDay(v,v>(SELD??0)?1:-1);return}const c=e.target.closest('[data-pd]');if(!c)return;const v=+c.dataset.pd;if(v!==SELD)PSELD=SELD;SELD=v;window.__nosel=0;draw();PSELD=null});
 $('allb').onclick=()=>{sel=new Set([0,1,2,3,4,5,6]);LS.set('sel',[...sel]);draw()};
 const S0D=iD(0),ENDD=iD(ND-1);
 let MPY=null;function drawMP(){const mp=$('mp'),y0=S0D.getUTCFullYear(),y1=ENDD.getUTCFullYear(),y=MPY;let h=`<div class="mph"><button class="mpa" data-yd="-1" ${y<=y0?'disabled':''}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button><b>${y}</b><button class="mpa" data-yd="1" ${y>=y1?'disabled':''}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button></div><div class="mpg">`;for(let m=1;m<=12;m++){const t=Date.UTC(y,m-1,1),ok=t>=Date.UTC(y0,S0D.getUTCMonth(),1)&&t<=Date.UTC(y1,ENDD.getUTCMonth(),1);h+=`<button data-ym="${y}-${m}" ${ok?'':'disabled'} class="${y===mY&&m===mM?'on':''}">${m}월</button>`}mp.innerHTML=h+'</div>'}
 $('mt').onclick=()=>{const mp=$('mp');if(!mp.hidden){mp.hidden=true;return}MPY=mY;drawMP();mp.hidden=false};
 $('mp').onclick=e=>{const yd=e.target.closest('[data-yd]');if(yd){e.stopPropagation();if(!yd.disabled){MPY+=+yd.dataset.yd;drawMP()}return}const b=e.target.closest('[data-ym]');if(!b)return;[mY,mM]=b.dataset.ym.split('-').map(Number);$('mp').hidden=true;draw()};
 document.addEventListener('click',e=>{if(!$('mp').hidden&&!e.target.closest('#mp')&&e.target.id!=='mt')$('mp').hidden=true});
-$('tdb').onclick=()=>{SELD=Math.max(0,Math.min(ND-1,todayI));const d=iD(SELD);mY=d.getUTCFullYear();mM=d.getUTCMonth()+1;draw()};
+$('tdb').onclick=()=>{window.__nosel=0;SELD=Math.max(0,Math.min(ND-1,todayI));const d=iD(SELD);mY=d.getUTCFullYear();mM=d.getUTCMonth()+1;draw()};
 $('pv').onclick=()=>{if(MQ.matches&&VIEW==='w'){SELD=Math.max(0,SELD-7);draw();return}mM--;if(mM<1){mM=12;mY--}draw()};$('nx').onclick=()=>{if(MQ.matches&&VIEW==='w'){SELD=Math.min(ND-1,SELD+7);draw();return}mM++;if(mM>12){mM=1;mY++}draw()};
 
 /* ---------- 설정 ---------- */
@@ -1762,7 +1763,7 @@ async function loadPeople(todo){
  else if(cnt.length&&cnt.every(c=>c===0))$('st').textContent='나이스에 아직 방학 일정이 없어요';
 }
 /* ---------- 시작 ---------- */
-function goDay(d,dir){const x=iD(d);const ch=mY!==x.getUTCFullYear()||mM!==x.getUTCMonth()+1;mY=x.getUTCFullYear();mM=x.getUTCMonth()+1;if(SELD!==d)PSELD=SELD;SELD=d;if(SELP!==d)PSELP=SELP;SELP=d;DV=d;draw();PSELP=null;PSELD=null;if(ch&&dir){const c=$('cal');c.classList.remove('mvL','mvR');void c.offsetWidth;c.classList.add(dir>0?'mvL':'mvR')}}
+function goDay(d,dir){window.__nosel=0;const x=iD(d);const ch=mY!==x.getUTCFullYear()||mM!==x.getUTCMonth()+1;mY=x.getUTCFullYear();mM=x.getUTCMonth()+1;if(SELD!==d)PSELD=SELD;SELD=d;if(SELP!==d)PSELP=SELP;SELP=d;DV=d;draw();PSELP=null;PSELD=null;if(ch&&dir){const c=$('cal');c.classList.remove('mvL','mvR');void c.offsetWidth;c.classList.add(dir>0?'mvL':'mvR')}}
 function editOv(i){openFl('list');const r=document.querySelector('#flist [data-e="'+i+'"] [data-ed]');if(r)r.click()}
 function editAt(k,t,d){let f=-1;D.ov.forEach((o,i)=>{if(f>=0||o.k!==k||o.t==='숨김')return;const a=d2i(o.a),b=d2i(o.b||o.a);if(a==null||b==null||d<Math.min(a,b)||d>Math.max(a,b))return;if(normT(o.lab||o.t)===t||(o.lab||o.t)===t)f=i});
  if(f>=0){editOv(f);return}
