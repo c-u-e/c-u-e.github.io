@@ -328,12 +328,12 @@ button:active{transform:scale(.97)}
  #sClose{display:none}.sdh{padding:0 10px 14px}.sdh b{font-size:18px;font-weight:600;color:var(--on)}
  .tp{font-size:17px;min-height:54px;padding:10px;border-radius:0}.tp:hover,.tp.on{background:none}.tp.on{font-weight:700}.tp small{font-size:13.5px}
  .sdt{font-size:14px;padding:20px 10px 8px}.gset{border-top:0;margin-top:0}}
-</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body>
+.sdn{display:grid;place-items:center;width:44px;height:44px;padding:0!important;margin-right:-10px!important}.sdn svg{width:22px;height:22px}</style><script>(function(){var p=function(e){e.preventDefault()};document.addEventListener('gesturestart',p);document.addEventListener('gesturechange',p);document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false})})();</script><style>input,select,textarea{font-size:16px!important}</style><script>(function(){document.addEventListener('focusout',function(e){var t=e.target;if(t&&t.matches&&t.matches('input,select,textarea')){try{window.top.postMessage({gg:'unzoom'},'*')}catch(x){}}},true)})();</script></head><body><script>try{if(!matchMedia('(min-width:900px)').matches)document.body.classList.add('so')}catch(e){}</script>
 <aside id="side"></aside><div class="scrim" id="scrim"></div>
 <div class="wrap"><div class="in" id="app"></div></div>
 <nav class="tabs">
- <button data-tab="list" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"/><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5"/></svg>지출</button>
  <button data-tab="bud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5V11.4Q13 13 11.56 13.7L5.35 16.7A8.5 8.5 0 1 0 13 4.5z"/><path d="M10.6 2.7A8.5 8.5 0 0 0 2.95 14.9L9.16 11.9Q10.6 11.2 10.6 9.6z"/></svg>예산</button>
+ <button data-tab="list" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2"/><path d="M14 8h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5m2 0v1.5m0 -9v1.5"/></svg>지출</button>
  <button data-tab="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.7"/><path d="M3.5 20.2v-.7a4.5 4.5 0 0 1 4.5 -4.5h8a4.5 4.5 0 0 1 4.5 4.5v.7z"/></svg>정산</button>
 <button id="tCal" aria-label="달력"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>달력</button>
 </nav>
@@ -461,7 +461,7 @@ function toggleSide(){if(isWide())document.body.classList.toggle('sc');else docu
 function renderSide(){
  const live=S.trips.filter(t=>!isDone(t)),done=S.trips.filter(isDone);
  const row=t=>`<button class="tp${t.id===S.cur?' on':''}${isDone(t)?' dn':''}" data-trip="${t.id}"><span>${esc(t.name)}${t.memo?`<small class="tmm">${esc(t.memo)}</small>`:''}</span><small>${esc(range(t))}</small></button>`;
- $('side').innerHTML=`<div class="sdh"><b>여행</b><button class="sdn" id="newTrip">새 여행</button><button class="ham" id="sClose" aria-label="사이드바 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+ $('side').innerHTML=`<div class="sdh"><b>여행</b><button class="sdn" id="newTrip" aria-label="새 여행"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="ham" id="sClose" aria-label="사이드바 접기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button></div>
  ${live.map(row).join('')}
  ${done.length?`<button class="sdt${S.showDoneTrips?' op':''}" id="doneTrips">정산 끝난 여행 ${done.length}</button>${S.showDoneTrips?done.map(row).join(''):''}`:''}
  <span style="flex:1"></span><button class="tp gset" id="gSet"><span>전체 설정</span><small>친구 ${S.friends.length}명</small></button>`;
@@ -894,7 +894,7 @@ function openDetail(id){
  const t=T(),e=t.ex.find(x=>x.id===id);if(!e)return;
  const p=fr(e.payer),c=cat(e.cat);
  const draw=()=>sheet(`<div class="shh"><b>지출 상세</b><button class="x" id="x">닫기</button></div>
- <div class="dt"><span class="ico">${c.i}</span><div><b>${esc(e.title)}</b><span class="tagc">${c.n}</span></div></div>
+ <div class="dt"><span class="ico">${c.i}</span><div><b>${esc(e.title)}</b></div></div>
  <div class="dbox"><span>${nm(p)} 결제</span><b>${orig(e)}</b>${ecur(T(),e)!==scur(T())?`<small class="cv">${won(V(e))}</small>`:''}</div>
  ${e.memo?`<div class="drow"><span>메모</span><span>${esc(e.memo)}</span></div>`:''}<div class="drow"><span>날짜</span><span>${dayLabel(e.date)}</span></div>
  <div class="dwh"><span>함께한 사람 ${e.w.length}명</span>${inc(e)&&e.w.length?`<span>1인 ${inC(e.amount/e.w.length,ecur(T(),e))}</span>`:''}</div>
@@ -1223,7 +1223,7 @@ async function start(){
  applyDoc(docOf());if(!S.cur&&S.trips[0])S.cur=S.trips[0].id;
  if(!sheetOpen())render();
  if(!S.me&&S.friends.length)openWho();else if(!S.friends.length&&S.admin)openGlobal();else setTimeout(()=>window.ggNudge&&ggNudge(),600);
- S.view='list';if(!sheetOpen())render();try{if(S.trips.length&&!isWide())document.body.classList.add('so')}catch(e){}/* 들어가면 여행 목록부터 */
+ S.view='list';if(!sheetOpen())render();try{if(!isWide()){if(S.trips.length&&!window._picked)document.body.classList.add('so');else if(!S.trips.length)document.body.classList.remove('so')}}catch(e){}/* 들어가면 여행 목록부터 */
  try{addEventListener('message',e=>{const d=e.data;if(d&&typeof d==='object'&&d.gg==='shown'&&!window._picked&&S.trips.length&&!isWide()&&!sheetOpen())document.body.classList.add('so')})}catch(e){}
  setInterval(loop,1500);
 }
