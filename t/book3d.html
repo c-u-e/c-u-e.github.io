@@ -58068,7 +58068,7 @@ function mount(container,data=[],options={}){
   if(o.shell&&o.standing===standing)return;
   if(o.shell)stackShell(o,false);
   o.standing=standing;
-  const b=o.b,t=b.inputThickness??b.t,w=b.w,h=b.h,r=Math.min(b.hard?1.48:1.06,t*.16,w*.025,h*.02)*(standing?1:.45);
+  const b=o.b,t=b.inputThickness??b.t,w=b.w,h=b.h,r=/*SH*/Math.min(b.hard?.6:.42,t*.06,w*.01,h*.008)*(standing?1:.6);
   o.detailBounds=o.closedBounds;o.normalParts=o.root.children.map(child=>[child,child.visible]);for(const [child] of o.normalParts)child.visible=false;
   o.flatMaps=[];
   if(b.band)for(let i=0;i<3;i++){
@@ -58113,7 +58113,7 @@ function mount(container,data=[],options={}){
   }
   for(const g of geo.groups){g.start*=4;g.count*=4}}
   const pos=geo.attributes.position;
-  const swell=o.swell=standing?Math.min(b.hard?1.18:1.85,t*.078):Math.min(b.hard?.42:.84,t*.036);
+  const swell=o.swell=/*SH*/0;
   for(let k=0;k<pos.count;k++){
     const x=pos.getX(k),y=pos.getY(k),z=pos.getZ(k);
     const depth=clamp(.5-z/w,0,1),end=Math.min(1,Math.abs(2*y/h));
