@@ -57737,6 +57737,9 @@ function mount(container,data=[],options={}){
    if(coverage>=.94&&strength>38&&sharpness>=.84){let best=y,bestEdge=-1;for(let yy=y-4;yy<=y+4;yy++){let edge=0;for(let x=3;x<W-3;x++)for(let k=0;k<3;k++)edge+=Math.abs(d[(yy*W+x)*4+k]-d[((yy-1)*W+x)*4+k]);if(edge>bestEdge){bestEdge=edge;best=yy}}candidates.push({ratio:best/H,confidence});}
   }candidates.sort((a,b)=>(b.confidence-Math.max(0,b.ratio-.84)*1.1)-(a.confidence-Math.max(0,a.ratio-.84)*1.1)||a.ratio-b.ratio);const unique=[];for(const v of candidates)if(!unique.some(u=>Math.abs(u.ratio-v.ratio)<.025))unique.push(v);return unique.slice(0,5)
  }catch{return []}}
+ // Some sleeves are transparent: only the cover's binding-side strip changes
+ // color. Accept such a short edge only near a strong, full-width spine edge.
+ function bandBindingEdge(img,near){if(!img)return null;try{const W=64,H=800,c=canvas2(W,H),ct=c.getContext('2d',{willReadFrequently:true});ct.drawImage(img,0,0,W,H);const d=ct.getImageData(0,0,W,H).data;let best=null;for(let y=Math.max(8,Math.round((near-.04)*H));y<=Math.min(H-9,Math.round((near+.04)*H));y++){let hits=0,edge=0;for(let x=1;x<10;x++){let delta=0,sharp=0;for(let k=0;k<3;k++){let a=0,b=0;for(let j=3;j<=8;j++){a+=d[((y-j)*W+x)*4+k];b+=d[((y+j)*W+x)*4+k]}delta+=Math.abs(a-b)/6;sharp+=Math.abs(d[(y*W+x)*4+k]-d[((y-1)*W+x)*4+k])}if(delta>60)hits++;edge+=sharp}if(hits>=7&&(!best||edge>best.edge))best={ratio:(y+1)/H,confidence:.8,edge}}return best}catch{return null}}
  function decideBand(b,images,external){const meta=b.raw.band&&typeof b.raw.band==='object'?b.raw.band:b.raw.bandOptions||{},manualMm=Number(b.raw.bandTopMm??meta.topMm),manualRatio=Number.isFinite(manualMm)&&manualMm>0?manualMm/b.h:meta.topRatio!=null?Number(meta.topRatio):null,det={};for(const side of SIDES)det[side]=bandCandidates(images[side]);
   const disabled=(!b.bandAuto&&!b.bandFlag&&b.raw.band!==undefined)||b.raw.hasBand===false||b.raw['띠지있는지']===false;
   const valid=x=>x&&x.ratio>=2/3&&x.ratio<=.97&&x.confidence>=.78;
@@ -57745,6 +57748,7 @@ function mount(container,data=[],options={}){
    const ratio=(f.ratio*f.confidence+sp.ratio*sp.confidence)/(f.confidence+sp.confidence),back=det.back.filter(x=>valid(x)&&Math.abs(x.ratio-ratio)<=.025).sort((a,b)=>b.confidence-a.confidence)[0];
    const score=(f.confidence+sp.confidence)/2+(back?.confidence??0)*.055-Math.abs(f.ratio-sp.ratio)*2; pairs.push({front:f,spine:sp,back,ratio,score});
   }
+  if(!pairs.length&&!det.front.some(valid)){const strong=det.spine.filter(x=>valid(x)&&x.confidence>=.9);if(strong.length===1){const sp=strong[0],f=bandBindingEdge(images.front,sp.ratio);if(f){det.front.push(f);pairs.push({front:f,spine:sp,ratio:(f.ratio+sp.ratio)/2,score:.8})}}}
   pairs.sort((a,b)=>b.score-a.score);const chosen=pairs[0],ambiguous=!!chosen&&pairs.some(x=>Math.abs(x.ratio-chosen.ratio)>.035&&chosen.score-x.score<.075);
   const manual=manualRatio!=null&&Number.isFinite(manualRatio)&&manualRatio>=2/3&&manualRatio<=.97;
   const yes=!disabled&&(manualRatio!=null?manual:!!chosen&&!ambiguous),ratio=yes?(manual?manualRatio:chosen.ratio):1;
@@ -57779,7 +57783,7 @@ function mount(container,data=[],options={}){
   make('spine',{left:stretchAdjacent(parts.back,T),right:stretchAdjacent(parts.front,T)},{left:stretchAdjacent(stripParts.back,B),right:stretchAdjacent(stripParts.front,B)});
   return {full,bands,color,bandColor,band,debug}
  }
- async function prepareBook(b,signal){const raw=b.raw,meta=b.band??raw.bandOptions??{},key=hashKey(JSON.stringify([b.id,b.w,b.h,b.t,b.hard,b.bandFlag,b.bandAuto,b.front,b.spine,b.back,b.color,meta,raw.bandTopMm,raw.band?.topMm,raw.bandOptions?.topMm,raw.imageRects,raw.hideYes24,raw.imageVersion,opts.spineTextureHeight,opts.coverTextureHeight,opts.textureHeight]));let rec=prepMemory.get(key)||await dbRead(key),art;
+ async function prepareBook(b,signal){const raw=b.raw,meta=b.band??raw.bandOptions??{},key=hashKey(JSON.stringify(['binding-edge-v5-app1',b.id,b.w,b.h,b.t,b.hard,b.bandFlag,b.bandAuto,b.front,b.spine,b.back,b.color,meta,raw.bandTopMm,raw.band?.topMm,raw.bandOptions?.topMm,raw.imageRects,raw.hideYes24,raw.imageVersion,opts.spineTextureHeight,opts.coverTextureHeight,opts.textureHeight]));let rec=prepMemory.get(key)||await dbRead(key),art;
   if(signal.aborted)return b;
   if(rec){try{const full={},bands={};for(const side of SIDES){full[side]=await blobImage(rec.full[side]);if(rec.bands[side])bands[side]=await blobImage(rec.bands[side])}art={...rec,full,bands};rec.at=Date.now()}catch{rec=null}}
   if(!rec){const urls=[b.front,b.spine,b.back,meta.front,meta.spine,meta.back],imgs=await Promise.all(urls.map((url,i)=>queuedImage(b,i<3?SIDES[i]:'band.'+SIDES[i-3],url,signal)));if(signal.aborted)return b;
@@ -57812,7 +57816,7 @@ function mount(container,data=[],options={}){
    else if(e.hi){e.hi=false;lodSwap(obj,e,e.small);if(e.blob)e.big=null;render()}}}
  function extShell(on){const L=placeList.filter(e=>e.show!==false&&byId.get(e.id));if(!L.length)return;mode=L.some(e=>e.stack)?'stack':'row';const many=mode==='stack'||L.length>1;
    for(const o of items){const had=!!o.shell,std=o.standing;stackShell(o,many&&!on.has(o.id));if(!!o.shell!==had||o.standing!==std)o._fz=null}}
- function extDecor(){clearGaps();const L=placeList.filter(e=>e.show!==false&&!e.cover&&byId.get(e.id));if(!L.length){gapGroup.visible=false;contact.visible=false;return}
+ function extDecor(){clearGaps();const L=placeList.filter(e=>e.show!==false&&!e.cover&&byId.get(e.id));/*decorReset*/{const ids=new Set(L.map(e=>e.id));for(const o of items){if(ids.has(o.id))continue;for(const m of [...(o.coverMats||[]),...(o.bandMats||[])]){const f=m&&m.userData&&m.userData.paperFinish;if(!f)continue;f.neighbor.value=-10;f.neighborLo.value=-10;f.spineContact.value.set(-10,-10,-10,-10);f.rowStyle.value=0;f.stackStyle.value=0}}}if(!L.length){gapGroup.visible=false;contact.visible=false;return}
    const st=mode==='stack',ALL=L.map(e=>byId.get(e.id));for(const o of ALL){o.root.updateMatrix();o.shelfBounds=o.closedBounds.clone().applyMatrix4(o.root.matrix)}/* 줄이 여러 개면 줄마다 따로 이웃을 짝지음(전에는 x로만 정렬해 윗줄·아랫줄 책이 섞여 틈 판이 거의 안 생김) */const GR=st?[ALL.sort((a,b)=>b.root.position.y-a.root.position.y)]:(()=>{const q=[...ALL].sort((a,b)=>b.shelfBounds.min.y-a.shelfBounds.min.y),R=[];for(const o of q){const B=o.shelfBounds,r=R.find(r=>{const A=r[0].shelfBounds;return Math.abs(A.min.y-B.min.y)<.08*Math.max(A.max.y-A.min.y,B.max.y-B.min.y)});r?r.push(o):R.push([o])}return R.map(r=>r.sort((a,b)=>a.root.position.x-b.root.position.x))})();for(const arr of GR){
    for(const o of arr){o.root.updateMatrix();o.shelfBounds=o.closedBounds.clone().applyMatrix4(o.root.matrix)}const n=arr.length;
    for(let i=0;i<n-1;i++){const a=arr[i],b=arr[i+1],A=a.shelfBounds,B=b.shelfBounds,s=Math.max(a.root.scale.x,b.root.scale.x),rebate=.66*((a.swell||0)+(b.swell||0))*s;
@@ -57893,7 +57897,7 @@ function mount(container,data=[],options={}){
     const isFront=sign===1,m=isFront?fm:bm,face=isFront?0:1,rim=!wrap&&!hard?(isFront?obj.frontRim:obj.backRim):sideTrim,ms=[rim,rim,rim,rim,rim,rim];
     ms[face]=m;if(!hard)ms[4]=m;if(isFront&&!wrap&&hard)ms[1]=trim;
     const overlap=hard?0:.16,len=L+ext+overlap,offset=sign*(t/2+ext-th/2);
-    const isMoving=isFront,panel=box(isMoving?(wrap?obj.bandFront:hinge):parent,th,H,len,ms,offset-(isMoving?t/2:0),Y,(isMoving?0:spineZ-joint)-len/2+overlap,hard?(wrap?0:.60):0,wrap?(hard?1:28):(hard?12:32));
+    const isMoving=isFront,panel=box(isMoving?(wrap?obj.bandFront:hinge):parent,th,H,len,ms,offset-(isMoving?t/2:0),Y,(isMoving?0:spineZ-joint)-len/2+overlap,0,wrap?(hard?1:28):(hard?12:32));
     if(wrap){panel.castShadow=false;panel.receiveShadow=false;}
     mapFace(panel,face,(x,y,z)=>[isFront?clamp((joint+len/2-z-overlap+ext)/w,0,1):1-clamp((joint+len/2-z-overlap+ext)/w,0,1),vy(y)]);
     if(!hard)mapFace(panel,4,(x,y,z)=>[isFront?joint/w:1-joint/w,vy(y)]);
@@ -58068,51 +58072,37 @@ function mount(container,data=[],options={}){
   if(o.shell&&o.standing===standing)return;
   if(o.shell)stackShell(o,false);
   o.standing=standing;
-  const b=o.b,t=b.inputThickness??b.t,w=b.w,h=b.h,r=/*SH*/Math.min(b.hard?.6:.42,t*.06,w*.01,h*.008)*(standing?1:.6);
+  const b=o.b,t=b.inputThickness??b.t,w=b.w,h=b.h,r=/*SH*/Math.min(.06,t*.01,w*.001,h*.001);
   o.detailBounds=o.closedBounds;o.normalParts=o.root.children.map(child=>[child,child.visible]);for(const [child] of o.normalParts)child.visible=false;
   o.flatMaps=[];
   if(b.band)for(let i=0;i<3;i++){
    const m=o.coverMats[i],src=m.map.image,strip=o.bandMats[i].map.image,edge=m.userData.paperFinish.bandEdge;
    const c=canvas2(src.width,src.height),g=c.getContext('2d'),cut=Math.round(c.height*b.band.cut);
    g.drawImage(src,0,0);g.drawImage(strip,0,cut,c.width,c.height-cut);
-   o.flatMaps.push([m,m.map,edge.value]);m.map=texture(c,renderer);edge.value=-1
+   o.flatMaps.push([m,m.map,edge.value]);m.map=texture(c,renderer);edge.value=1-b.band.cut
   }
   const [front,back,spine]=o.coverMats;
-  const shell=o.shell=box(o.root,t,h,w,[front,back,spine,spine,spine,paper],0,0,0,r,3);
+  /* 줄에 선 책은 정면만: 둥근 어깨도 책등 가장자리 색(표지 그림은 안 보임, GPT 0102d) */const shell=o.shell=box(o.root,t,h,w,[spine,spine,spine,spine,spine,paper],0,0,0,r,3);
   // Nonuniform board samples concentrate curvature near the binding.
-  if(standing){
+  {
    const axis=L=>[-L/2,-L/2+r*.36,-L/2+r,L/2-r,L/2-r*.36,L/2];
    const X=axis(t),Y=axis(h),Z=[-w/2,-w/2+r,-w*.28,0,w*.18,w*.31,w*.39,w*.44,w*.47,w/2-r,w/2-r*.36,w/2].sort((a,b)=>a-b);
    const grid=new T.BoxGeometry(1,1,1,X.length-1,Y.length-1,Z.length-1);
    const g=grid.toNonIndexed();grid.dispose();shell.geometry.dispose();shell.geometry=g;
    const p=g.attributes.position;
    const at=(values,v)=>values[Math.round((v+.5)*(values.length-1))];
-   const FG=new Int8Array(p.count).fill(-1);for(const gr of g.groups)for(let k=gr.start;k<gr.start+gr.count&&k<p.count;k++)FG[k]=gr.materialIndex;
    for(let i=0;i<p.count;i++){
-    let x=at(X,p.getX(i)),y=at(Y,p.getY(i)),z=at(Z,p.getZ(i));if(FG[i]===4){const ax=Math.abs(x),c=t/2-r;if(ax>c){const th=(ax-c)/r*Math.PI/2;x=Math.sign(x)*(c+r*Math.sin(th));z=w/2-r+r*Math.cos(th)}}else if((FG[i]===0||FG[i]===1)&&z>w/2-r)z=w/2-r;
+    const x=at(X,p.getX(i)),y=at(Y,p.getY(i)),z=at(Z,p.getZ(i));
     const dx=x-clamp(x,r-t/2,t/2-r),dy=y-clamp(y,r-h/2,h/2-r),dz=z-clamp(z,r-w/2,w/2-r);
     const scale=r/Math.max(r,Math.hypot(dx,dy,dz))-1;
     p.setXYZ(i,x+dx*scale,y+dy*scale,z+dz*scale);
    }
   }
   const bound=x=>clamp(x,0,1);
-  mapFace(shell,0,(x,y,z)=>[bound(.5-z/w),bound(y/h+.5)]);
-  mapFace(shell,1,(x,y,z)=>[bound(.5+z/w),bound(y/h+.5)]);
+  mapFace(shell,0,(x,y,z)=>[1,bound(y/h+.5)]);
+  mapFace(shell,1,(x,y,z)=>[0,bound(y/h+.5)]);
   for(const side of [2,3,4])mapFace(shell,side,(x,y,z)=>[bound(x/t+.5),bound(y/h+.5)]);
-  // Split the long facets so that the board can flex across its length.
   const geo=shell.geometry;
-  if(!standing){for(const key of ['position','normal','uv']){
-    const attr=geo.attributes[key],n=attr.itemSize,values=new Float32Array(attr.array.length*4);
-    let j=0;
-    for(let i=0;i<attr.count;i+=3){
-      for(const code of [0,3,5,3,1,4,5,4,2,3,4,5]){
-        const a=code%3,b=code<3?a:(a+1)%3;
-        for(let k=0;k<n;k++)values[j++]=(attr.array[(i+a)*n+k]+attr.array[(i+b)*n+k])*.5;
-      }
-    }
-    geo.setAttribute(key,new T.BufferAttribute(values,n));
-  }
-  for(const g of geo.groups){g.start*=4;g.count*=4}}
   const pos=geo.attributes.position;
   const swell=o.swell=/*SH*/0;
   for(let k=0;k<pos.count;k++){
