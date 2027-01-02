@@ -58087,8 +58087,9 @@ function mount(container,data=[],options={}){
    const g=grid.toNonIndexed();grid.dispose();shell.geometry.dispose();shell.geometry=g;
    const p=g.attributes.position;
    const at=(values,v)=>values[Math.round((v+.5)*(values.length-1))];
+   const FG=new Int8Array(p.count).fill(-1);for(const gr of g.groups)for(let k=gr.start;k<gr.start+gr.count&&k<p.count;k++)FG[k]=gr.materialIndex;
    for(let i=0;i<p.count;i++){
-    const x=at(X,p.getX(i)),y=at(Y,p.getY(i)),z=at(Z,p.getZ(i));
+    let x=at(X,p.getX(i)),y=at(Y,p.getY(i)),z=at(Z,p.getZ(i));if(FG[i]===4){const ax=Math.abs(x),c=t/2-r;if(ax>c){const th=(ax-c)/r*Math.PI/2;x=Math.sign(x)*(c+r*Math.sin(th));z=w/2-r+r*Math.cos(th)}}else if((FG[i]===0||FG[i]===1)&&z>w/2-r)z=w/2-r;
     const dx=x-clamp(x,r-t/2,t/2-r),dy=y-clamp(y,r-h/2,h/2-r),dz=z-clamp(z,r-w/2,w/2-r);
     const scale=r/Math.max(r,Math.hypot(dx,dy,dz))-1;
     p.setXYZ(i,x+dx*scale,y+dy*scale,z+dz*scale);
